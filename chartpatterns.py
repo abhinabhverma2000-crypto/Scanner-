@@ -4,9 +4,10 @@ Reversal chart patterns (names/rules follow dhan.co/blog/technical-analysis/reve
     at the LOWER channel line -> bullish:  Double Bottom, Triple Bottom, Inverse Head and Shoulders
     at the UPPER channel line -> bearish:  Double Top,    Triple Top,    Head and Shoulders
 
-Confirmation = close beyond the neckline (the support/resistance between the peaks/troughs).
-    status "forming"   : pattern is complete at the line, neckline not broken yet  -> a WATCH alert
-    status "confirmed" : neckline already broken by a close (within the last few bars)
+A "perfect" pattern needs BIG gaps between its tops/bottoms (min_gap bars) and a last touch exactly at the channel line.
+The scanner only alerts when a candle pattern confirms at that last touch, with a small stop just beyond it.
+    status "forming"   : neckline not broken yet - the trade is taken at the trendline (alerted)
+    status "confirmed" : neckline already broken - price has left the line, NOT alerted
 
 Skipped on purpose: Rounding Top/Bottom and Diamond Top/Bottom (curved/fuzzy shapes, too many false matches).
 
@@ -32,18 +33,25 @@ def _swing_lows(lo: np.ndarray, order: int) -> list[int]:
     return out
 
 
-def find(high, low, close, line, atr: float, zone: str, order: int = 4,
-         confirm_age: int = 12, max_pattern_age: int = 40, loc_tol: Optional[float] = None) -> Optional[dict]:
+def find(high, low, close, line, atr: float, zone: str, order: int = 6, max_pattern_age: int = 40,
+         loc_tol: Optional[float] = None, min_gap: int = 30, max_span: int = 260, min_height_atr: float = 2.5,
+         confirm_age: int = 12) -> Optional[dict]:
     """
     high/low/close: arrays of CLOSED candles (oldest first, same length)
-    line: value of the relevant channel line at every bar (lower line for zone 'lower', upper for 'upper')
-    loc_tol: how far (price units) the LAST bottom/top may be from the line and still count as "at the line";
-             default 1.5 ATR. The scanner passes max(1.5 ATR, near_pct x channel width) so it matches "near the line".
-    Returns the best pattern ending at the line, or None.
+    line: value of the relevant channel line at every bar (lower line for zone 'lower', upper line for 'upper')
+    loc_tol: how far (price units) the LAST touch may be from the line and still count as "at the line";
+             default 1.5 ATR. The scanner passes max(1.5 ATR, near_pct x channel width).
+    min_gap: the touches (the tops / bottoms) must be at least this many bars apart - a "perfect" pattern has
+             big, clear swings between its peaks, not a few wiggles next to each other.
+    Returns the pattern whose LAST touch is at the line, or None.
+
+    Trade idea (made for entering ON the trendline once a candle confirms there, with a small stop):
+        entry  = price now (it is still at the line)          stop = just beyond the last touch (0.5 ATR)
+        target = neckline (TP1)                               target2 = neckline + pattern height (measured move)
     """
     high, low, close, line = (np.asarray(x, float) for x in (high, low, close, line))
     n = len(close)
-    if n < 40 or atr <= 0:
+    if n < 60 or atr <= 0:
         return None
     sign = 1.0
     if zone == "upper":                      # mirror: highs become lows
@@ -53,23 +61,26 @@ def find(high, low, close, line, atr: float, zone: str, order: int = 4,
     tol = 1.0 * atr
     loc_tol = 1.5 * atr if loc_tol is None else max(loc_tol, 1.5 * atr)
 
-    piv = _swing_lows(low, order)
-    if len(piv) < 2:
+    piv = _swing_lows(low, order)                             # confirmed swing lows (need `order` bars after them)
+    if len(piv) < 1:
+        return None
+    # the LAST touch is the lowest low of the last few bars - it cannot be a confirmed swing yet (the candle that
+    # confirms it is the one that just closed) - and it must sit on the channel line
+    c = n - 1 - order + int(np.argmin(low[n - 1 - order:]))
+    if abs(low[c] - line[c]) > loc_tol:
         return None
 
-    def res(kind, idxs, neck_fn, bottom_lo, extra_pts):
-        # neckline value now and where it was when the pattern bottomed
-        neck_now = neck_fn(n - 1)
+    def clean(a, b):
+        """a..b is a real bottom pair: no clearly deeper low in between."""
+        return low[a:b + 1].min() >= min(low[a], low[b]) - 0.5 * tol
+
+    def build(kind, idxs, neck_fn, extra_pts):
         last = idxs[-1]
-        if n - 1 - last > max_pattern_age:
+        bottom = float(min(low[i] for i in idxs))
+        # invalidated if price already closed well below the pattern
+        if close[-1] < bottom - 1.5 * atr:
             return None
-        # location: the LAST bottom must sit at the channel line
-        if abs(low[last] - line[last]) > loc_tol:
-            return None
-        # invalidated if price already closed well below the pattern bottom
-        if close[-1] < bottom_lo - 1.5 * atr:
-            return None
-        # was the neckline already broken by a close after the last bottom?
+        neck_now = neck_fn(n - 1)
         broke_at = None
         for j in range(last + 1, n):
             if close[j] > neck_fn(j):
@@ -78,60 +89,83 @@ def find(high, low, close, line, atr: float, zone: str, order: int = 4,
         if broke_at is not None:
             age = n - 1 - broke_at
             if age > confirm_age or close[-1] <= neck_now:
-                return None                  # broke long ago, or fell back under the neckline (failed)
+                return None
             status = "confirmed"
         else:
             status = "forming"
         head_x = idxs[1] if kind == "hs" else last
-        height = neck_fn(head_x) - bottom_lo
-        if height < 2 * atr:
-            return None                      # too shallow to matter
-        stop = bottom_lo - 0.5 * atr
-        target = neck_now + height           # measured move
-        price = close[-1]
-        entry = price if status == "confirmed" else neck_now
-        risk = entry - stop
-        rr = (target - entry) / risk if risk > 0 else None
+        height = neck_fn(head_x) - bottom
+        if height < min_height_atr * atr:
+            return None                                       # too shallow to matter
+        price = float(close[-1])
+        stop = float(min(low[last:].min(), low[last])) - 0.5 * atr      # just beyond the last touch
+        risk = price - stop
+        if risk <= 0:
+            return None
+        tp1 = neck_now
+        tp2 = neck_now + height
+        rr = (tp1 - price) / risk
+        gaps = [int(b - a_) for a_, b in zip(idxs[:-1], idxs[1:])]
         return {"name": names[kind], "kind": kind, "status": status, "zone": zone,
-                "neck": sign * neck_now, "stop": sign * stop, "target": sign * target,
-                "entry": sign * entry, "price": sign * price, "rr": None if rr is None else round(rr, 2),
+                "neck": sign * neck_now, "stop": sign * stop, "target": sign * tp1, "target2": sign * tp2,
+                "entry": sign * price, "price": sign * price, "rr": round(rr, 2),
+                "risk_pct": round(100 * risk / abs(price), 2), "gaps": gaps, "span": int(idxs[-1] - idxs[0]),
                 "bars_since_break": None if broke_at is None else n - 1 - broke_at,
                 "points": [(int(i), float(sign * low[i])) for i in idxs] + [(int(i), float(sign * p)) for i, p in extra_pts],
-                "neck_pts": [(int(a), float(sign * neck_fn(a))) for a in (idxs[0], n - 1)]}
+                "neck_pts": [(int(a_), float(sign * neck_fn(a_))) for a_ in (idxs[0], n - 1)]}
 
-    found = []
+    def earlier(anchor, other_low, tol_mult=1.3):
+        """latest swing low >= min_gap bars before `anchor` that is level with `other_low` and cleanly separated"""
+        for p_ in reversed(piv):
+            if p_ > anchor - min_gap:
+                continue
+            if anchor - p_ > max_span:
+                break
+            if abs(low[p_] - other_low) <= tol_mult * tol and clean(p_, anchor):
+                return p_
+        return None
 
-    # ---- Triple Bottom: last three swing lows within tolerance ----
-    if len(piv) >= 3:
-        a, b, c = piv[-3:]
-        lows3 = low[[a, b, c]]
-        if lows3.max() - lows3.min() <= 1.3 * tol and min(b - a, c - b) >= 6 and c - a <= 140:
-            neck = float(high[a:c + 1].max())
-            r = res("triple", [a, b, c], lambda x, v=neck: v, float(lows3.min()), [])
+    # ---- Triple Bottom: three level lows, each >= min_gap bars apart ----
+    b = earlier(c, low[c])
+    if b is not None:
+        a_ = earlier(b, low[c])
+        if a_ is not None and c - a_ <= max_span and abs(low[a_] - low[b]) <= 1.3 * tol and clean(a_, b):
+            neck = float(high[a_:c + 1].max())
+            r = build("triple", [a_, b, c], lambda x, v=neck: v, [])
             if r:
-                found.append(r)
+                return r
 
-    # ---- Inverse Head and Shoulders: middle low clearly deeper, shoulders alike ----
-    if len(piv) >= 3 and not found:
-        a, b, c = piv[-3:]
-        if (low[b] < low[a] - tol and low[b] < low[c] - tol and abs(low[a] - low[c]) <= 1.5 * tol
-                and min(b - a, c - b) >= 6 and c - a <= 160):
-            i1 = a + int(np.argmax(high[a:b + 1]))
-            i2 = b + int(np.argmax(high[b:c + 1]))
-            if i2 > i1:
-                p1, p2 = float(high[i1]), float(high[i2])
-                neck_fn = lambda x, i1=i1, i2=i2, p1=p1, p2=p2: p1 + (p2 - p1) * (x - i1) / (i2 - i1)
-                r = res("hs", [a, b, c], neck_fn, float(low[b]), [(i1, high[i1]), (i2, high[i2])])
-                if r:
-                    found.append(r)
+    # ---- Inverse Head and Shoulders: head clearly deeper, shoulders level, all >= min_gap apart ----
+    for h_ in reversed(piv):
+        if h_ > c - min_gap:
+            continue
+        if c - h_ > max_span:
+            break
+        if low[h_] < low[c] - tol:
+            s1 = None
+            for p_ in reversed(piv):
+                if p_ > h_ - min_gap:
+                    continue
+                if c - p_ > max_span:
+                    break
+                if abs(low[p_] - low[c]) <= 1.5 * tol and low[p_] > low[h_] + tol:
+                    s1 = p_
+                    break
+            if s1 is not None:
+                i1 = s1 + int(np.argmax(high[s1:h_ + 1]))
+                i2 = h_ + int(np.argmax(high[h_:c + 1]))
+                if i2 > i1:
+                    p1, p2 = float(high[i1]), float(high[i2])
+                    neck_fn = lambda x, i1=i1, i2=i2, p1=p1, p2=p2: p1 + (p2 - p1) * (x - i1) / (i2 - i1)
+                    r = build("hs", [s1, h_, c], neck_fn, [(i1, high[i1]), (i2, high[i2])])
+                    if r:
+                        return r
+            break
 
-    # ---- Double Bottom: last two swing lows within tolerance ----
-    if not found:
-        b, c = piv[-2:]
-        if abs(low[b] - low[c]) <= tol and 8 <= c - b <= 90:
-            neck = float(high[b:c + 1].max())
-            r = res("double", [b, c], lambda x, v=neck: v, float(min(low[b], low[c])), [])
-            if r:
-                found.append(r)
-
-    return found[0] if found else None
+    # ---- Double Bottom: two level lows >= min_gap bars apart ----
+    if b is not None and clean(b, c):
+        neck = float(high[b:c + 1].max())
+        r = build("double", [b, c], lambda x, v=neck: v, [])
+        if r:
+            return r
+    return None

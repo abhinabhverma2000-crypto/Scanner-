@@ -61,7 +61,11 @@ DEFAULTS = {
     "min_rr": 1.0,
     "cp_timeframes": ["1h", "2h", "4h", "1d"],   # chart patterns only on these (nothing below 1h)
     "coin_cooldown_hours": 24,                     # a coin that got a chart is not charted again for this long (0 = off)
-    "cp_min_rr": 0.5,                   # chart patterns: a measured move is ~1:1 by design, so a lower floor
+    "cp_min_gap": 30,        # bars between the tops / bottoms of a chart pattern (big, clear swings only)
+    "cp_order": 6,           # swing size used to find the tops / bottoms
+    "cp_max_stop_pct": 2.0,  # skip pattern alerts whose stop is further than this % from the entry
+    "cp_min_rr": 1.0,        # reward to the neckline vs risk
+                  # chart patterns: a measured move is ~1:1 by design, so a lower floor
     "pattern_min_elapsed": 0.5,         # a still-forming candle only counts once this fraction is done                      # bounce alert needs reward(to middle) / risk >= this
     "dedupe_hours": {"5m": 2, "15m": 4, "30m": 8, "1h": 12, "2h": 24, "4h": 48, "1d": 96},
     "min_channel_atr": 3.0,             # ignore channels thinner than this
@@ -430,30 +434,34 @@ def telegram(text: str, photo: Optional[Path] = None) -> None:
 
 
 def chart_pattern_alerts(df: pd.DataFrame, res: Result, lines, cfg: dict) -> list[Result]:
-    """Double/Triple Top & Bottom and (Inverse) Head and Shoulders that END at a channel line."""
+    """Perfect Double/Triple Top & Bottom and (Inverse) Head and Shoulders: big gaps between the touches, last touch ON
+    the channel line, a candle pattern confirming there, small stop just beyond the last touch."""
     import chartpatterns as CP
-    if res.quality < cfg["min_quality"]:
+    if res.quality < cfg["min_quality"] or res.status not in ("NEAR_LOWER", "NEAR_UPPER"):
         return []
     up, lw = lines
     d = df.tail(cfg["lookback"]).reset_index(drop=True)
     n = len(d)
     xs = np.arange(n)
     a = float(atr(d).iloc[-1])
-    out = []
-    for zone, ln in (("lower", lw.at(xs)), ("upper", up.at(xs))):
-        width_now = float(up.at(n - 1) - lw.at(n - 1))
-        info = CP.find(d["high"].to_numpy(float), d["low"].to_numpy(float), d["close"].to_numpy(float), ln, a, zone,
-                       loc_tol=cfg["near_pct"] * width_now)
-        if not info or info["rr"] is None or info["rr"] < cfg["cp_min_rr"]:
-            continue
-        side = "LONG" if zone == "lower" else "SHORT"
-        trend = {"ASCENDING": "with trend" if side == "LONG" else "counter-trend",
-                 "DESCENDING": "with trend" if side == "SHORT" else "counter-trend"}.get(res.direction, "range")
-        sg = lambda x: float(f"{x:.6g}")
-        out.append(replace(res, side=side, stop=sg(info["stop"]), tp_mid=sg(info["target"]), tp_far=None,
-                           rr_mid=info["rr"], trend=trend, touching=False, patterns="", cp=info,
-                           note=f"{info['name']} ({info['status']})"))
-    return out
+    zone = "lower" if res.status == "NEAR_LOWER" else "upper"           # the zone the price is in right now
+    ln = lw.at(xs) if zone == "lower" else up.at(xs)
+    width_now = float(up.at(n - 1) - lw.at(n - 1))
+    pats = res.patterns or find_patterns(df, res, cfg)                  # candle confirmation at the line
+    if not pats:
+        return []
+    info = CP.find(d["high"].to_numpy(float), d["low"].to_numpy(float), d["close"].to_numpy(float), ln, a, zone,
+                   order=cfg["cp_order"], min_gap=cfg["cp_min_gap"], loc_tol=cfg["near_pct"] * width_now)
+    if (not info or info["status"] != "forming" or info["rr"] is None or info["rr"] < cfg["cp_min_rr"]
+            or info["risk_pct"] > cfg["cp_max_stop_pct"]):
+        return []
+    side = "LONG" if zone == "lower" else "SHORT"
+    trend = {"ASCENDING": "with trend" if side == "LONG" else "counter-trend",
+             "DESCENDING": "with trend" if side == "SHORT" else "counter-trend"}.get(res.direction, "range")
+    sg = lambda x: float(f"{x:.6g}")
+    return [replace(res, side=side, stop=sg(info["stop"]), tp_mid=sg(info["target"]), tp_far=sg(info["target2"]),
+                    rr_mid=info["rr"], trend=trend, touching=False, patterns=pats, cp=info,
+                    note=f"{info['name']} + {pats.split(' (')[0]}")]
 
 
 PATTERN_RANK = ["Morning Star", "Evening Star", "Three White Soldiers", "Three Black Crows",
@@ -537,9 +545,9 @@ def plot_setup(df: pd.DataFrame, res: Result, lines, cfg: dict, outdir: Path, ba
         ax.add_patch(Rectangle((x0, rew_lo), ext - 3, rew_hi - rew_lo, color="#26a69a", alpha=0.22))
         ax.text(x0 + 0.3, res.stop, f"SL {res.stop:g}", color="#ef9a9a", fontsize=8,
                 va="bottom" if res.side == "SHORT" else "top")
-        ax.text(x0 + 0.3, res.tp_mid, f"{'TP' if res.cp else 'TP1'} {res.tp_mid:g}  (RR {res.rr_mid:g})", color="#80cbc4", fontsize=8,
+        ax.text(x0 + 0.3, res.tp_mid, f"TP1 {res.tp_mid:g}  (RR {res.rr_mid:g})", color="#80cbc4", fontsize=8,
                 va="top" if res.side == "SHORT" else "bottom")
-    if res.patterns and not res.cp:
+    if res.patterns:
         on_live = bool(f) and "forming" in res.patterns.split("; ")[0]
         xi = n if on_live else n - 1
         if on_live:
@@ -555,7 +563,7 @@ def plot_setup(df: pd.DataFrame, res: Result, lines, cfg: dict, outdir: Path, ba
     ax.set_xlim(first - 1, x_end)
     ax.set_ylim(lo_v - pad, hi_v + pad)
     icon = "LONG" if res.side == "LONG" else "SHORT"
-    label = f"{res.cp['name']} ({res.cp['status']})" if res.cp else (res.patterns or res.note)
+    label = f"{res.cp['name']} + {res.patterns.split(' (')[0]}" if res.cp else (res.patterns or res.note)
     ax.set_title(f"{res.symbol.split('/')[0]}  {res.timeframe}  {icon} idea  |  {label}",
                  color="white", fontsize=11, loc="left")
     ax.tick_params(colors="#aaa", labelsize=8)
@@ -563,7 +571,7 @@ def plot_setup(df: pd.DataFrame, res: Result, lines, cfg: dict, outdir: Path, ba
     for s_ in ax.spines.values():
         s_.set_color("#333")
     outdir.mkdir(parents=True, exist_ok=True)
-    tag = (res.cp["name"].replace(" ", "") + "_" + res.cp["status"]) if res.cp else (res.side or res.status)
+    tag = (res.cp["name"].replace(" ", "") + "_" + res.patterns.split(" (")[0].replace(" ", "")) if res.cp else (res.side or res.status)
     path = outdir / f"{res.symbol.split('/')[0]}_{res.timeframe}_{tag}.png"
     fig.savefig(path, dpi=100, bbox_inches="tight", facecolor=fig.get_facecolor())
     plt.close(fig)
@@ -574,7 +582,7 @@ def fmt_short(r: Result) -> str:
     if r.cp:
         coin = r.symbol.split("/")[0]
         return (f"{'🟢 LONG ' if r.side == 'LONG' else '🔴 SHORT'} {coin} {r.timeframe} | {r.cp['name']} "
-                f"({r.cp['status']}) | neck {r.cp['neck']:.6g} | SL {r.stop:g} | TP {r.tp_mid:g} | RR {r.rr_mid:g}")
+                f"+ {r.patterns.split(' (')[0]} | SL {r.stop:g} | TP1 {r.tp_mid:g} | RR {r.rr_mid:g}")
     if r.side:
         coin = r.symbol.split("/")[0]
         s = (f"{'🟢 LONG ' if r.side == 'LONG' else '🔴 SHORT'} {coin} {r.timeframe} | px {r.price:g} | "
@@ -658,17 +666,14 @@ def fmt_alert(r: Result) -> str:
     if r.cp:
         c = r.cp
         long_ = r.side == "LONG"
-        head = f"{'🟢 LONG' if long_ else '🔴 SHORT'} idea (chart pattern): {r.symbol} {r.timeframe} - {c['name']}"
+        head = f"{'🟢 LONG' if long_ else '🔴 SHORT'} idea (chart pattern + candle): {r.symbol} {r.timeframe}"
         where = "lower" if long_ else "upper"
-        beyond = "above" if long_ else "below"
-        if c["status"] == "forming":
-            body = (f"FORMING at the {where} channel line - NOT confirmed yet.\n"
-                    f"Confirmation = a candle CLOSE {beyond} the neckline {c['neck']:.6g} (now {r.price}).\n"
-                    f"If it confirms: stop {r.stop} | target {r.tp_mid} (measured move) | R:R {r.rr_mid}")
-        else:
-            body = (f"CONFIRMED: closed {beyond} the neckline {c['neck']:.6g} ({c['bars_since_break']} bar(s) ago).\n"
-                    f"price {r.price} | stop {r.stop} | target {r.tp_mid} (measured move) | R:R {r.rr_mid}")
-        msg = f"{head}\n{body}\n{r.direction} channel, {r.trend} | touches {r.upper_touches}/{r.lower_touches} | quality {r.quality}/10"
+        gaps = " and ".join(str(g) for g in c["gaps"])
+        msg = (f"{head}\n{c['name']} ending at the {where} channel line - touches {gaps} bars apart (span {c['span']} bars)\n"
+               f"Candle confirmation: {r.patterns}\n"
+               f"entry ~{r.price} | stop {r.stop} ({c['risk_pct']}% away) | TP1 neckline {r.tp_mid} | TP2 measured move {r.tp_far} | "
+               f"R:R to TP1 {r.rr_mid}\n"
+               f"{r.direction} channel, {r.trend} | touches {r.upper_touches}/{r.lower_touches} | quality {r.quality}/10")
     elif r.side:
         msg = (f"{'🟢 LONG' if r.side == 'LONG' else '🔴 SHORT'} idea: {r.symbol} {r.timeframe} "
                f"({r.direction} channel, {r.trend})\n"
@@ -711,10 +716,8 @@ def btc_history_line(r: Result) -> str:
     st = (_BTC_STATS.get("stats") or {}).get(r.timeframe)
     if not st or not r.side:
         return ""
-    if r.cp:
-        kind, names = "chart", [f"{r.cp['name']} ({r.cp['status']})"]
-    else:
-        kind, names = "candle", [x.split(" (")[0] for x in r.patterns.split("; ")] if r.patterns else []
+    # a chart-pattern alert is a candle confirmation at the line, so its history is the candle pattern's history
+    kind, names = "candle", [x.split(" (")[0] for x in r.patterns.split("; ")] if r.patterns else []
     entry, label = None, ""
     for nm in names + ["ANY"]:
         e = st.get(f"{kind}|{nm}|{r.side}")
@@ -784,7 +787,7 @@ def btc_snapshot(cfg: dict, args) -> None:
             lines.append(f"{tf}: {res.direction} | {pos} | {res.status}")
         if tf in cfg["cp_timeframes"]:
             for c_ in chart_pattern_alerts(df, res, lines_, cfg):
-                lines.append(f"   chart pattern: {c_.cp['name']} ({c_.cp['status']}) {c_.side}, neckline {c_.cp['neck']:.6g}")
+                lines.append(f"   chart pattern: {c_.cp['name']} + {c_.patterns.split(' (')[0]} {c_.side}, neckline {c_.cp['neck']:.6g}")
                 setups.append(c_)
     price = None
     try:
@@ -895,7 +898,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
         key = f"{sym}|{tf}|{res.status}|{pnames}"
         if getattr(args, "chart_patterns", False) and tf in cfg["cp_timeframes"]:
             for cres in chart_pattern_alerts(df, res, lines, cfg):
-                ckey = f"CP|{sym}|{tf}|{cres.cp['name']}|{cres.cp['status']}"
+                ckey = f"CP|{sym}|{tf}|{cres.cp['name']}"
                 if time.time() - seen.get(ckey, 0) > cfg["dedupe_hours"].get(tf, 24) * 3600:
                     seen[ckey] = time.time()
                     queue.append((cres.quality, cres, df, lines))

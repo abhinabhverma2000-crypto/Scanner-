@@ -217,11 +217,11 @@ def _worker(job):
         if not (atr_v[i] > 0):
             continue
         base_pt = (i % stride == 0)
-        cp_pt = do_cp and (i % cp_stride == 0)
         tol = 0.15 * atr_v[i]
         closed = [(o[k], h[k], l[k], c[k]) for k in (i - 2, i - 1, i)]
         cand = bool(PT.detect(closed, "lower", body_v[i], tol)) or bool(PT.detect(closed, "upper", body_v[i], tol))
-        if not (cand or base_pt or cp_pt):
+        cp_pt = do_cp and cand                      # a chart-pattern alert needs a candle pattern at the line
+        if not (cand or base_pt):
             continue
         win = D.iloc[i - lb + 1:i + 1]
         out = S.analyse(win, "BTC/USD", tf, cfg)
