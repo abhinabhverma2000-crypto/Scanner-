@@ -3,7 +3,8 @@ name: trendline-scan
 on:
   push:
     paths:
-      - "scan_trigger.txt"      # lets a push start one scan (15m only) without pressing Run workflow
+      - "scan_trigger.txt"      # lets a push start one scan without pressing Run workflow
+      - "paper_report_trigger.txt"   # a push to this file sends the paper-trading standings (no scan)
   schedule:
     - cron: "4,19,34,49 * * * *"   # every 15 min (quiet minutes); the run itself works out which timeframes are due
   workflow_dispatch:            # lets you press "Run workflow" by hand to test
@@ -30,8 +31,18 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     timeout-minutes: 50
+    permissions:
+      contents: write           # only used to save the paper-trading standings file after a requested report
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Was a paper report requested by a push?
+        id: pr
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && git diff --name-only HEAD~1 HEAD | grep -qx "paper_report_trigger.txt"; then
+            echo "report=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -52,13 +63,24 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scanner.py --test-telegram
       - name: Paper-trading standings
-        if: github.event.inputs.paper_report == 'true'
+        if: github.event.inputs.paper_report == 'true' || steps.pr.outputs.report == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scanner.py --paper-report --paper-state paper.json
+        run: |
+          mkdir -p paper_status
+          python scanner.py --paper-report --paper-state paper.json | tee paper_status/last_report.txt
+      - name: Save the standings file into the repo (only after a push-requested report)
+        if: steps.pr.outputs.report == 'true'
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add paper_status
+          git diff --cached --quiet || git commit -m "Paper-trading standings"
+          git pull --rebase origin main
+          git push origin HEAD:main
       - name: Scan Hyperliquid coins - candle patterns at channel lines
-        if: github.event.inputs.test_message != 'true' && github.event.inputs.paper_report != 'true'
+        if: github.event.inputs.test_message != 'true' && github.event.inputs.paper_report != 'true' && steps.pr.outputs.report != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
