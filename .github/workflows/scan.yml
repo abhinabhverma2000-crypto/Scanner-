@@ -1,6 +1,9 @@
 name: trendline-scan
 
 on:
+  push:
+    paths:
+      - "scan_trigger.txt"      # lets a push start one scan (15m only) without pressing Run workflow
   schedule:
     - cron: "*/15 * * * *"     # every 15 min  -> 5m + 15m charts
     - cron: "2,32 * * * *"     # every 30 min (:02, :32) -> 30m charts
@@ -76,6 +79,8 @@ jobs:
           echo "Timeframes this run: $TF"
           EXTRA=""
           if [ "$PAPER_RESET" = "true" ]; then EXTRA="--paper-reset"; fi
+          # BTC on every timeframe as its own message: every 4 hours, and on every manual / push run
+          if [ "$SCHEDULE" = "12 */4 * * *" ] || [ -z "$SCHEDULE" ]; then EXTRA="$EXTRA --btc-snapshot"; fi
           # --hl-min-volume 0 = every listed coin, including very thin ones (raise it, e.g. 500000, to skip thin coins).
           python scanner.py --hyperliquid all --hl-min-volume 0 --hl-delay 1.1 \
             --timeframes $TF --mode bounce --patterns --chart-patterns --max-alerts 20 --only-signals --variational --state state.json \
