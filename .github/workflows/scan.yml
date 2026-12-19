@@ -76,5 +76,5 @@ jobs:
           if [ "$PAPER_RESET" = "true" ]; then EXTRA="--paper-reset"; fi
           # --hl-min-volume 0 = every listed coin, including very thin ones (raise it, e.g. 500000, to skip thin coins).
           python scanner.py --hyperliquid all --hl-min-volume 0 --hl-delay 1.1 \
-            --timeframes $TF --mode bounce --patterns --max-alerts 20 --only-signals --variational --state state.json \
+            --timeframes $TF --mode bounce --patterns --chart-patterns --max-alerts 20 --only-signals --variational --state state.json \
             --paper --paper-state paper.json --paper-capital 1000 --paper-size 50 --paper-hours 24 $EXTRA

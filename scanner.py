@@ -28,7 +28,7 @@ import json
 import os
 import sys
 import time
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, replace
 from pathlib import Path
 from typing import Optional
 
@@ -59,6 +59,7 @@ DEFAULTS = {
     "mode": "bounce",                   # bounce = near-line trades | breakout | all
     "stop_atr": 0.5,                    # stop sits this many ATRs beyond the channel line
     "min_rr": 1.0,
+    "cp_min_rr": 0.5,                   # chart patterns: a measured move is ~1:1 by design, so a lower floor
     "pattern_min_elapsed": 0.5,         # a still-forming candle only counts once this fraction is done                      # bounce alert needs reward(to middle) / risk >= this
     "dedupe_hours": {"5m": 2, "15m": 4, "1h": 12, "2h": 24, "4h": 48, "1d": 96},
     "min_channel_atr": 3.0,             # ignore channels thinner than this
@@ -249,6 +250,7 @@ class Result:
     trend: str = ""                   # with trend / counter-trend / range
     touching: bool = False            # last candle's wick touched the line
     patterns: str = ""                # candle pattern(s) at the line, e.g. "Hammer (closed candle)"
+    cp: Optional[dict] = None         # reversal chart pattern (Double Bottom, Head and Shoulders, ...) if this is a chart-pattern alert
     # --- filled only with --variational ---
     var_listed: Optional[bool] = None
     var_price: Optional[float] = None
@@ -425,6 +427,33 @@ def telegram(text: str, photo: Optional[Path] = None) -> None:
         print(f"[telegram error] {e}", file=sys.stderr)
 
 
+def chart_pattern_alerts(df: pd.DataFrame, res: Result, lines, cfg: dict) -> list[Result]:
+    """Double/Triple Top & Bottom and (Inverse) Head and Shoulders that END at a channel line."""
+    import chartpatterns as CP
+    if res.quality < cfg["min_quality"]:
+        return []
+    up, lw = lines
+    d = df.tail(cfg["lookback"]).reset_index(drop=True)
+    n = len(d)
+    xs = np.arange(n)
+    a = float(atr(d).iloc[-1])
+    out = []
+    for zone, ln in (("lower", lw.at(xs)), ("upper", up.at(xs))):
+        width_now = float(up.at(n - 1) - lw.at(n - 1))
+        info = CP.find(d["high"].to_numpy(float), d["low"].to_numpy(float), d["close"].to_numpy(float), ln, a, zone,
+                       loc_tol=cfg["near_pct"] * width_now)
+        if not info or info["rr"] is None or info["rr"] < cfg["cp_min_rr"]:
+            continue
+        side = "LONG" if zone == "lower" else "SHORT"
+        trend = {"ASCENDING": "with trend" if side == "LONG" else "counter-trend",
+                 "DESCENDING": "with trend" if side == "SHORT" else "counter-trend"}.get(res.direction, "range")
+        sg = lambda x: float(f"{x:.6g}")
+        out.append(replace(res, side=side, stop=sg(info["stop"]), tp_mid=sg(info["target"]), tp_far=None,
+                           rr_mid=info["rr"], trend=trend, touching=False, patterns="", cp=info,
+                           note=f"{info['name']} ({info['status']})"))
+    return out
+
+
 PATTERN_RANK = ["Morning Star", "Evening Star", "Three White Soldiers", "Three Black Crows",
                 "Bullish Engulfing", "Bearish Engulfing", "Piercing Line", "Dark Cloud Cover",
                 "Hammer", "Shooting Star", "Hanging Man", "Inverted Hammer", "Dragonfly Doji", "Gravestone Doji",
@@ -467,6 +496,8 @@ def plot_setup(df: pd.DataFrame, res: Result, lines, cfg: dict, outdir: Path, ba
     n = len(d)
     f = df.attrs.get("forming")
     first = max(0, n - bars)
+    if res.cp:                                         # make sure the whole pattern is visible
+        first = max(0, min(first, min(p[0] for p in res.cp["points"]) - 12))
     ext = 16                                          # empty room on the right for the R/R boxes
     x_end = n + ext
     fig, ax = plt.subplots(figsize=(11, 6.2), facecolor="#0b0b0b")
@@ -487,8 +518,15 @@ def plot_setup(df: pd.DataFrame, res: Result, lines, cfg: dict, outdir: Path, ba
     xs2 = np.arange(max(lw.first, first), x_end)
     ax.plot(xs2, lw.at(xs2), color="#3b6dff", lw=1.8)
 
-    entry = f["c"] if f else float(d.close[n - 1])
+    entry = res.cp["entry"] if res.cp else (f["c"] if f else float(d.close[n - 1]))
     x0 = n + 1
+    if res.cp:                                         # pattern points, neckline, target
+        pts = res.cp["points"]
+        ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=38, facecolors="none", edgecolors="#ffd54f", zorder=5)
+        (xa, ya), (xb, yb) = res.cp["neck_pts"]
+        ax.plot([xa, x_end - 4], [ya, ya + (yb - ya) * (x_end - 4 - xa) / max(xb - xa, 1)],
+                color="#ffd54f", lw=1.2, ls="--")
+        ax.text(xa, ya, " neckline", color="#ffd54f", fontsize=8, va="bottom")
     if res.side and res.stop and res.tp_mid:
         ax.axhline(entry, color="#ef5350", ls=":", lw=0.9)
         risk_lo, risk_hi = sorted((entry, res.stop))
@@ -497,9 +535,9 @@ def plot_setup(df: pd.DataFrame, res: Result, lines, cfg: dict, outdir: Path, ba
         ax.add_patch(Rectangle((x0, rew_lo), ext - 3, rew_hi - rew_lo, color="#26a69a", alpha=0.22))
         ax.text(x0 + 0.3, res.stop, f"SL {res.stop:g}", color="#ef9a9a", fontsize=8,
                 va="bottom" if res.side == "SHORT" else "top")
-        ax.text(x0 + 0.3, res.tp_mid, f"TP1 {res.tp_mid:g}  (RR {res.rr_mid:g})", color="#80cbc4", fontsize=8,
+        ax.text(x0 + 0.3, res.tp_mid, f"{'TP' if res.cp else 'TP1'} {res.tp_mid:g}  (RR {res.rr_mid:g})", color="#80cbc4", fontsize=8,
                 va="top" if res.side == "SHORT" else "bottom")
-    if res.patterns:
+    if res.patterns and not res.cp:
         on_live = bool(f) and "forming" in res.patterns.split("; ")[0]
         xi = n if on_live else n - 1
         if on_live:
@@ -515,20 +553,26 @@ def plot_setup(df: pd.DataFrame, res: Result, lines, cfg: dict, outdir: Path, ba
     ax.set_xlim(first - 1, x_end)
     ax.set_ylim(lo_v - pad, hi_v + pad)
     icon = "LONG" if res.side == "LONG" else "SHORT"
-    ax.set_title(f"{res.symbol.split('/')[0]}  {res.timeframe}  {icon} idea  |  {res.patterns or res.note}",
+    label = f"{res.cp['name']} ({res.cp['status']})" if res.cp else (res.patterns or res.note)
+    ax.set_title(f"{res.symbol.split('/')[0]}  {res.timeframe}  {icon} idea  |  {label}",
                  color="white", fontsize=11, loc="left")
     ax.tick_params(colors="#aaa", labelsize=8)
     ax.yaxis.tick_right()
     for s_ in ax.spines.values():
         s_.set_color("#333")
     outdir.mkdir(parents=True, exist_ok=True)
-    path = outdir / f"{res.symbol.split('/')[0]}_{res.timeframe}_{res.side or res.status}.png"
+    tag = (res.cp["name"].replace(" ", "") + "_" + res.cp["status"]) if res.cp else (res.side or res.status)
+    path = outdir / f"{res.symbol.split('/')[0]}_{res.timeframe}_{tag}.png"
     fig.savefig(path, dpi=100, bbox_inches="tight", facecolor=fig.get_facecolor())
     plt.close(fig)
     return path
 
 
 def fmt_short(r: Result) -> str:
+    if r.cp:
+        coin = r.symbol.split("/")[0]
+        return (f"{'🟢 LONG ' if r.side == 'LONG' else '🔴 SHORT'} {coin} {r.timeframe} | {r.cp['name']} "
+                f"({r.cp['status']}) | neck {r.cp['neck']:.6g} | SL {r.stop:g} | TP {r.tp_mid:g} | RR {r.rr_mid:g}")
     if r.side:
         coin = r.symbol.split("/")[0]
         s = (f"{'🟢 LONG ' if r.side == 'LONG' else '🔴 SHORT'} {coin} {r.timeframe} | px {r.price:g} | "
@@ -609,7 +653,21 @@ def telegram_test() -> int:
 
 def fmt_alert(r: Result) -> str:
     arrow = {"BREAKOUT_UP": "🟢", "BREAKDOWN": "🔴"}.get(r.status, "🟡")
-    if r.side:
+    if r.cp:
+        c = r.cp
+        long_ = r.side == "LONG"
+        head = f"{'🟢 LONG' if long_ else '🔴 SHORT'} idea (chart pattern): {r.symbol} {r.timeframe} - {c['name']}"
+        where = "lower" if long_ else "upper"
+        beyond = "above" if long_ else "below"
+        if c["status"] == "forming":
+            body = (f"FORMING at the {where} channel line - NOT confirmed yet.\n"
+                    f"Confirmation = a candle CLOSE {beyond} the neckline {c['neck']:.6g} (now {r.price}).\n"
+                    f"If it confirms: stop {r.stop} | target {r.tp_mid} (measured move) | R:R {r.rr_mid}")
+        else:
+            body = (f"CONFIRMED: closed {beyond} the neckline {c['neck']:.6g} ({c['bars_since_break']} bar(s) ago).\n"
+                    f"price {r.price} | stop {r.stop} | target {r.tp_mid} (measured move) | R:R {r.rr_mid}")
+        msg = f"{head}\n{body}\n{r.direction} channel, {r.trend} | touches {r.upper_touches}/{r.lower_touches} | quality {r.quality}/10"
+    elif r.side:
         msg = (f"{'🟢 LONG' if r.side == 'LONG' else '🔴 SHORT'} idea: {r.symbol} {r.timeframe} "
                f"({r.direction} channel, {r.trend})\n"
                f"{r.note} | price {r.price} | lower {r.lower} | upper {r.upper}\n"
@@ -727,6 +785,12 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
             photo = plot_result(df, res, lines, cfg, HERE / "charts")
         pnames = ",".join(sorted(x.split(" (")[0] for x in res.patterns.split("; "))) if res.patterns else ""
         key = f"{sym}|{tf}|{res.status}|{pnames}"
+        if getattr(args, "chart_patterns", False):
+            for cres in chart_pattern_alerts(df, res, lines, cfg):
+                ckey = f"CP|{sym}|{tf}|{cres.cp['name']}|{cres.cp['status']}"
+                if time.time() - seen.get(ckey, 0) > cfg["dedupe_hours"].get(tf, 24) * 3600:
+                    seen[ckey] = time.time()
+                    queue.append((cres.quality, cres, df, lines))
         ttl = cfg["dedupe_hours"].get(res.timeframe, 24) * 3600 if res.side else 86400
         if is_signal and time.time() - seen.get(key, 0) > ttl:   # alert once per ttl window
             seen[key] = time.time()
@@ -844,6 +908,9 @@ def main():
     ap.add_argument("--patterns", action="store_true",
                     help="alert only when a bullish/bearish candle pattern formed at the line; "
                          "one message + chart image per coin")
+    ap.add_argument("--chart-patterns", action="store_true",
+                    help="also send separate alerts for Double/Triple Top & Bottom and (Inverse) Head and Shoulders "
+                         "that end at a channel line")
     ap.add_argument("--max-alerts", type=int, default=20,
                     help="max separate messages per run (rest are listed in one extra message)")
     ap.add_argument("--paper", action="store_true",
