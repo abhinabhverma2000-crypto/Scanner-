@@ -1,0 +1,52 @@
+name: btc-study
+
+# Runs the BTC history study (all timeframes). Starts by itself when btc_study_trigger.txt changes,
+# or by hand from the Actions tab. Results are saved back into the repo (btc_study/REPORT.md + stats.json).
+on:
+  push:
+    paths:
+      - "btc_study_trigger.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: btc-study
+  cancel-in-progress: false
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Cache downloaded BTC candles
+        uses: actions/cache@v4
+        with:
+          path: btc_data
+          key: btc-data-v1-${{ github.run_id }}
+          restore-keys: btc-data-v1-
+      - name: Run the study
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          mkdir -p btc_study
+          python -u btc_study.py --budget-min 170 --telegram 2>&1 | tee btc_study/run.log
+      - name: Save results into the repo
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          tail -n 400 btc_study/run.log > btc_study/run_tail.log 2>/dev/null || true
+          rm -f btc_study/run.log
+          git add btc_study
+          git diff --cached --quiet || git commit -m "BTC study results"
+          git pull --rebase origin main
+          git push origin HEAD:main

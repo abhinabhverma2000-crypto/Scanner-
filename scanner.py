@@ -696,6 +696,104 @@ def fmt_alert(r: Result) -> str:
 # --------------------------------------------------------------------------- #
 # Main
 # --------------------------------------------------------------------------- #
+_BTC_STATS = None
+
+
+def btc_history_line(r: Result) -> str:
+    """How this kind of setup worked on BTC in the past (from btc_study/stats.json, made by btc_study.py)."""
+    global _BTC_STATS
+    if _BTC_STATS is None:
+        try:
+            _BTC_STATS = json.loads((HERE / "btc_study" / "stats.json").read_text())
+        except Exception:
+            _BTC_STATS = {}
+    st = (_BTC_STATS.get("stats") or {}).get(r.timeframe)
+    if not st or not r.side:
+        return ""
+    if r.cp:
+        kind, names = "chart", [f"{r.cp['name']} ({r.cp['status']})"]
+    else:
+        kind, names = "candle", [x.split(" (")[0] for x in r.patterns.split("; ")] if r.patterns else []
+    entry, label = None, ""
+    for nm in names + ["ANY"]:
+        e = st.get(f"{kind}|{nm}|{r.side}")
+        if e and e.get("channel", {}).get("all", {}).get("n", 0) >= 30:
+            entry, label = e, nm
+            break
+    if entry is None:
+        return f"\n📚 BTC history ({r.timeframe}): too few past cases of this setup to say anything."
+    a = entry["channel"]["all"]
+    b = entry.get("pct2", {}).get("all", {})
+    rec = entry["channel"].get("recent", {})
+    line = (f"\n📚 BTC history ({r.timeframe}, {label if label != 'ANY' else 'any pattern'} {r.side}, "
+            f"{_BTC_STATS.get('info', {}).get(r.timeframe, {}).get('from', '?')[:4]}-now): "
+            f"{a['n']} past trades. To channel middle: win {a['win']:.0f}%, avg {a['avg']:+.2f}% per trade after costs")
+    if b.get("n"):
+        line += f" | +2%/-0.5%: win {b['win']:.0f}%, avg {b['avg']:+.2f}%"
+    if rec.get("n", 0) >= 10:
+        line += f" | last 3y (channel): avg {rec['avg']:+.2f}% ({rec['n']} trades)"
+    return line + "\n(history is not a promise; negative avg = it lost money on average)"
+
+
+def is_btc(r: Result) -> bool:
+    return r.symbol.split("/")[0] in ("BTC", "XBT")
+
+
+def btc_text(r: Result) -> str:
+    return "₿ BTC SIGNAL (separate)\n" + fmt_alert(r) + btc_history_line(r)
+
+
+BTC_SNAPSHOT_TFS = ["5m", "15m", "30m", "1h", "2h", "4h", "1d"]
+
+
+def btc_snapshot(cfg: dict, args) -> None:
+    """One separate message: where BTC stands in the channel on EVERY timeframe + any live setup with its history."""
+    import hyperliquid as hl
+    lines, setups = [], []
+    for tf in BTC_SNAPSHOT_TFS:
+        try:
+            df = hl.fetch_candles("BTC", tf, cfg["lookback"])
+        except Exception as e:
+            lines.append(f"{tf}: no data ({e})")
+            continue
+        time.sleep(float(getattr(args, "hl_delay", 1.0)))
+        out = analyse(df, "BTC/USDC", tf, cfg)
+        if out is None:
+            lines.append(f"{tf}: no clear channel")
+            continue
+        res, lines_ = out
+        pos = f"{res.pos_in_channel * 100:.0f}% up the channel"
+        if res.side:
+            res.patterns = find_patterns(df, res, cfg)
+            tag = f"{res.status} -> {res.side} zone"
+            if res.patterns:
+                tag += f", candle: {res.patterns.split(' (')[0]}"
+            lines.append(f"{tf}: {res.direction} | {pos} | {tag} | stop {res.stop} / mid {res.tp_mid} (R:R {res.rr_mid})")
+            if res.patterns and res.quality >= cfg["min_quality"]:
+                setups.append(res)
+        else:
+            lines.append(f"{tf}: {res.direction} | {pos} | {res.status}")
+        if tf in cfg["cp_timeframes"]:
+            for c_ in chart_pattern_alerts(df, res, lines_, cfg):
+                lines.append(f"   chart pattern: {c_.cp['name']} ({c_.cp['status']}) {c_.side}, neckline {c_.cp['neck']:.6g}")
+                setups.append(c_)
+    price = None
+    try:
+        price = hl.load_universe().get("BTC").mark_price
+    except Exception:
+        pass
+    msg = "₿ BTC snapshot - every timeframe" + (f" | price {price:,.1f}" if price else "") + "\n" + "\n".join(lines)
+    if setups:
+        msg += "\n\nSetups on the line right now:"
+        for r in setups:
+            what = r.cp["name"] if r.cp else r.patterns.split(" (")[0]
+            msg += f"\n• {r.timeframe} {r.side} - {what}" + btc_history_line(r).replace("\n", " ")
+    else:
+        msg += "\n\nNo candle/chart-pattern setup at a channel line on BTC right now."
+    print(msg)
+    telegram(msg[:4000])
+
+
 def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     results = []
     jobs = []
@@ -803,15 +901,17 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
             else:
                 telegram(fmt_alert(res), photo)
     if queue:
-        queue.sort(key=lambda x: x[0], reverse=True)         # best channels first
+        queue.sort(key=lambda x: (not is_btc(x[1]), -x[0]))   # BTC first (outside the cap), then best channels first
         cap = int(getattr(args, "max_alerts", 20))
+        n_btc = sum(1 for x in queue if is_btc(x[1]))
+        cap += n_btc
         for q, r, d_, ln in queue[:cap]:
             pic = None
             try:
                 pic = plot_setup(d_, r, ln, cfg, HERE / "charts")
             except Exception as e:                           # a chart problem must never block the alert
                 print(f"[chart error] {r.symbol} {r.timeframe}: {e}", file=sys.stderr)
-            telegram(fmt_alert(r), pic)
+            telegram(btc_text(r) if is_btc(r) else fmt_alert(r), pic)
             time.sleep(1.2)                                   # Telegram allows ~1 message / second / chat
         rest = queue[cap:]
         if rest:
@@ -917,6 +1017,8 @@ def main():
                          "that end at a channel line")
     ap.add_argument("--max-alerts", type=int, default=20,
                     help="max separate messages per run (rest are listed in one extra message)")
+    ap.add_argument("--btc-snapshot", action="store_true",
+                    help="send one separate message with BTC on every timeframe (needs --hyperliquid)")
     ap.add_argument("--paper", action="store_true",
                     help="paper-trade the alerts with FAKE money (needs --hyperliquid); results sent to Telegram")
     ap.add_argument("--paper-report", action="store_true", help="send the current paper-trading standings and exit")
@@ -981,6 +1083,11 @@ def main():
         t0 = time.strftime("%Y-%m-%d %H:%M:%S")
         print(f"\n=== scan {t0} ===")
         results = scan_once(cfg, ex, args, seen)
+        if getattr(args, "btc_snapshot", False) and use_hl:
+            try:
+                btc_snapshot(cfg, args)
+            except Exception as e:                       # never let the snapshot break the scan / paper step
+                print(f"[btc snapshot] failed: {e}", file=sys.stderr)
         if args.paper:
             if use_hl:
                 paper_step(args)
