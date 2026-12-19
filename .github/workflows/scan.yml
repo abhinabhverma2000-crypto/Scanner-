@@ -2,7 +2,7 @@ name: trendline-scan
 
 on:
   schedule:
-    - cron: "*/15 * * * *"     # every 15 minutes (GitHub may delay a few minutes)
+    - cron: "*/30 * * * *"     # every 30 minutes = ~1,450 runs/month, inside the free 2,000 minutes
   workflow_dispatch:            # lets you press "Run workflow" by hand to test
     inputs:
       test_message:

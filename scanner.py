@@ -59,10 +59,15 @@ DEFAULTS = {
     "min_channel_atr": 3.0,             # ignore channels thinner than this
     "slope_flat_pct_per_100": 1.0,      # |slope| below this (%/100 bars) = flat
     "max_signal_age_bars": 12,          # breakout counts as "fresh" up to this
+    "max_age_by_tf": {},                # per-timeframe override of max_signal_age_bars
     "min_quality": 5.0,                 # ignore weak channels when alerting
     "volume_confirm": False,            # True = alert only if breakout volume is high
     "volume_mult": 1.5,                 # ...at least this x the 20-bar average
 }
+
+
+def max_age(cfg: dict, tf: str) -> int:
+    return int(cfg.get("max_age_by_tf", {}).get(tf, cfg["max_signal_age_bars"]))
 
 
 def load_config(path: Optional[str]) -> dict:
@@ -301,7 +306,7 @@ def analyse(df: pd.DataFrame, symbol: str, tf: str, cfg: dict) -> Optional[Resul
 
     note = ""
     if status in ("BREAKOUT_UP", "BREAKDOWN"):
-        if since <= cfg["max_signal_age_bars"]:
+        if since <= max_age(cfg, tf):
             note = f"fresh: {since + 0} bars ago"
         else:
             note = "older break"
@@ -482,7 +487,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
             enrich_variational(res, listings)
         results.append(res)
         is_signal = (res.status in ("BREAKOUT_UP", "BREAKDOWN")
-                     and res.bars_since_break <= cfg["max_signal_age_bars"]
+                     and res.bars_since_break <= max_age(cfg, res.timeframe)
                      and res.quality >= cfg["min_quality"]
                      and (not cfg["volume_confirm"] or res.vol_ratio >= cfg["volume_mult"]))
         photo = None
