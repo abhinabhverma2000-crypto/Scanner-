@@ -951,6 +951,36 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     return results
 
 
+def scale_step(st: dict, args, hl_ctx: dict, now: int) -> None:
+    """Second paper test (scale-out + trailing). Lives inside the paper state under "scale"; never breaks the first test."""
+    import copy
+    import paper2 as S
+    try:
+        sc = copy.deepcopy(st.get("scale"))
+        if sc is None:
+            sc = S.new_state(args.paper_capital, args.paper_size, args.paper_hours, args.paper_fee, args.paper_slip, now)
+            msg = (f"📒 NEW paper test started (fake money): SCALE-OUT, ${args.paper_capital:g} fund, "
+                   f"${args.paper_size:g} per trade.\nEnds {S.P._t(sc['end_ms'])} IST.\n{S.TEXT}\n"
+                   "Runs next to the first test, which is unchanged.")
+            print(msg)
+            telegram(msg)
+        if not sc["finalized"]:
+            events = S.update_open(sc, now)
+            if now >= sc["end_ms"]:
+                events += S.finalize(sc, hl_ctx, now)
+                rep_ = S.report(sc, None, final=True)
+                print(rep_)
+                telegram(rep_)
+            else:
+                events += S.open_trades(sc, getattr(args, "_signals", []), hl_ctx, now)
+            if events:
+                telegram("📒 Scale-out paper update\n" + "\n".join(events[:30]))
+            print(f"[scale] {len(sc['closed'])} closed, {len(sc['open'])} open | events this run: {len(events)}")
+        st["scale"] = sc
+    except Exception as e:                                  # the first test must never suffer from the second
+        print(f"[scale] step failed, skipped: {e}", file=sys.stderr)
+
+
 def paper_step(args) -> None:
     """Fake-money trading that follows the alerts. Never touches a real account."""
     import paper as P
@@ -973,6 +1003,7 @@ def paper_step(args) -> None:
         telegram(msg)
     if st["finalized"]:
         print("[paper] test already finished - run the workflow with paper_reset=true to start a new one")
+        scale_step(st, args, hl_ctx, now)
         P.save(args.paper_state, st)
         return
     events = P.update_open(st, now)                              # 1) did open trades hit stop/target?
@@ -985,6 +1016,7 @@ def paper_step(args) -> None:
         events += P.open_trades(st, getattr(args, "_signals", []), hl_ctx, now)
         if events:
             telegram("📒 Paper update\n" + "\n".join(events[:30]))
+    scale_step(st, args, hl_ctx, now)
     P.save(args.paper_state, st)
     n_open = len(st["open"])
     print(f"[paper] {len(st['closed'])} closed, {n_open} open | events this run: {len(events)}")
@@ -1087,6 +1119,9 @@ def main():
             except Exception:
                 ctx = None
             msg = P.report(st, ctx, final=st["finalized"])
+            if st.get("scale"):
+                import paper2 as S
+                msg += "\n\n" + S.report(st["scale"], ctx, final=st["scale"]["finalized"])
         print(msg)
         telegram(msg)
         sys.exit(0)
