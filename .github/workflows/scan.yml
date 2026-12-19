@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "*/15 * * * *"     # every 15 minutes (GitHub may delay a few minutes)
   workflow_dispatch:            # lets you press "Run workflow" by hand to test
+    inputs:
+      test_message:
+        description: "Send a test Telegram message (type true) instead of scanning"
+        default: "false"
 
 jobs:
   scan:
@@ -22,7 +26,14 @@ jobs:
           path: state.json
           key: scan-state-${{ github.run_id }}
           restore-keys: scan-state-
+      - name: Telegram test message
+        if: github.event.inputs.test_message == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scanner.py --test-telegram
       - name: Scan
+        if: github.event.inputs.test_message != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

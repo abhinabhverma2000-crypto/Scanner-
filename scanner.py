@@ -389,6 +389,37 @@ def enrich_variational(res: Result, listings: dict) -> None:
     res.var_oi_skew = round(L.long_oi / tot, 2) if tot > 0 else None
 
 
+def telegram_test() -> int:
+    """Send one test message and say plainly what happened (never prints the token)."""
+    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    if not token:
+        print("TEST FAILED: secret TELEGRAM_BOT_TOKEN is missing or empty in GitHub.")
+        return 1
+    if not chat:
+        print("TEST FAILED: secret TELEGRAM_CHAT_ID is missing or empty in GitHub.")
+        return 1
+    import requests
+    try:
+        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                          data={"chat_id": chat, "text": "Scanner connected. Test message OK."}, timeout=20)
+    except Exception as e:
+        print(f"TEST FAILED: could not reach Telegram ({type(e).__name__}).")
+        return 1
+    try:
+        desc = r.json().get("description", "")
+    except Exception:
+        desc = r.text[:200]
+    if r.ok:
+        print("TEST OK: message sent. Check Telegram.")
+        return 0
+    print(f"TEST FAILED: Telegram said HTTP {r.status_code}: {desc}")
+    if r.status_code == 401:
+        print("-> token is wrong or was revoked. Copy the newest token from @BotFather.")
+    elif r.status_code == 400:
+        print("-> chat id is wrong, or you have not pressed Start on your bot yet.")
+    return 1
+
+
 def fmt_alert(r: Result) -> str:
     arrow = {"BREAKOUT_UP": "🟢", "BREAKDOWN": "🔴"}.get(r.status, "🟡")
     msg = (f"{arrow} {r.symbol} {r.timeframe}: {r.status} of {r.direction} channel\n"
@@ -496,6 +527,7 @@ def main():
     ap.add_argument("--csv-symbol", default="CSV")
     ap.add_argument("--csv-tf", default="?")
     ap.add_argument("--json", help="also write results to this json file")
+    ap.add_argument("--test-telegram", action="store_true", help="send one test message and exit")
     ap.add_argument("--state", help="json file that remembers alerts already sent (for scheduled runs)")
     ap.add_argument("--variational", action="store_true",
                     help="add Variational listing/funding/spread info to every result")
@@ -505,6 +537,8 @@ def main():
                     help="also scan the N most active Variational perps that Bybit lists")
     args = ap.parse_args()
 
+    if args.test_telegram:
+        sys.exit(telegram_test())
     if args.var_only or args.var_top:
         args.variational = True
     cfg = load_config(args.config)
