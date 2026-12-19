@@ -13,6 +13,12 @@ on:
       timeframes:
         description: "Timeframes for a manual scan, e.g. 15m or 5m 15m 1h"
         default: "15m"
+      paper_report:
+        description: "Type true to send the paper-trading standings to Telegram (no scan)"
+        default: "false"
+      paper_reset:
+        description: "Type true to start a NEW 24h paper-trading test (clears the old one)"
+        default: "false"
 
 # Only one scan at a time; a newer waiting run replaces an older waiting one.
 concurrency:
@@ -33,7 +39,9 @@ jobs:
       - name: Restore list of alerts already sent
         uses: actions/cache@v4
         with:
-          path: state.json
+          path: |
+            state.json
+            paper.json
           key: scan-state-${{ github.run_id }}
           restore-keys: scan-state-
       - name: Telegram test message
@@ -42,13 +50,20 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scanner.py --test-telegram
+      - name: Paper-trading standings
+        if: github.event.inputs.paper_report == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scanner.py --paper-report --paper-state paper.json
       - name: Scan Hyperliquid coins - candle patterns at channel lines
-        if: github.event.inputs.test_message != 'true'
+        if: github.event.inputs.test_message != 'true' && github.event.inputs.paper_report != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SCHEDULE: ${{ github.event.schedule }}
           MANUAL_TF: ${{ github.event.inputs.timeframes }}
+          PAPER_RESET: ${{ github.event.inputs.paper_reset }}
         run: |
           case "$SCHEDULE" in
             "*/15 * * * *") TF="5m 15m" ;;
@@ -57,6 +72,9 @@ jobs:
             *)              TF="${MANUAL_TF:-15m}" ;;
           esac
           echo "Timeframes this run: $TF"
+          EXTRA=""
+          if [ "$PAPER_RESET" = "true" ]; then EXTRA="--paper-reset"; fi
           # --hl-min-volume 0 = every listed coin, including very thin ones (raise it, e.g. 500000, to skip thin coins).
           python scanner.py --hyperliquid all --hl-min-volume 0 --hl-delay 1.1 \
-            --timeframes $TF --mode bounce --patterns --max-alerts 20 --only-signals --variational --state state.json
+            --timeframes $TF --mode bounce --patterns --max-alerts 20 --only-signals --variational --state state.json \
+            --paper --paper-state paper.json --paper-capital 1000 --paper-size 50 --paper-hours 24 $EXTRA

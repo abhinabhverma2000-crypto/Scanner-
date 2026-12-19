@@ -696,6 +696,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
         args.failed = True
     digest: list = []
     queue: list = []
+    fresh: list = []
     for sym, tf, df in jobs:
         out = analyse(df, sym, tf, cfg)
         if out is None:
@@ -729,6 +730,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
         ttl = cfg["dedupe_hours"].get(res.timeframe, 24) * 3600 if res.side else 86400
         if is_signal and time.time() - seen.get(key, 0) > ttl:   # alert once per ttl window
             seen[key] = time.time()
+            fresh.append(res)
             if getattr(args, "digest", False):
                 digest.append((res.quality, fmt_short(res)))
             elif getattr(args, "patterns", False):
@@ -753,7 +755,44 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     if digest:
         digest.sort(reverse=True)               # best-quality channels first
         send_digest([ln for _, ln in digest])
+    args._signals, args._hl_ctx = fresh, hl_ctx     # used by the paper-trading step
     return results
+
+
+def paper_step(args) -> None:
+    """Fake-money trading that follows the alerts. Never touches a real account."""
+    import paper as P
+    hl_ctx = getattr(args, "_hl_ctx", None)
+    if not hl_ctx:
+        print("[paper] no Hyperliquid prices this run - paper step skipped")
+        return
+    now = int(time.time() * 1000)
+    st = None if args.paper_reset else P.load(args.paper_state)
+    if st is None:
+        st = P.new_state(args.paper_capital, args.paper_size, args.paper_hours,
+                         args.paper_fee, args.paper_slip, now)
+        msg = (f"📒 Paper trading started (fake money): ${args.paper_capital:g} per strategy, "
+               f"${args.paper_size:g} per trade.\nEnds {P._t(st['end_ms'])} IST. "
+               f"Strategies: " + ", ".join(P.BOOKS))
+        print(msg)
+        telegram(msg)
+    if st["finalized"]:
+        print("[paper] test already finished - run the workflow with paper_reset=true to start a new one")
+        P.save(args.paper_state, st)
+        return
+    events = P.update_open(st, now)                              # 1) did open trades hit stop/target?
+    if now >= st["end_ms"]:                                      # 2a) time is up: close the rest, report
+        events += P.finalize(st, hl_ctx, now)
+        rep_ = P.report(st, None, final=True)
+        print(rep_)
+        telegram(rep_)
+    else:                                                        # 2b) open trades for this run's alerts
+        events += P.open_trades(st, getattr(args, "_signals", []), hl_ctx, now)
+        if events:
+            telegram("📒 Paper update\n" + "\n".join(events[:30]))
+    P.save(args.paper_state, st)
+    n_open = len(st["open"])
+    print(f"[paper] {len(st['closed'])} closed, {n_open} open | events this run: {len(events)}")
 
 
 def print_table(results: list[Result], only_signals: bool, cfg: dict, mode: str = "all"):
@@ -807,6 +846,16 @@ def main():
                          "one message + chart image per coin")
     ap.add_argument("--max-alerts", type=int, default=20,
                     help="max separate messages per run (rest are listed in one extra message)")
+    ap.add_argument("--paper", action="store_true",
+                    help="paper-trade the alerts with FAKE money (needs --hyperliquid); results sent to Telegram")
+    ap.add_argument("--paper-report", action="store_true", help="send the current paper-trading standings and exit")
+    ap.add_argument("--paper-reset", action="store_true", help="throw away the old paper test and start a new one")
+    ap.add_argument("--paper-state", default="paper.json")
+    ap.add_argument("--paper-capital", type=float, default=1000.0, help="fake fund per strategy, $")
+    ap.add_argument("--paper-size", type=float, default=50.0, help="fake $ per trade")
+    ap.add_argument("--paper-hours", type=float, default=24.0, help="length of the test")
+    ap.add_argument("--paper-fee", type=float, default=0.045, help="taker fee %% per side (Hyperliquid base rate)")
+    ap.add_argument("--paper-slip", type=float, default=0.03, help="assumed slippage %% per side")
     ap.add_argument("--digest", action="store_true",
                     help="send ONE Telegram message listing every new signal of the run (no per-coin messages)")
     ap.add_argument("--hl-coins", nargs="+", metavar="COIN", help="scan these Hyperliquid coins, e.g. BTC ETH SOL")
@@ -824,6 +873,21 @@ def main():
 
     if args.test_telegram:
         sys.exit(telegram_test())
+    if args.paper_report:
+        import paper as P
+        import hyperliquid as hl
+        st = P.load(args.paper_state)
+        if st is None:
+            msg = "No paper-trading test has been started yet."
+        else:
+            try:
+                ctx = hl.load_universe()
+            except Exception:
+                ctx = None
+            msg = P.report(st, ctx, final=st["finalized"])
+        print(msg)
+        telegram(msg)
+        sys.exit(0)
     if args.var_only or args.var_top:
         args.variational = True
     cfg = load_config(args.config)
@@ -846,6 +910,11 @@ def main():
         t0 = time.strftime("%Y-%m-%d %H:%M:%S")
         print(f"\n=== scan {t0} ===")
         results = scan_once(cfg, ex, args, seen)
+        if args.paper:
+            if use_hl:
+                paper_step(args)
+            else:
+                print("[paper] --paper needs --hyperliquid (it uses Hyperliquid prices) - skipped")
         if args.state:                                   # forget alerts older than 24h, then save
             now = time.time()
             seen = {k: v for k, v in seen.items() if now - v < 4 * 86400}
