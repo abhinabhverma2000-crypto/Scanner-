@@ -12,7 +12,7 @@ on:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,6 +37,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        # Bybit/Binance often refuse GitHub's US servers, so OKX is used here.
-        # To change: replace okx with kucoin / gate / bitget / mexc.
-        run: python scanner.py --exchange okx --only-signals --plot --variational --state state.json
+        # Scans the 25 most active Hyperliquid perps (public data, no key).
+        # Change 25 to scan more/fewer coins. To go back to your own coin list on OKX use:
+        #   python scanner.py --exchange okx --only-signals --plot --variational --state state.json
+        run: python scanner.py --hyperliquid 25 --only-signals --plot --variational --state state.json

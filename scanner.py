@@ -235,6 +235,10 @@ class Result:
     var_funding_apr: Optional[float] = None    # annualised funding, 0.1095 = 10.95 %
     var_spread_bps: Optional[float] = None
     var_oi_skew: Optional[float] = None        # long OI / (long+short OI)
+    # --- filled only with --hyperliquid ---
+    hl_funding_apr: Optional[float] = None
+    hl_oi_usd: Optional[float] = None
+    hl_vol24h_usd: Optional[float] = None
 
 
 def analyse(df: pd.DataFrame, symbol: str, tf: str, cfg: dict) -> Optional[Result]:
@@ -430,6 +434,10 @@ def fmt_alert(r: Result) -> str:
     msg = (f"{arrow} {r.symbol} {r.timeframe}: {r.status} of {r.direction} channel\n"
            f"price {r.price} | upper {r.upper} | lower {r.lower}\n"
            f"touches {r.upper_touches}/{r.lower_touches} | quality {r.quality}/10 | vol x{r.vol_ratio} | {r.note}")
+    if r.hl_vol24h_usd is not None:
+        f = "n/a" if r.hl_funding_apr is None else f"{r.hl_funding_apr * 100:.1f}%/yr"
+        msg += (f"\nHyperliquid: funding {f} | OI ${(r.hl_oi_usd or 0) / 1e6:.1f}M | "
+                f"24h vol ${(r.hl_vol24h_usd or 0) / 1e6:.1f}M")
     if r.var_listed is True:
         f = "n/a" if r.var_funding_apr is None else f"{r.var_funding_apr * 100:.1f}%/yr"
         msg += (f"\nVariational: listed | mark {r.var_price} | funding {f} | "
@@ -468,8 +476,26 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     if listings and getattr(args, "var_only", False):
         import variational as v
         cfg = dict(cfg, symbols=[s for s in cfg["symbols"] if v.base_of(s) in listings])
+    hl_ctx = {}
     if args.csv:
         jobs.append((args.csv_symbol, args.csv_tf, load_csv(args.csv)))
+    elif getattr(args, "hyperliquid", 0) or getattr(args, "hl_coins", None):
+        import hyperliquid as hl
+        try:
+            hl_ctx = hl.load_universe()
+        except Exception as e:
+            print(f"[hyperliquid] universe unavailable: {e}", file=sys.stderr)
+        coins = args.hl_coins or hl.top_coins(hl_ctx, args.hyperliquid, args.hl_min_volume)
+        delay = float(getattr(args, "hl_delay", 1.0))
+        print(f"[hyperliquid] scanning {len(coins)} coins x {len(cfg['timeframes'])} timeframes: {' '.join(coins)}")
+        for coin in coins:
+            for tf in cfg["timeframes"]:
+                try:
+                    df = hl.fetch_candles(coin, tf, cfg["lookback"])
+                    jobs.append((f"{coin}/USDC", tf, df))
+                except Exception as e:
+                    print(f"[skip] {coin} {tf}: {e}", file=sys.stderr)
+                time.sleep(delay)
     else:
         for sym in cfg["symbols"]:
             for tf in cfg["timeframes"]:
@@ -478,6 +504,9 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
                 except Exception as e:
                     print(f"[skip] {sym} {tf}: {e}", file=sys.stderr)
 
+    if not jobs and not args.csv:
+        print("ERROR: no candle data could be downloaded (exchange blocked or down?)", file=sys.stderr)
+        args.failed = True
     for sym, tf, df in jobs:
         out = analyse(df, sym, tf, cfg)
         if out is None:
@@ -485,6 +514,11 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
         res, lines = out
         if listings is not None:
             enrich_variational(res, listings)
+        if hl_ctx:
+            c = hl_ctx.get(sym.split("/")[0])
+            if c is not None:
+                res.hl_funding_apr = None if c.funding_apr is None else round(c.funding_apr, 4)
+                res.hl_oi_usd, res.hl_vol24h_usd = round(c.open_interest_usd), round(c.day_volume_usd)
         results.append(res)
         is_signal = (res.status in ("BREAKOUT_UP", "BREAKDOWN")
                      and res.bars_since_break <= max_age(cfg, res.timeframe)
@@ -513,6 +547,8 @@ def print_table(results: list[Result], only_signals: bool, cfg: dict):
     df = df.sort_values(["_o", "quality"], ascending=[True, False]).drop(columns="_o")
     cols = ["symbol", "timeframe", "status", "direction", "price", "upper", "lower",
             "pos_in_channel", "upper_touches", "lower_touches", "bars_since_break", "quality", "vol_ratio", "note"]
+    if df["hl_vol24h_usd"].notna().any():
+        cols += ["hl_funding_apr", "hl_oi_usd", "hl_vol24h_usd"]
     if df["var_listed"].notna().any():
         cols += ["var_listed", "var_basis_pct", "var_funding_apr", "var_spread_bps", "var_oi_skew"]
     with pd.option_context("display.width", 200, "display.max_columns", None):
@@ -534,6 +570,13 @@ def main():
     ap.add_argument("--json", help="also write results to this json file")
     ap.add_argument("--test-telegram", action="store_true", help="send one test message and exit")
     ap.add_argument("--state", help="json file that remembers alerts already sent (for scheduled runs)")
+    ap.add_argument("--hyperliquid", type=int, default=0, metavar="N",
+                    help="scan the N most active Hyperliquid perps (public data, no key); ignores config symbols")
+    ap.add_argument("--hl-coins", nargs="+", metavar="COIN", help="scan these Hyperliquid coins, e.g. BTC ETH SOL")
+    ap.add_argument("--hl-min-volume", type=float, default=2_000_000,
+                    help="skip coins with 24h volume below this many USD (default 2,000,000)")
+    ap.add_argument("--hl-delay", type=float, default=1.0,
+                    help="seconds to wait between Hyperliquid requests (rate-limit safety)")
     ap.add_argument("--variational", action="store_true",
                     help="add Variational listing/funding/spread info to every result")
     ap.add_argument("--var-only", action="store_true",
@@ -554,7 +597,8 @@ def main():
     if args.exchange:
         cfg["exchange"] = args.exchange
 
-    ex = None if args.csv else make_exchange(cfg)
+    use_hl = bool(args.hyperliquid or args.hl_coins)
+    ex = None if (args.csv or use_hl) else make_exchange(cfg)
     seen: dict = {}
     if args.state and Path(args.state).exists():
         try:
@@ -573,6 +617,8 @@ def main():
         if args.json:
             Path(args.json).write_text(json.dumps([asdict(r) for r in results], indent=2))
         if not args.watch:
+            if getattr(args, "failed", False):
+                sys.exit(1)          # red cross in GitHub instead of a silent green tick
             break
         time.sleep(args.watch)
 
