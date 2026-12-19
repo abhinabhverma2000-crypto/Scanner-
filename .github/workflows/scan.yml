@@ -3,6 +3,7 @@ name: trendline-scan
 on:
   schedule:
     - cron: "*/15 * * * *"     # every 15 min  -> 5m + 15m charts
+    - cron: "2,32 * * * *"     # every 30 min (:02, :32) -> 30m charts
     - cron: "7 * * * *"        # hourly (:07)  -> 1h + 2h charts
     - cron: "12 */4 * * *"     # every 4 hours -> 4h + 1d charts
   workflow_dispatch:            # lets you press "Run workflow" by hand to test
@@ -67,6 +68,7 @@ jobs:
         run: |
           case "$SCHEDULE" in
             "*/15 * * * *") TF="5m 15m" ;;
+            "2,32 * * * *") TF="30m" ;;
             "7 * * * *")    TF="1h 2h" ;;
             "12 */4 * * *") TF="4h 1d" ;;
             *)              TF="${MANUAL_TF:-15m}" ;;

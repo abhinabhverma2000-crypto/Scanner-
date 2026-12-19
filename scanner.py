@@ -62,7 +62,7 @@ DEFAULTS = {
     "cp_timeframes": ["1h", "2h", "4h", "1d"],   # chart patterns only on these (nothing below 1h)
     "cp_min_rr": 0.5,                   # chart patterns: a measured move is ~1:1 by design, so a lower floor
     "pattern_min_elapsed": 0.5,         # a still-forming candle only counts once this fraction is done                      # bounce alert needs reward(to middle) / risk >= this
-    "dedupe_hours": {"5m": 2, "15m": 4, "1h": 12, "2h": 24, "4h": 48, "1d": 96},
+    "dedupe_hours": {"5m": 2, "15m": 4, "30m": 8, "1h": 12, "2h": 24, "4h": 48, "1d": 96},
     "min_channel_atr": 3.0,             # ignore channels thinner than this
     "slope_flat_pct_per_100": 1.0,      # |slope| below this (%/100 bars) = flat
     "max_signal_age_bars": 12,          # breakout counts as "fresh" up to this
