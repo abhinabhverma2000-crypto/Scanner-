@@ -60,6 +60,7 @@ DEFAULTS = {
     "stop_atr": 0.5,                    # stop sits this many ATRs beyond the channel line
     "min_rr": 1.0,
     "cp_timeframes": ["1h", "2h", "4h", "1d"],   # chart patterns only on these (nothing below 1h)
+    "coin_cooldown_hours": 24,                     # a coin that got a chart is not charted again for this long (0 = off)
     "cp_min_rr": 0.5,                   # chart patterns: a measured move is ~1:1 by design, so a lower floor
     "pattern_min_elapsed": 0.5,         # a still-forming candle only counts once this fraction is done                      # bounce alert needs reward(to middle) / risk >= this
     "dedupe_hours": {"5m": 2, "15m": 4, "30m": 8, "1h": 12, "2h": 24, "4h": 48, "1d": 96},
@@ -743,6 +744,14 @@ def btc_text(r: Result) -> str:
     return "₿ BTC SIGNAL (separate)\n" + fmt_alert(r) + btc_history_line(r)
 
 
+TF_PERIOD_MIN = {"5m": 15, "15m": 15, "30m": 30, "1h": 60, "2h": 120, "4h": 240, "1d": 240}
+
+
+def due_timeframes(cfg: dict, seen: dict, now: float) -> list:
+    """Timeframes whose turn has come: 5m/15m every ~15 min, 30m every 30, 1h hourly, 2h every 2h, 4h and 1d every 4h."""
+    return [tf for tf in cfg["timeframes"] if now - seen.get("LAST|" + tf, 0) >= TF_PERIOD_MIN.get(tf, 60) * 60 * 0.85]
+
+
 BTC_SNAPSHOT_TFS = ["5m", "15m", "30m", "1h", "2h", "4h", "1d"]
 
 
@@ -902,6 +911,20 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
                 telegram(fmt_alert(res), photo)
     if queue:
         queue.sort(key=lambda x: (not is_btc(x[1]), -x[0]))   # BTC first (outside the cap), then best channels first
+        # one chart per coin per cooldown window (default 24h): once a coin's chart was sent, no more charts for that coin
+        cool = float(cfg.get("coin_cooldown_hours", 24)) * 3600
+        if cool > 0:
+            picked, taken, skipped = [], set(), 0
+            for item in queue:
+                coin = item[1].symbol.split("/")[0]
+                if coin in taken or time.time() - seen.get("COIN|" + coin, 0) < cool:
+                    skipped += 1
+                    continue
+                taken.add(coin)
+                picked.append(item)
+            if skipped:
+                print(f"[cooldown] {skipped} alert(s) not sent: that coin already got a chart in the last {cool / 3600:g}h")
+            queue = picked
         cap = int(getattr(args, "max_alerts", 20))
         n_btc = sum(1 for x in queue if is_btc(x[1]))
         cap += n_btc
@@ -912,6 +935,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
             except Exception as e:                           # a chart problem must never block the alert
                 print(f"[chart error] {r.symbol} {r.timeframe}: {e}", file=sys.stderr)
             telegram(btc_text(r) if is_btc(r) else fmt_alert(r), pic)
+            seen["COIN|" + r.symbol.split("/")[0]] = time.time()
             time.sleep(1.2)                                   # Telegram allows ~1 message / second / chat
         rest = queue[cap:]
         if rest:
@@ -1017,6 +1041,8 @@ def main():
                          "that end at a channel line")
     ap.add_argument("--max-alerts", type=int, default=20,
                     help="max separate messages per run (rest are listed in one extra message)")
+    ap.add_argument("--auto-timeframes", action="store_true",
+                    help="scan only the timeframes that are due (needs --state); used by the self-running workflow")
     ap.add_argument("--btc-snapshot", action="store_true",
                     help="send one separate message with BTC on every timeframe (needs --hyperliquid)")
     ap.add_argument("--paper", action="store_true",
@@ -1082,8 +1108,18 @@ def main():
     while True:
         t0 = time.strftime("%Y-%m-%d %H:%M:%S")
         print(f"\n=== scan {t0} ===")
-        results = scan_once(cfg, ex, args, seen)
-        if getattr(args, "btc_snapshot", False) and use_hl:
+        due = None
+        if getattr(args, "auto_timeframes", False):
+            due = due_timeframes(cfg, seen, time.time())
+            print(f"[auto] timeframes due this run: {' '.join(due) or 'none'}")
+            cfg["timeframes"] = due
+        scan_started = time.time()
+        results = scan_once(cfg, ex, args, seen) if cfg["timeframes"] else []
+        if due is not None and not getattr(args, "failed", False):
+            for tf_ in due:
+                seen["LAST|" + tf_] = scan_started
+        want_snap = getattr(args, "btc_snapshot", False) or (due is not None and "4h" in due)
+        if want_snap and use_hl:
             try:
                 btc_snapshot(cfg, args)
             except Exception as e:                       # never let the snapshot break the scan / paper step
