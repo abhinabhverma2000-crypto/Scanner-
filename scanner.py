@@ -58,7 +58,8 @@ DEFAULTS = {
     "near_pct": 0.12,                   # "near" = within 12% of channel width from a line
     "mode": "bounce",                   # bounce = near-line trades | breakout | all
     "stop_atr": 0.5,                    # stop sits this many ATRs beyond the channel line
-    "min_rr": 1.0,                      # bounce alert needs reward(to middle) / risk >= this
+    "min_rr": 1.0,
+    "pattern_min_elapsed": 0.5,         # a still-forming candle only counts once this fraction is done                      # bounce alert needs reward(to middle) / risk >= this
     "dedupe_hours": {"5m": 2, "15m": 4, "1h": 12, "2h": 24, "4h": 48, "1d": 96},
     "min_channel_atr": 3.0,             # ignore channels thinner than this
     "slope_flat_pct_per_100": 1.0,      # |slope| below this (%/100 bars) = flat
@@ -98,8 +99,15 @@ def fetch_ohlcv(ex, symbol: str, timeframe: str, limit: int) -> pd.DataFrame:
     raw = ex.fetch_ohlcv(symbol, timeframe=timeframe, limit=limit + 1)
     df = pd.DataFrame(raw, columns=["ts", "open", "high", "low", "close", "volume"])
     df["ts"] = pd.to_datetime(df["ts"], unit="ms", utc=True)
-    # last candle is still forming -> drop it, we only trust closed candles
-    return df.iloc[:-1].reset_index(drop=True)
+    # last candle is still forming -> keep it aside (df.attrs["forming"]); analysis uses closed candles only
+    live = df.iloc[-1]
+    closed = df.iloc[:-1].reset_index(drop=True)
+    span = ex.parse_timeframe(timeframe) * 1000
+    elapsed = (time.time() * 1000 - raw[-1][0]) / span
+    if 0 <= elapsed < 1:
+        closed.attrs["forming"] = {"o": float(live.open), "h": float(live.high), "l": float(live.low),
+                                   "c": float(live.close), "elapsed": float(elapsed)}
+    return closed
 
 
 def load_csv(path: str) -> pd.DataFrame:
@@ -240,6 +248,7 @@ class Result:
     rr_mid: Optional[float] = None    # reward to middle / risk to stop
     trend: str = ""                   # with trend / counter-trend / range
     touching: bool = False            # last candle's wick touched the line
+    patterns: str = ""                # candle pattern(s) at the line, e.g. "Hammer (closed candle)"
     # --- filled only with --variational ---
     var_listed: Optional[bool] = None
     var_price: Optional[float] = None
@@ -416,6 +425,109 @@ def telegram(text: str, photo: Optional[Path] = None) -> None:
         print(f"[telegram error] {e}", file=sys.stderr)
 
 
+PATTERN_RANK = ["Morning Star", "Evening Star", "Three White Soldiers", "Three Black Crows",
+                "Bullish Engulfing", "Bearish Engulfing", "Piercing Line", "Dark Cloud Cover",
+                "Hammer", "Shooting Star", "Hanging Man", "Inverted Hammer", "Dragonfly Doji", "Gravestone Doji",
+                "Bullish Harami Cross", "Bearish Harami Cross", "Bullish Harami", "Bearish Harami",
+                "Tweezer Bottom", "Tweezer Top"]
+
+
+def find_patterns(df: pd.DataFrame, res: Result, cfg: dict) -> str:
+    """Candle patterns matching the zone (lower line -> bullish, upper line -> bearish).
+    Looks at the last CLOSED candle(s) and, if far enough along, the candle forming right now."""
+    import patterns as P
+    zone = "lower" if res.status == "NEAR_LOWER" else "upper" if res.status == "NEAR_UPPER" else None
+    if zone is None or len(df) < 20:
+        return ""
+    a = float(atr(df).iloc[-1])
+    avg_body = float((df["close"] - df["open"]).abs().tail(14).mean())
+    tol = 0.15 * a
+    closed = [(r.open, r.high, r.low, r.close) for r in df.tail(3).itertuples()]
+    found: list[tuple[str, str]] = [(n, "closed candle") for n in P.detect(closed, zone, avg_body, tol)]
+    f = df.attrs.get("forming")
+    if f and f["elapsed"] >= cfg["pattern_min_elapsed"]:
+        live = closed[-2:] + [(f["o"], f["h"], f["l"], f["c"])]
+        for n in P.detect(live, zone, avg_body, tol):
+            if n not in [x for x, _ in found]:
+                found.append((n, f"forming now, {f['elapsed'] * 100:.0f}% done - may still change"))
+    rank = lambda n: PATTERN_RANK.index(n) if n in PATTERN_RANK else 99
+    found.sort(key=lambda x: rank(x[0]))
+    return "; ".join(f"{n} ({w})" for n, w in found[:2])
+
+
+def plot_setup(df: pd.DataFrame, res: Result, lines, cfg: dict, outdir: Path, bars: int = 140) -> Path:
+    """TradingView-style picture: candles, channel lines, entry / stop / target boxes."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Rectangle
+
+    up, lw = lines
+    d = df.tail(cfg["lookback"]).reset_index(drop=True)
+    n = len(d)
+    f = df.attrs.get("forming")
+    first = max(0, n - bars)
+    ext = 16                                          # empty room on the right for the R/R boxes
+    x_end = n + ext
+    fig, ax = plt.subplots(figsize=(11, 6.2), facecolor="#0b0b0b")
+    ax.set_facecolor("#0b0b0b")
+    up_c, dn_c = "#26a69a", "#ef5350"
+    for i in range(first, n):
+        o, h, l, c = d.open[i], d.high[i], d.low[i], d.close[i]
+        col = up_c if c >= o else dn_c
+        ax.vlines(i, l, h, color=col, lw=0.9)
+        ax.add_patch(Rectangle((i - 0.32, min(o, c)), 0.64, max(abs(c - o), (h - l) * 0.01), color=col))
+    if f:                                              # forming candle: outlined only
+        col = up_c if f["c"] >= f["o"] else dn_c
+        ax.vlines(n, f["l"], f["h"], color=col, lw=0.9)
+        ax.add_patch(Rectangle((n - 0.32, min(f["o"], f["c"])), 0.64, max(abs(f["c"] - f["o"]), (f["h"] - f["l"]) * 0.01),
+                               fill=False, edgecolor=col, lw=1.2, ls="--"))
+    xs = np.arange(max(up.first, first), x_end)
+    ax.plot(xs, up.at(xs), color="#3b6dff", lw=1.8)
+    xs2 = np.arange(max(lw.first, first), x_end)
+    ax.plot(xs2, lw.at(xs2), color="#3b6dff", lw=1.8)
+
+    entry = f["c"] if f else float(d.close[n - 1])
+    x0 = n + 1
+    if res.side and res.stop and res.tp_mid:
+        ax.axhline(entry, color="#ef5350", ls=":", lw=0.9)
+        risk_lo, risk_hi = sorted((entry, res.stop))
+        rew_lo, rew_hi = sorted((entry, res.tp_mid))
+        ax.add_patch(Rectangle((x0, risk_lo), ext - 3, risk_hi - risk_lo, color="#ef5350", alpha=0.22))
+        ax.add_patch(Rectangle((x0, rew_lo), ext - 3, rew_hi - rew_lo, color="#26a69a", alpha=0.22))
+        ax.text(x0 + 0.3, res.stop, f"SL {res.stop:g}", color="#ef9a9a", fontsize=8,
+                va="bottom" if res.side == "SHORT" else "top")
+        ax.text(x0 + 0.3, res.tp_mid, f"TP1 {res.tp_mid:g}  (RR {res.rr_mid:g})", color="#80cbc4", fontsize=8,
+                va="top" if res.side == "SHORT" else "bottom")
+    if res.patterns:
+        on_live = bool(f) and "forming" in res.patterns.split("; ")[0]
+        xi = n if on_live else n - 1
+        if on_live:
+            y = f["h"] if res.side == "SHORT" else f["l"]
+        else:
+            y = float(d.high[n - 1]) if res.side == "SHORT" else float(d.low[n - 1])
+        ax.annotate(res.patterns.split(" (")[0], xy=(xi, y), xytext=(n - 22, y),
+                    color="white", fontsize=9, ha="right", va="center",
+                    arrowprops=dict(arrowstyle="->", color="white", lw=1.0))
+    lo_v = min(float(d.low[first:].min()), res.stop or 1e18)
+    hi_v = max(float(d.high[first:].max()), res.stop or 0)
+    pad = (hi_v - lo_v) * 0.05
+    ax.set_xlim(first - 1, x_end)
+    ax.set_ylim(lo_v - pad, hi_v + pad)
+    icon = "LONG" if res.side == "LONG" else "SHORT"
+    ax.set_title(f"{res.symbol.split('/')[0]}  {res.timeframe}  {icon} idea  |  {res.patterns or res.note}",
+                 color="white", fontsize=11, loc="left")
+    ax.tick_params(colors="#aaa", labelsize=8)
+    ax.yaxis.tick_right()
+    for s_ in ax.spines.values():
+        s_.set_color("#333")
+    outdir.mkdir(parents=True, exist_ok=True)
+    path = outdir / f"{res.symbol.split('/')[0]}_{res.timeframe}_{res.side or res.status}.png"
+    fig.savefig(path, dpi=100, bbox_inches="tight", facecolor=fig.get_facecolor())
+    plt.close(fig)
+    return path
+
+
 def fmt_short(r: Result) -> str:
     if r.side:
         coin = r.symbol.split("/")[0]
@@ -503,10 +615,12 @@ def fmt_alert(r: Result) -> str:
                f"{r.note} | price {r.price} | lower {r.lower} | upper {r.upper}\n"
                f"stop {r.stop} | target1 (middle) {r.tp_mid} | target2 {r.tp_far} | R:R {r.rr_mid}\n"
                f"touches {r.upper_touches}/{r.lower_touches} | quality {r.quality}/10")
-        return msg
-    msg = (f"{arrow} {r.symbol} {r.timeframe}: {r.status} of {r.direction} channel\n"
-           f"price {r.price} | upper {r.upper} | lower {r.lower}\n"
-           f"touches {r.upper_touches}/{r.lower_touches} | quality {r.quality}/10 | vol x{r.vol_ratio} | {r.note}")
+        if r.patterns:
+            msg += f"\nCandle: {r.patterns}"
+    else:
+        msg = (f"{arrow} {r.symbol} {r.timeframe}: {r.status} of {r.direction} channel\n"
+               f"price {r.price} | upper {r.upper} | lower {r.lower}\n"
+               f"touches {r.upper_touches}/{r.lower_touches} | quality {r.quality}/10 | vol x{r.vol_ratio} | {r.note}")
     if r.hl_vol24h_usd is not None:
         f = "n/a" if r.hl_funding_apr is None else f"{r.hl_funding_apr * 100:.1f}%/yr"
         msg += (f"\nHyperliquid: funding {f} | OI ${(r.hl_oi_usd or 0) / 1e6:.1f}M | "
@@ -581,6 +695,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
         print("ERROR: no candle data could be downloaded (exchange blocked or down?)", file=sys.stderr)
         args.failed = True
     digest: list = []
+    queue: list = []
     for sym, tf, df in jobs:
         out = analyse(df, sym, tf, cfg)
         if out is None:
@@ -593,6 +708,8 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
             if c is not None:
                 res.hl_funding_apr = None if c.funding_apr is None else round(c.funding_apr, 4)
                 res.hl_oi_usd, res.hl_vol24h_usd = round(c.open_interest_usd), round(c.day_volume_usd)
+        if res.side:
+            res.patterns = find_patterns(df, res, cfg)
         results.append(res)
         mode = getattr(args, "mode", None) or cfg.get("mode", "bounce")
         brk_ok = (res.status in ("BREAKOUT_UP", "BREAKDOWN")
@@ -601,19 +718,38 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
                   and (not cfg["volume_confirm"] or res.vol_ratio >= cfg["volume_mult"]))
         bnc_ok = (res.status in ("NEAR_LOWER", "NEAR_UPPER")
                   and res.quality >= cfg["min_quality"]
-                  and res.rr_mid is not None and res.rr_mid >= cfg["min_rr"])
+                  and res.rr_mid is not None and res.rr_mid >= cfg["min_rr"]
+                  and (not getattr(args, "patterns", False) or bool(res.patterns)))
         is_signal = (brk_ok and mode in ("breakout", "all")) or (bnc_ok and mode in ("bounce", "all"))
         photo = None
         if args.plot and (is_signal or not args.only_signals):
             photo = plot_result(df, res, lines, cfg, HERE / "charts")
-        key = f"{sym}|{tf}|{res.status}"
+        pnames = ",".join(sorted(x.split(" (")[0] for x in res.patterns.split("; "))) if res.patterns else ""
+        key = f"{sym}|{tf}|{res.status}|{pnames}"
         ttl = cfg["dedupe_hours"].get(res.timeframe, 24) * 3600 if res.side else 86400
         if is_signal and time.time() - seen.get(key, 0) > ttl:   # alert once per ttl window
             seen[key] = time.time()
             if getattr(args, "digest", False):
                 digest.append((res.quality, fmt_short(res)))
+            elif getattr(args, "patterns", False):
+                queue.append((res.quality, res, df, lines))      # sent below: one message + chart each
             else:
                 telegram(fmt_alert(res), photo)
+    if queue:
+        queue.sort(key=lambda x: x[0], reverse=True)         # best channels first
+        cap = int(getattr(args, "max_alerts", 20))
+        for q, r, d_, ln in queue[:cap]:
+            pic = None
+            try:
+                pic = plot_setup(d_, r, ln, cfg, HERE / "charts")
+            except Exception as e:                           # a chart problem must never block the alert
+                print(f"[chart error] {r.symbol} {r.timeframe}: {e}", file=sys.stderr)
+            telegram(fmt_alert(r), pic)
+            time.sleep(1.2)                                   # Telegram allows ~1 message / second / chat
+        rest = queue[cap:]
+        if rest:
+            telegram(f"{len(rest)} more setup(s) not sent as separate messages:\n" +
+                     "\n".join(fmt_short(r) for _, r, _, _ in rest[:25]))
     if digest:
         digest.sort(reverse=True)               # best-quality channels first
         send_digest([ln for _, ln in digest])
@@ -636,7 +772,7 @@ def print_table(results: list[Result], only_signals: bool, cfg: dict, mode: str 
     cols = ["symbol", "timeframe", "status", "direction", "price", "upper", "lower",
             "pos_in_channel", "upper_touches", "lower_touches", "bars_since_break", "quality", "vol_ratio", "note"]
     if df["side"].astype(bool).any():
-        cols += ["side", "stop", "tp_mid", "tp_far", "rr_mid", "trend", "touching"]
+        cols += ["side", "stop", "tp_mid", "tp_far", "rr_mid", "trend", "touching", "patterns"]
     if df["hl_vol24h_usd"].notna().any():
         cols += ["hl_funding_apr", "hl_oi_usd", "hl_vol24h_usd"]
     if df["var_listed"].notna().any():
@@ -666,6 +802,11 @@ def main():
     ap.add_argument("--mode", choices=["bounce", "breakout", "all"],
                     help="bounce = coins near a channel line (long near lower / short near upper); "
                          "breakout = lines just broken; all = both. Default: bounce")
+    ap.add_argument("--patterns", action="store_true",
+                    help="alert only when a bullish/bearish candle pattern formed at the line; "
+                         "one message + chart image per coin")
+    ap.add_argument("--max-alerts", type=int, default=20,
+                    help="max separate messages per run (rest are listed in one extra message)")
     ap.add_argument("--digest", action="store_true",
                     help="send ONE Telegram message listing every new signal of the run (no per-coin messages)")
     ap.add_argument("--hl-coins", nargs="+", metavar="COIN", help="scan these Hyperliquid coins, e.g. BTC ETH SOL")

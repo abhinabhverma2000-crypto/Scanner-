@@ -42,7 +42,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scanner.py --test-telegram
-      - name: Scan Hyperliquid coins for channel bounces
+      - name: Scan Hyperliquid coins - candle patterns at channel lines
         if: github.event.inputs.test_message != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -59,4 +59,4 @@ jobs:
           echo "Timeframes this run: $TF"
           # --hl-min-volume 0 = every listed coin, including very thin ones (raise it, e.g. 500000, to skip thin coins).
           python scanner.py --hyperliquid all --hl-min-volume 0 --hl-delay 1.1 \
-            --timeframes $TF --mode bounce --only-signals --digest --variational --state state.json
+            --timeframes $TF --mode bounce --patterns --max-alerts 20 --only-signals --variational --state state.json

@@ -87,9 +87,11 @@ def top_coins(universe: dict[str, Coin], n: int, min_volume_usd: float = 0.0) ->
 
 
 def candles_to_df(raw: list, now_ms: Optional[int] = None) -> pd.DataFrame:
-    """Hyperliquid candles -> DataFrame, still-forming candle removed."""
+    """Hyperliquid candles -> DataFrame of CLOSED candles.
+    The candle still being formed is kept in df.attrs["forming"] (o,h,l,c,elapsed 0..1)."""
     now_ms = int(time.time() * 1000) if now_ms is None else now_ms
-    rows = [r for r in raw if int(r["T"]) <= now_ms]          # T = close time; > now => forming
+    rows = [r for r in raw if int(r["T"]) <= now_ms]          # T = close time
+    live = [r for r in raw if int(r["T"]) > now_ms]            # still forming
     df = pd.DataFrame({
         "ts": pd.to_datetime([int(r["t"]) for r in rows], unit="ms", utc=True),
         "open": [float(r["o"]) for r in rows],
@@ -98,7 +100,13 @@ def candles_to_df(raw: list, now_ms: Optional[int] = None) -> pd.DataFrame:
         "close": [float(r["c"]) for r in rows],
         "volume": [float(r["v"]) for r in rows],
     })
-    return df.sort_values("ts").reset_index(drop=True)
+    df = df.sort_values("ts").reset_index(drop=True)
+    if live:
+        r = max(live, key=lambda x: int(x["t"]))
+        span = max(int(r["T"]) - int(r["t"]) + 1, 1)
+        df.attrs["forming"] = {"o": float(r["o"]), "h": float(r["h"]), "l": float(r["l"]),
+                               "c": float(r["c"]), "elapsed": min(max((now_ms - int(r["t"])) / span, 0.0), 1.0)}
+    return df
 
 
 def fetch_candles(coin: str, interval: str, limit: int) -> pd.DataFrame:
