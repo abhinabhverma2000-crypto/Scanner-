@@ -1,0 +1,12 @@
+{
+  "exchange": "bybit",
+  "market": "spot",
+  "symbols": ["BTC/USDT", "ETH/USDT", "SOL/USDT", "XRP/USDT", "BNB/USDT", "DOGE/USDT"],
+  "timeframes": ["15m", "1h", "4h"],
+  "lookback": 400,
+  "pivot_order": 5,
+  "ignore_last": 8,
+  "tolerance_atr": 1.0,
+  "min_touches": 3,
+  "min_lower_touches": 2
+}

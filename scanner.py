@@ -1,0 +1,542 @@
+#!/usr/bin/env python3
+"""
+Trendline / channel scanner.
+
+Scans many symbols and timeframes, finds a price channel (descending, ascending
+or flat) from swing highs/lows, and tells you where price is relative to it:
+
+    BREAKOUT_UP    closed above the upper line   (like your BTC chart)
+    BREAKDOWN      closed below the lower line
+    NEAR_UPPER     inside, close to the upper line
+    NEAR_LOWER     inside, close to the lower line
+    INSIDE         inside the channel, nothing special
+
+Usage examples
+--------------
+    python scanner.py                                  # uses config.json
+    python scanner.py --symbols BTC/USDT ETH/USDT --timeframes 15m 1h
+    python scanner.py --watch 300                      # re-scan every 5 min
+    python scanner.py --csv btc_15m.csv                # offline test on a CSV
+    python scanner.py --only-signals --plot            # only breakouts + PNG charts
+
+Not financial advice: this only describes geometry on a chart.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from dataclasses import dataclass, asdict
+from pathlib import Path
+from typing import Optional
+
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+
+
+# --------------------------------------------------------------------------- #
+# Config
+# --------------------------------------------------------------------------- #
+DEFAULTS = {
+    "exchange": "bybit",
+    "market": "spot",                   # spot | swap
+    "symbols": ["BTC/USDT", "ETH/USDT", "SOL/USDT"],
+    "timeframes": ["15m", "1h", "4h"],
+    "lookback": 400,                    # candles used for the channel
+    "pivot_order": 5,                   # bars each side to call a swing point
+    "ignore_last": 8,                   # newest bars NOT used to build the line,
+                                        # so a fresh breakout can't bend the line
+    "tolerance_atr": 1.0,               # touch tolerance, in ATRs
+    "min_touches": 3,                   # touches needed on the upper line
+    "min_lower_touches": 2,
+    "min_span_bars": 60,                # line must span at least this many bars
+    "breakout_buffer_atr": 0.15,        # close must clear the line by this much
+    "near_pct": 0.15,                   # "near" = within 15% of channel width
+    "min_channel_atr": 3.0,             # ignore channels thinner than this
+    "slope_flat_pct_per_100": 1.0,      # |slope| below this (%/100 bars) = flat
+    "max_signal_age_bars": 12,          # breakout counts as "fresh" up to this
+    "min_quality": 5.0,                 # ignore weak channels when alerting
+    "volume_confirm": False,            # True = alert only if breakout volume is high
+    "volume_mult": 1.5,                 # ...at least this x the 20-bar average
+}
+
+
+def load_config(path: Optional[str]) -> dict:
+    cfg = dict(DEFAULTS)
+    p = Path(path) if path else HERE / "config.json"
+    if p.exists():
+        cfg.update(json.loads(p.read_text()))
+    return cfg
+
+
+# --------------------------------------------------------------------------- #
+# Data
+# --------------------------------------------------------------------------- #
+def make_exchange(cfg: dict):
+    import ccxt  # imported lazily so --csv works without it
+    cls = getattr(ccxt, cfg["exchange"])
+    opts = {"enableRateLimit": True}
+    if cfg["market"] == "swap":
+        opts["options"] = {"defaultType": "swap"}
+    return cls(opts)
+
+
+def fetch_ohlcv(ex, symbol: str, timeframe: str, limit: int) -> pd.DataFrame:
+    raw = ex.fetch_ohlcv(symbol, timeframe=timeframe, limit=limit + 1)
+    df = pd.DataFrame(raw, columns=["ts", "open", "high", "low", "close", "volume"])
+    df["ts"] = pd.to_datetime(df["ts"], unit="ms", utc=True)
+    # last candle is still forming -> drop it, we only trust closed candles
+    return df.iloc[:-1].reset_index(drop=True)
+
+
+def load_csv(path: str) -> pd.DataFrame:
+    df = pd.read_csv(path)
+    df.columns = [c.strip().lower() for c in df.columns]
+    if "ts" not in df.columns:
+        for alt in ("time", "timestamp", "date", "datetime"):
+            if alt in df.columns:
+                df = df.rename(columns={alt: "ts"})
+                break
+    need = {"open", "high", "low", "close"}
+    if not need.issubset(df.columns):
+        sys.exit(f"CSV needs columns {sorted(need)} (+ optional ts/volume)")
+    if "ts" not in df.columns:
+        df["ts"] = pd.RangeIndex(len(df))
+    return df.reset_index(drop=True)
+
+
+# --------------------------------------------------------------------------- #
+# Maths
+# --------------------------------------------------------------------------- #
+def atr(df: pd.DataFrame, n: int = 14) -> pd.Series:
+    pc = df["close"].shift(1)
+    tr = pd.concat([df["high"] - df["low"],
+                    (df["high"] - pc).abs(),
+                    (df["low"] - pc).abs()], axis=1).max(axis=1)
+    return tr.rolling(n, min_periods=1).mean()
+
+
+def swing_points(series: np.ndarray, order: int, kind: str) -> np.ndarray:
+    """Indices of confirmed swing highs ('high') or lows ('low')."""
+    idx = []
+    n = len(series)
+    for i in range(order, n - order):
+        w = series[i - order:i + order + 1]
+        # ties allowed: the first bar of an equal-high plateau is the pivot
+        left = w[:order]
+        if kind == "high" and series[i] == w.max() and series[i] > left.max():
+            idx.append(i)
+        elif kind == "low" and series[i] == w.min() and series[i] < left.min():
+            idx.append(i)
+    return np.array(idx, dtype=int)
+
+
+@dataclass
+class Line:
+    slope: float        # in log-price per bar
+    intercept: float    # log-price at bar 0
+    touches: int
+    violations: int
+    first: int
+    last: int
+
+    def at(self, x):
+        return np.exp(self.intercept + self.slope * np.asarray(x, dtype=float))
+
+
+def best_upper_line(highs_log, piv, build_end, tol, min_span, min_touches):
+    """
+    Try every pair of swing highs as a candidate resistance line. Score =
+    touches - 2*violations (bars that poke above the line). Longest / most
+    touched line wins.
+    """
+    best, best_score = None, -1e9
+    xs = np.arange(build_end)
+    h = highs_log[:build_end]
+    for a in range(len(piv)):
+        for b in range(a + 1, len(piv)):
+            i, j = piv[a], piv[b]
+            if j - i < min_span // 2:
+                continue
+            slope = (highs_log[j] - highs_log[i]) / (j - i)
+            icpt = highs_log[i] - slope * i
+            line = icpt + slope * xs
+            # only look at bars from the first anchor onward
+            seg = slice(i, build_end)
+            over = (h[seg] - line[seg]) > tol
+            viol = int(over.sum())
+            touches = int((np.abs(highs_log[piv] - (icpt + slope * piv)) <= tol).sum())
+            touches_in = sum(1 for p in piv if p >= i and abs(highs_log[p] - (icpt + slope * p)) <= tol)
+            span = piv[piv >= i].max() - i if len(piv) else 0
+            last_touch = max([p for p in piv if p >= i and abs(highs_log[p] - (icpt + slope * p)) <= tol], default=j)
+            if touches_in < min_touches or last_touch - i < min_span:
+                continue
+            score = touches_in * 3 - viol * 2 + (last_touch - i) / 20.0
+            if score > best_score:
+                best_score = score
+                best = Line(slope, icpt, touches_in, viol, i, last_touch)
+    return best
+
+
+def lower_parallel(lows_log, upper: Line, build_end, tol, order):
+    """
+    Lower channel line: same slope as the upper line, shifted down so it sits
+    under (almost) all lows since the upper line's first anchor.
+    """
+    start = upper.first
+    xs = np.arange(start, build_end)
+    resid = lows_log[start:build_end] - (upper.intercept + upper.slope * xs)
+    # robust: use the 2nd-lowest swing low residual so one wick doesn't define it
+    piv = swing_points(lows_log[:build_end], order, "low")
+    piv = piv[piv >= start]
+    if len(piv) == 0:
+        return None
+    res_piv = lows_log[piv] - (upper.intercept + upper.slope * piv)
+    offset = np.sort(res_piv)[0]
+    touches = int((np.abs(res_piv - offset) <= tol).sum())
+    viol = int((resid < offset - tol).sum())
+    return Line(upper.slope, upper.intercept + offset, touches, viol, start, int(piv[np.argmin(res_piv)]))
+
+
+# --------------------------------------------------------------------------- #
+# Analysis
+# --------------------------------------------------------------------------- #
+@dataclass
+class Result:
+    symbol: str
+    timeframe: str
+    status: str
+    direction: str
+    price: float
+    upper: float
+    lower: float
+    pos_in_channel: float      # 0 = lower line, 1 = upper line
+    upper_touches: int
+    lower_touches: int
+    slope_pct_per_100: float
+    bars_since_break: int
+    width_atr: float
+    quality: float             # 0..10 rough confidence
+    vol_ratio: float = 1.0     # latest closed-candle volume / 20-bar average
+    note: str = ""
+    # --- filled only with --variational ---
+    var_listed: Optional[bool] = None
+    var_price: Optional[float] = None
+    var_basis_pct: Optional[float] = None      # (variational mark - this price) / price
+    var_funding_apr: Optional[float] = None    # annualised funding, 0.1095 = 10.95 %
+    var_spread_bps: Optional[float] = None
+    var_oi_skew: Optional[float] = None        # long OI / (long+short OI)
+
+
+def analyse(df: pd.DataFrame, symbol: str, tf: str, cfg: dict) -> Optional[Result]:
+    lb = cfg["lookback"]
+    df = df.tail(lb).reset_index(drop=True)
+    n = len(df)
+    if n < 120:
+        return None
+
+    a = float(atr(df).iloc[-1])
+    last_close = float(df["close"].iloc[-1])
+    tol = cfg["tolerance_atr"] * a / last_close           # ~ in log units
+    buf = cfg["breakout_buffer_atr"] * a / last_close
+
+    hi = np.log(df["high"].to_numpy(float))
+    lo = np.log(df["low"].to_numpy(float))
+    cl = np.log(df["close"].to_numpy(float))
+
+    build_end = n - cfg["ignore_last"]
+    piv_h = swing_points(hi[:build_end], cfg["pivot_order"], "high")
+    if len(piv_h) < cfg["min_touches"]:
+        return None
+
+    up = best_upper_line(hi, piv_h, build_end, tol, cfg["min_span_bars"], cfg["min_touches"])
+    if up is None:
+        return None
+    lw = lower_parallel(lo, up, build_end, tol, cfg["pivot_order"])
+    if lw is None or lw.touches < cfg["min_lower_touches"]:
+        return None
+
+    x_last = n - 1
+    u_now = up.intercept + up.slope * x_last
+    l_now = lw.intercept + lw.slope * x_last
+    width = u_now - l_now
+    width_atr = (np.exp(u_now) - np.exp(l_now)) / a
+    if width_atr < cfg["min_channel_atr"] or width <= 0:
+        return None
+
+    pos = (cl[-1] - l_now) / width
+
+    # how long has close been outside the line? (walk back from the newest bar)
+    xs = np.arange(n)
+    u_line = up.intercept + up.slope * xs
+    l_line = lw.intercept + lw.slope * xs
+    above = cl > u_line + buf
+    below = cl < l_line - buf
+    if above[-1]:
+        status = "BREAKOUT_UP"
+        since = int(np.argmin(above[::-1])) if not above.all() else n
+    elif below[-1]:
+        status = "BREAKDOWN"
+        since = int(np.argmin(below[::-1])) if not below.all() else n
+    elif pos >= 1 - cfg["near_pct"]:
+        status, since = "NEAR_UPPER", 0
+    elif pos <= cfg["near_pct"]:
+        status, since = "NEAR_LOWER", 0
+    else:
+        status, since = "INSIDE", 0
+
+    slope_pct = (np.exp(up.slope * 100) - 1) * 100
+    flat = cfg["slope_flat_pct_per_100"]
+    direction = "FLAT" if abs(slope_pct) < flat else ("DESCENDING" if slope_pct < 0 else "ASCENDING")
+
+    # rough quality score 0..10
+    q = min(up.touches, 5) * 1.0 + min(lw.touches, 4) * 0.75
+    q -= min(up.violations, 5) * 0.4 + min(lw.violations, 5) * 0.3
+    q += min((up.last - up.first) / 100, 2.0)
+    q = float(np.clip(q, 0, 10))
+
+    note = ""
+    if status in ("BREAKOUT_UP", "BREAKDOWN"):
+        if since <= cfg["max_signal_age_bars"]:
+            note = f"fresh: {since + 0} bars ago"
+        else:
+            note = "older break"
+        # break confirmation hint: has price already come back inside?
+    vol_ratio = 1.0
+    if "volume" in df.columns and n > 21:
+        base = float(df["volume"].iloc[-21:-1].mean())
+        if base > 0:
+            vol_ratio = float(df["volume"].iloc[-1:].max()) / base
+            if status in ("BREAKOUT_UP", "BREAKDOWN") and since > 0:   # best candle since the break
+                vol_ratio = float(df["volume"].iloc[-(since + 1):].max()) / base
+    return Result(
+        symbol=symbol, timeframe=tf, status=status, direction=direction,
+        price=round(float(np.exp(cl[-1])), 6),
+        upper=round(float(np.exp(u_now)), 6), lower=round(float(np.exp(l_now)), 6),
+        pos_in_channel=round(float(pos), 3),
+        upper_touches=up.touches, lower_touches=lw.touches,
+        slope_pct_per_100=round(float(slope_pct), 2),
+        bars_since_break=since, width_atr=round(float(width_atr), 1),
+        quality=round(q, 1), vol_ratio=round(vol_ratio, 2), note=note,
+    ), (up, lw)
+
+
+# --------------------------------------------------------------------------- #
+# Output helpers
+# --------------------------------------------------------------------------- #
+def plot_result(df: pd.DataFrame, res: Result, lines, cfg: dict, outdir: Path) -> Path:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    up, lw = lines
+    d = df.tail(cfg["lookback"]).reset_index(drop=True)
+    x = np.arange(len(d))
+    fig, ax = plt.subplots(figsize=(12, 6), facecolor="#0b0b0b")
+    ax.set_facecolor("#0b0b0b")
+    ax.plot(x, d["close"], color="#9aa0a6", lw=0.9)
+    ax.vlines(x, d["low"], d["high"], color="#555", lw=0.5)
+    xs = np.arange(up.first, len(d))
+    ax.plot(xs, up.at(xs), color="#3b6dff", lw=1.8)
+    xs2 = np.arange(lw.first, len(d))
+    ax.plot(xs2, lw.at(xs2), color="#3b6dff", lw=1.8)
+    ax.axvline(len(d) - 1 - cfg["ignore_last"], color="#444", ls=":", lw=0.8)
+    ax.set_title(f"{res.symbol} {res.timeframe}  {res.direction} channel  ->  {res.status}",
+                 color="white")
+    ax.tick_params(colors="#aaa")
+    for s in ax.spines.values():
+        s.set_color("#333")
+    outdir.mkdir(parents=True, exist_ok=True)
+    path = outdir / f"{res.symbol.replace('/', '')}_{res.timeframe}_{res.status}.png"
+    fig.savefig(path, dpi=110, bbox_inches="tight", facecolor=fig.get_facecolor())
+    plt.close(fig)
+    return path
+
+
+def telegram(text: str, photo: Optional[Path] = None) -> None:
+    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    if not token or not chat:
+        return
+    import requests
+    base = f"https://api.telegram.org/bot{token}"
+    try:
+        if photo:
+            with open(photo, "rb") as f:
+                requests.post(f"{base}/sendPhoto", data={"chat_id": chat, "caption": text},
+                              files={"photo": f}, timeout=20)
+        else:
+            requests.post(f"{base}/sendMessage", data={"chat_id": chat, "text": text}, timeout=20)
+    except Exception as e:  # never let an alert failure kill the scan
+        print(f"[telegram error] {e}", file=sys.stderr)
+
+
+def enrich_variational(res: Result, listings: dict) -> None:
+    import variational as v
+    L = listings.get(v.base_of(res.symbol))
+    res.var_listed = L is not None
+    if L is None:
+        return
+    res.var_price = round(L.mark_price, 6)
+    if res.price:
+        res.var_basis_pct = round((L.mark_price - res.price) / res.price * 100, 3)
+    res.var_funding_apr = None if L.funding_apr is None else round(L.funding_apr, 4)
+    res.var_spread_bps = None if L.spread_bps_1k is None else round(L.spread_bps_1k, 1)
+    tot = L.long_oi + L.short_oi
+    res.var_oi_skew = round(L.long_oi / tot, 2) if tot > 0 else None
+
+
+def fmt_alert(r: Result) -> str:
+    arrow = {"BREAKOUT_UP": "🟢", "BREAKDOWN": "🔴"}.get(r.status, "🟡")
+    msg = (f"{arrow} {r.symbol} {r.timeframe}: {r.status} of {r.direction} channel\n"
+           f"price {r.price} | upper {r.upper} | lower {r.lower}\n"
+           f"touches {r.upper_touches}/{r.lower_touches} | quality {r.quality}/10 | vol x{r.vol_ratio} | {r.note}")
+    if r.var_listed is True:
+        f = "n/a" if r.var_funding_apr is None else f"{r.var_funding_apr * 100:.1f}%/yr"
+        msg += (f"\nVariational: listed | mark {r.var_price} | funding {f} | "
+                f"spread {r.var_spread_bps}bps | long OI {r.var_oi_skew}")
+    elif r.var_listed is False:
+        msg += "\nVariational: NOT listed"
+    return msg
+
+
+# --------------------------------------------------------------------------- #
+# Main
+# --------------------------------------------------------------------------- #
+def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
+    results = []
+    jobs = []
+    listings = None
+    if getattr(args, "variational", False) or getattr(args, "var_only", False) or getattr(args, "var_top", 0):
+        import variational as v
+        try:
+            listings = v.load_listings()          # one call per scan (API limit: 10 / 10 s)
+        except Exception as e:
+            print(f"[variational] stats unavailable, continuing without: {e}", file=sys.stderr)
+    if listings and getattr(args, "var_top", 0):
+        wanted = set(v.top_bases(listings, args.var_top))
+        syms = [s for s in cfg["symbols"] if v.base_of(s) in wanted]
+        # extend with top Variational markets that Bybit also lists
+        try:
+            ex.load_markets()
+            for b in v.top_bases(listings, args.var_top):
+                s = f"{b}/USDT"
+                if s in ex.markets and s not in syms:
+                    syms.append(s)
+        except Exception as e:
+            print(f"[variational] could not extend universe: {e}", file=sys.stderr)
+        cfg = dict(cfg, symbols=syms)
+    if listings and getattr(args, "var_only", False):
+        import variational as v
+        cfg = dict(cfg, symbols=[s for s in cfg["symbols"] if v.base_of(s) in listings])
+    if args.csv:
+        jobs.append((args.csv_symbol, args.csv_tf, load_csv(args.csv)))
+    else:
+        for sym in cfg["symbols"]:
+            for tf in cfg["timeframes"]:
+                try:
+                    jobs.append((sym, tf, fetch_ohlcv(ex, sym, tf, cfg["lookback"])))
+                except Exception as e:
+                    print(f"[skip] {sym} {tf}: {e}", file=sys.stderr)
+
+    for sym, tf, df in jobs:
+        out = analyse(df, sym, tf, cfg)
+        if out is None:
+            continue
+        res, lines = out
+        if listings is not None:
+            enrich_variational(res, listings)
+        results.append(res)
+        is_signal = (res.status in ("BREAKOUT_UP", "BREAKDOWN")
+                     and res.bars_since_break <= cfg["max_signal_age_bars"]
+                     and res.quality >= cfg["min_quality"]
+                     and (not cfg["volume_confirm"] or res.vol_ratio >= cfg["volume_mult"]))
+        photo = None
+        if args.plot and (is_signal or not args.only_signals):
+            photo = plot_result(df, res, lines, cfg, HERE / "charts")
+        key = f"{sym}|{tf}|{res.status}"
+        if is_signal and key not in seen:       # alert once per new signal
+            seen[key] = time.time()
+            telegram(fmt_alert(res), photo)
+    return results
+
+
+def print_table(results: list[Result], only_signals: bool, cfg: dict):
+    rows = [asdict(r) for r in results]
+    if only_signals:
+        rows = [r for r in rows if r["status"] in ("BREAKOUT_UP", "BREAKDOWN")]
+    if not rows:
+        print("No channels / signals found.")
+        return
+    df = pd.DataFrame(rows)
+    order = {"BREAKOUT_UP": 0, "BREAKDOWN": 1, "NEAR_UPPER": 2, "NEAR_LOWER": 3, "INSIDE": 4}
+    df["_o"] = df["status"].map(order)
+    df = df.sort_values(["_o", "quality"], ascending=[True, False]).drop(columns="_o")
+    cols = ["symbol", "timeframe", "status", "direction", "price", "upper", "lower",
+            "pos_in_channel", "upper_touches", "lower_touches", "bars_since_break", "quality", "vol_ratio", "note"]
+    if df["var_listed"].notna().any():
+        cols += ["var_listed", "var_basis_pct", "var_funding_apr", "var_spread_bps", "var_oi_skew"]
+    with pd.option_context("display.width", 200, "display.max_columns", None):
+        print(df[cols].to_string(index=False))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--config")
+    ap.add_argument("--symbols", nargs="+")
+    ap.add_argument("--timeframes", nargs="+")
+    ap.add_argument("--exchange")
+    ap.add_argument("--watch", type=int, metavar="SECONDS", help="re-scan forever every N seconds")
+    ap.add_argument("--only-signals", action="store_true", help="show only breakouts/breakdowns")
+    ap.add_argument("--plot", action="store_true", help="save PNG charts to ./charts")
+    ap.add_argument("--csv", help="analyse a local OHLC csv instead of fetching")
+    ap.add_argument("--csv-symbol", default="CSV")
+    ap.add_argument("--csv-tf", default="?")
+    ap.add_argument("--json", help="also write results to this json file")
+    ap.add_argument("--state", help="json file that remembers alerts already sent (for scheduled runs)")
+    ap.add_argument("--variational", action="store_true",
+                    help="add Variational listing/funding/spread info to every result")
+    ap.add_argument("--var-only", action="store_true",
+                    help="scan only symbols that are listed on Variational (implies --variational)")
+    ap.add_argument("--var-top", type=int, default=0, metavar="N",
+                    help="also scan the N most active Variational perps that Bybit lists")
+    args = ap.parse_args()
+
+    if args.var_only or args.var_top:
+        args.variational = True
+    cfg = load_config(args.config)
+    if args.symbols:
+        cfg["symbols"] = args.symbols
+    if args.timeframes:
+        cfg["timeframes"] = args.timeframes
+    if args.exchange:
+        cfg["exchange"] = args.exchange
+
+    ex = None if args.csv else make_exchange(cfg)
+    seen: dict = {}
+    if args.state and Path(args.state).exists():
+        try:
+            seen = json.loads(Path(args.state).read_text())
+        except Exception:
+            seen = {}
+    while True:
+        t0 = time.strftime("%Y-%m-%d %H:%M:%S")
+        print(f"\n=== scan {t0} ===")
+        results = scan_once(cfg, ex, args, seen)
+        if args.state:                                   # forget alerts older than 24h, then save
+            now = time.time()
+            seen = {k: v for k, v in seen.items() if now - v < 86400}
+            Path(args.state).write_text(json.dumps(seen))
+        print_table(results, args.only_signals, cfg)
+        if args.json:
+            Path(args.json).write_text(json.dumps([asdict(r) for r in results], indent=2))
+        if not args.watch:
+            break
+        time.sleep(args.watch)
+
+
+if __name__ == "__main__":
+    main()
