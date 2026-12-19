@@ -55,7 +55,11 @@ DEFAULTS = {
     "min_lower_touches": 2,
     "min_span_bars": 60,                # line must span at least this many bars
     "breakout_buffer_atr": 0.15,        # close must clear the line by this much
-    "near_pct": 0.15,                   # "near" = within 15% of channel width
+    "near_pct": 0.12,                   # "near" = within 12% of channel width from a line
+    "mode": "bounce",                   # bounce = near-line trades | breakout | all
+    "stop_atr": 0.5,                    # stop sits this many ATRs beyond the channel line
+    "min_rr": 1.0,                      # bounce alert needs reward(to middle) / risk >= this
+    "dedupe_hours": {"5m": 2, "15m": 4, "1h": 12, "2h": 24, "4h": 48, "1d": 96},
     "min_channel_atr": 3.0,             # ignore channels thinner than this
     "slope_flat_pct_per_100": 1.0,      # |slope| below this (%/100 bars) = flat
     "max_signal_age_bars": 12,          # breakout counts as "fresh" up to this
@@ -228,6 +232,14 @@ class Result:
     quality: float             # 0..10 rough confidence
     vol_ratio: float = 1.0     # latest closed-candle volume / 20-bar average
     note: str = ""
+    # --- trade idea levels (only for NEAR_LOWER / NEAR_UPPER) ---
+    side: str = ""                    # LONG near lower line, SHORT near upper line
+    stop: Optional[float] = None
+    tp_mid: Optional[float] = None    # middle of the channel
+    tp_far: Optional[float] = None    # opposite channel line
+    rr_mid: Optional[float] = None    # reward to middle / risk to stop
+    trend: str = ""                   # with trend / counter-trend / range
+    touching: bool = False            # last candle's wick touched the line
     # --- filled only with --variational ---
     var_listed: Optional[bool] = None
     var_price: Optional[float] = None
@@ -315,6 +327,25 @@ def analyse(df: pd.DataFrame, symbol: str, tf: str, cfg: dict) -> Optional[Resul
         else:
             note = "older break"
         # break confirmation hint: has price already come back inside?
+    side, stop, tp_mid, tp_far, rr, trend, touching = "", None, None, None, None, "", False
+    if status in ("NEAR_LOWER", "NEAR_UPPER"):
+        U, L, p = float(np.exp(u_now)), float(np.exp(l_now)), float(np.exp(cl[-1]))
+        M = (U + L) / 2
+        sa = cfg["stop_atr"] * a
+        if status == "NEAR_LOWER":
+            side, stop, tp_mid, tp_far = "LONG", L - sa, M, U
+            risk = p - stop
+            rr = (M - p) / risk if risk > 0 else None
+            touching = bool(lo[-1] <= l_now + tol)
+            trend = {"ASCENDING": "with trend", "DESCENDING": "counter-trend"}.get(direction, "range")
+        else:
+            side, stop, tp_mid, tp_far = "SHORT", U + sa, M, L
+            risk = stop - p
+            rr = (p - M) / risk if risk > 0 else None
+            touching = bool(hi[-1] >= u_now - tol)
+            trend = {"DESCENDING": "with trend", "ASCENDING": "counter-trend"}.get(direction, "range")
+        note = ("touching " if touching else "approaching ") + ("lower" if side == "LONG" else "upper") + " line"
+    sig = lambda x: None if x is None else float(f"{x:.6g}")
     vol_ratio = 1.0
     if "volume" in df.columns and n > 21:
         base = float(df["volume"].iloc[-21:-1].mean())
@@ -331,6 +362,8 @@ def analyse(df: pd.DataFrame, symbol: str, tf: str, cfg: dict) -> Optional[Resul
         slope_pct_per_100=round(float(slope_pct), 2),
         bars_since_break=since, width_atr=round(float(width_atr), 1),
         quality=round(q, 1), vol_ratio=round(vol_ratio, 2), note=note,
+        side=side, stop=sig(stop), tp_mid=sig(tp_mid), tp_far=sig(tp_far),
+        rr_mid=None if rr is None else round(float(rr), 2), trend=trend, touching=touching,
     ), (up, lw)
 
 
@@ -384,6 +417,14 @@ def telegram(text: str, photo: Optional[Path] = None) -> None:
 
 
 def fmt_short(r: Result) -> str:
+    if r.side:
+        coin = r.symbol.split("/")[0]
+        s = (f"{'🟢 LONG ' if r.side == 'LONG' else '🔴 SHORT'} {coin} {r.timeframe} | px {r.price:g} | "
+             f"SL {r.stop:g} | TP1 {r.tp_mid:g} | TP2 {r.tp_far:g} | RR {r.rr_mid:g} | "
+             f"{r.trend}{', touching' if r.touching else ''} | q{r.quality:g}")
+        if r.hl_funding_apr is not None:
+            s += f" | fund {r.hl_funding_apr * 100:.0f}%/yr"
+        return s
     arrow = {"BREAKOUT_UP": "🟢 UP  ", "BREAKDOWN": "🔴 DOWN"}.get(r.status, "🟡")
     d = {"DESCENDING": "desc", "ASCENDING": "asc", "FLAT": "flat"}.get(r.direction, "")
     s = f"{arrow} {r.symbol.split('/')[0]} {r.timeframe} {d} | px {r.price:g} | q{r.quality:g}"
@@ -456,6 +497,13 @@ def telegram_test() -> int:
 
 def fmt_alert(r: Result) -> str:
     arrow = {"BREAKOUT_UP": "🟢", "BREAKDOWN": "🔴"}.get(r.status, "🟡")
+    if r.side:
+        msg = (f"{'🟢 LONG' if r.side == 'LONG' else '🔴 SHORT'} idea: {r.symbol} {r.timeframe} "
+               f"({r.direction} channel, {r.trend})\n"
+               f"{r.note} | price {r.price} | lower {r.lower} | upper {r.upper}\n"
+               f"stop {r.stop} | target1 (middle) {r.tp_mid} | target2 {r.tp_far} | R:R {r.rr_mid}\n"
+               f"touches {r.upper_touches}/{r.lower_touches} | quality {r.quality}/10")
+        return msg
     msg = (f"{arrow} {r.symbol} {r.timeframe}: {r.status} of {r.direction} channel\n"
            f"price {r.price} | upper {r.upper} | lower {r.lower}\n"
            f"touches {r.upper_touches}/{r.lower_touches} | quality {r.quality}/10 | vol x{r.vol_ratio} | {r.note}")
@@ -546,15 +594,21 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
                 res.hl_funding_apr = None if c.funding_apr is None else round(c.funding_apr, 4)
                 res.hl_oi_usd, res.hl_vol24h_usd = round(c.open_interest_usd), round(c.day_volume_usd)
         results.append(res)
-        is_signal = (res.status in ("BREAKOUT_UP", "BREAKDOWN")
-                     and res.bars_since_break <= max_age(cfg, res.timeframe)
-                     and res.quality >= cfg["min_quality"]
-                     and (not cfg["volume_confirm"] or res.vol_ratio >= cfg["volume_mult"]))
+        mode = getattr(args, "mode", None) or cfg.get("mode", "bounce")
+        brk_ok = (res.status in ("BREAKOUT_UP", "BREAKDOWN")
+                  and res.bars_since_break <= max_age(cfg, res.timeframe)
+                  and res.quality >= cfg["min_quality"]
+                  and (not cfg["volume_confirm"] or res.vol_ratio >= cfg["volume_mult"]))
+        bnc_ok = (res.status in ("NEAR_LOWER", "NEAR_UPPER")
+                  and res.quality >= cfg["min_quality"]
+                  and res.rr_mid is not None and res.rr_mid >= cfg["min_rr"])
+        is_signal = (brk_ok and mode in ("breakout", "all")) or (bnc_ok and mode in ("bounce", "all"))
         photo = None
         if args.plot and (is_signal or not args.only_signals):
             photo = plot_result(df, res, lines, cfg, HERE / "charts")
         key = f"{sym}|{tf}|{res.status}"
-        if is_signal and key not in seen:       # alert once per new signal
+        ttl = cfg["dedupe_hours"].get(res.timeframe, 24) * 3600 if res.side else 86400
+        if is_signal and time.time() - seen.get(key, 0) > ttl:   # alert once per ttl window
             seen[key] = time.time()
             if getattr(args, "digest", False):
                 digest.append((res.quality, fmt_short(res)))
@@ -566,10 +620,12 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     return results
 
 
-def print_table(results: list[Result], only_signals: bool, cfg: dict):
+def print_table(results: list[Result], only_signals: bool, cfg: dict, mode: str = "all"):
     rows = [asdict(r) for r in results]
     if only_signals:
-        rows = [r for r in rows if r["status"] in ("BREAKOUT_UP", "BREAKDOWN")]
+        keep = {"bounce": ("NEAR_LOWER", "NEAR_UPPER"), "breakout": ("BREAKOUT_UP", "BREAKDOWN"),
+                "all": ("NEAR_LOWER", "NEAR_UPPER", "BREAKOUT_UP", "BREAKDOWN")}[mode]
+        rows = [r for r in rows if r["status"] in keep]
     if not rows:
         print("No channels / signals found.")
         return
@@ -579,6 +635,8 @@ def print_table(results: list[Result], only_signals: bool, cfg: dict):
     df = df.sort_values(["_o", "quality"], ascending=[True, False]).drop(columns="_o")
     cols = ["symbol", "timeframe", "status", "direction", "price", "upper", "lower",
             "pos_in_channel", "upper_touches", "lower_touches", "bars_since_break", "quality", "vol_ratio", "note"]
+    if df["side"].astype(bool).any():
+        cols += ["side", "stop", "tp_mid", "tp_far", "rr_mid", "trend", "touching"]
     if df["hl_vol24h_usd"].notna().any():
         cols += ["hl_funding_apr", "hl_oi_usd", "hl_vol24h_usd"]
     if df["var_listed"].notna().any():
@@ -605,6 +663,9 @@ def main():
     ap.add_argument("--hyperliquid", type=lambda v: 100000 if v.lower() == "all" else int(v), default=0,
                     metavar="N|all",
                     help="scan the N most active Hyperliquid perps, or 'all' (public data, no key); ignores config symbols")
+    ap.add_argument("--mode", choices=["bounce", "breakout", "all"],
+                    help="bounce = coins near a channel line (long near lower / short near upper); "
+                         "breakout = lines just broken; all = both. Default: bounce")
     ap.add_argument("--digest", action="store_true",
                     help="send ONE Telegram message listing every new signal of the run (no per-coin messages)")
     ap.add_argument("--hl-coins", nargs="+", metavar="COIN", help="scan these Hyperliquid coins, e.g. BTC ETH SOL")
@@ -646,9 +707,9 @@ def main():
         results = scan_once(cfg, ex, args, seen)
         if args.state:                                   # forget alerts older than 24h, then save
             now = time.time()
-            seen = {k: v for k, v in seen.items() if now - v < 86400}
+            seen = {k: v for k, v in seen.items() if now - v < 4 * 86400}
             Path(args.state).write_text(json.dumps(seen))
-        print_table(results, args.only_signals, cfg)
+        print_table(results, args.only_signals, cfg, args.mode or cfg.get("mode", "bounce"))
         if args.json:
             Path(args.json).write_text(json.dumps([asdict(r) for r in results], indent=2))
         if not args.watch:
