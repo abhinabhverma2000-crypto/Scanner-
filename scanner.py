@@ -833,12 +833,15 @@ def paper_step(args) -> None:
         return
     now = int(time.time() * 1000)
     st = None if args.paper_reset else P.load(args.paper_state)
+    if st is not None and st.get("books") != P.BOOKS:           # strategies changed -> fresh test with the new ones
+        print("[paper] strategy list changed - starting a new test")
+        st = None
     if st is None:
         st = P.new_state(args.paper_capital, args.paper_size, args.paper_hours,
                          args.paper_fee, args.paper_slip, now)
         msg = (f"📒 Paper trading started (fake money): ${args.paper_capital:g} per strategy, "
                f"${args.paper_size:g} per trade.\nEnds {P._t(st['end_ms'])} IST. "
-               f"Strategies: " + ", ".join(P.BOOKS))
+               f"Strategies:\n" + "\n".join(f"  {b}: {P.BOOK_TEXT[b]}" for b in P.BOOKS))
         print(msg)
         telegram(msg)
     if st["finalized"]:

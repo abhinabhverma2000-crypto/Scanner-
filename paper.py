@@ -1,11 +1,10 @@
 """
 Paper trading (NO real money, NO keys): follows the bot's alerts with fake money and reports the result.
 
-Every alert opens one $SIZE paper trade in four independent "books" (each book has its own fake fund):
+Every alert opens one $SIZE paper trade in seven independent "books" (each book has its own fake fund):
     channel : target = middle of the channel,  stop = just beyond the channel line (the bot's levels)
     rr1     : same stop, target as far from entry as the stop (1:1)
-    pct2    : target +2%, stop -1%   (mirrored for shorts)
-    pct5    : target +5%, stop -2.5% (mirrored for shorts)
+    pct1..pct5 : target +1% / +2% / +3% / +4% / +5%, all with the same SMALL stop of -0.5% (mirrored for shorts)
 
 Open trades are checked against real 1-minute Hyperliquid candles on every run.
 If a stop and a target are both touched inside the same minute the STOP is assumed to hit first (pessimistic).
@@ -22,12 +21,13 @@ from typing import Optional
 
 import hyperliquid as hl
 
-BOOKS = ["channel", "rr1", "pct2", "pct5"]
+PCT_STOP = 0.5                       # the small fixed stop (%) used by the pct books
+PCT_TARGETS = [1, 2, 3, 4, 5]        # target % of the pct books
+BOOKS = ["channel", "rr1"] + [f"pct{n}" for n in PCT_TARGETS]
 BOOK_TEXT = {
     "channel": "TP = channel middle, SL = beyond the line",
     "rr1": "1:1 (TP as far as the stop)",
-    "pct2": "TP +2% / SL -1%",
-    "pct5": "TP +5% / SL -2.5%",
+    **{f"pct{n}": f"TP +{n}% / SL -{PCT_STOP:g}%" for n in PCT_TARGETS},
 }
 
 
@@ -35,7 +35,7 @@ BOOK_TEXT = {
 # state
 # --------------------------------------------------------------------------- #
 def new_state(capital: float, size: float, hours: float, fee_pct: float, slip_pct: float, now_ms: int) -> dict:
-    return {"version": 1, "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
+    return {"version": 2, "books": list(BOOKS), "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
             "capital": capital, "size": size, "fee_pct": fee_pct, "slip_pct": slip_pct,
             "open": [], "closed": [], "finalized": False, "next_id": 1}
 
@@ -71,10 +71,9 @@ def levels(book: str, side: str, price: float, ch_stop: float, ch_tp: float) -> 
         return ch_stop, ch_tp
     if book == "rr1":
         return ch_stop, price + d * abs(price - ch_stop)
-    if book == "pct2":
-        return price * (1 - d * 0.01), price * (1 + d * 0.02)
-    if book == "pct5":
-        return price * (1 - d * 0.025), price * (1 + d * 0.05)
+    if book.startswith("pct"):
+        n = float(book[3:])
+        return price * (1 - d * PCT_STOP / 100), price * (1 + d * n / 100)
     raise ValueError(book)
 
 
