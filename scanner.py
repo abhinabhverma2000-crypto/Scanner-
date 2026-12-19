@@ -59,6 +59,7 @@ DEFAULTS = {
     "mode": "bounce",                   # bounce = near-line trades | breakout | all
     "stop_atr": 0.5,                    # stop sits this many ATRs beyond the channel line
     "min_rr": 1.0,
+    "cp_timeframes": ["1h", "2h", "4h", "1d"],   # chart patterns only on these (nothing below 1h)
     "cp_min_rr": 0.5,                   # chart patterns: a measured move is ~1:1 by design, so a lower floor
     "pattern_min_elapsed": 0.5,         # a still-forming candle only counts once this fraction is done                      # bounce alert needs reward(to middle) / risk >= this
     "dedupe_hours": {"5m": 2, "15m": 4, "1h": 12, "2h": 24, "4h": 48, "1d": 96},
@@ -785,7 +786,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
             photo = plot_result(df, res, lines, cfg, HERE / "charts")
         pnames = ",".join(sorted(x.split(" (")[0] for x in res.patterns.split("; "))) if res.patterns else ""
         key = f"{sym}|{tf}|{res.status}|{pnames}"
-        if getattr(args, "chart_patterns", False):
+        if getattr(args, "chart_patterns", False) and tf in cfg["cp_timeframes"]:
             for cres in chart_pattern_alerts(df, res, lines, cfg):
                 ckey = f"CP|{sym}|{tf}|{cres.cp['name']}|{cres.cp['status']}"
                 if time.time() - seen.get(ckey, 0) > cfg["dedupe_hours"].get(tf, 24) * 3600:
