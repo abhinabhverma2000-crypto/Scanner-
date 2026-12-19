@@ -2,17 +2,27 @@ name: trendline-scan
 
 on:
   schedule:
-    - cron: "*/15 * * * *"     # every 15 minutes (public repo = unlimited free Actions minutes)
+    - cron: "*/15 * * * *"     # every 15 min  -> 5m + 15m charts
+    - cron: "7 * * * *"        # hourly (:07)  -> 1h + 2h charts
+    - cron: "12 */4 * * *"     # every 4 hours -> 4h + 1d charts
   workflow_dispatch:            # lets you press "Run workflow" by hand to test
     inputs:
       test_message:
         description: "Send a test Telegram message (type true) instead of scanning"
         default: "false"
+      timeframes:
+        description: "Timeframes for a manual scan, e.g. 15m or 5m 15m 1h"
+        default: "15m"
+
+# Only one scan at a time; a newer waiting run replaces an older waiting one.
+concurrency:
+  group: trendline-scan
+  cancel-in-progress: false
 
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,12 +42,21 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scanner.py --test-telegram
-      - name: Scan
+      - name: Scan all Hyperliquid coins
         if: github.event.inputs.test_message != 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        # Scans the 25 most active Hyperliquid perps (public data, no key).
-        # Change 25 to scan more/fewer coins. To go back to your own coin list on OKX use:
-        #   python scanner.py --exchange okx --only-signals --plot --variational --state state.json
-        run: python scanner.py --hyperliquid 25 --only-signals --plot --variational --state state.json
+          SCHEDULE: ${{ github.event.schedule }}
+          MANUAL_TF: ${{ github.event.inputs.timeframes }}
+        run: |
+          case "$SCHEDULE" in
+            "*/15 * * * *") TF="5m 15m" ;;
+            "7 * * * *")    TF="1h 2h" ;;
+            "12 */4 * * *") TF="4h 1d" ;;
+            *)              TF="${MANUAL_TF:-15m}" ;;
+          esac
+          echo "Timeframes this run: $TF"
+          # --hl-min-volume 500000 skips very thin coins (24h volume under $0.5M); set 0 for literally all.
+          python scanner.py --hyperliquid all --hl-min-volume 500000 --hl-delay 1.1 \
+            --timeframes $TF --only-signals --digest --variational --state state.json

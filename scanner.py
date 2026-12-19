@@ -383,6 +383,31 @@ def telegram(text: str, photo: Optional[Path] = None) -> None:
         print(f"[telegram error] {e}", file=sys.stderr)
 
 
+def fmt_short(r: Result) -> str:
+    arrow = {"BREAKOUT_UP": "🟢 UP  ", "BREAKDOWN": "🔴 DOWN"}.get(r.status, "🟡")
+    d = {"DESCENDING": "desc", "ASCENDING": "asc", "FLAT": "flat"}.get(r.direction, "")
+    s = f"{arrow} {r.symbol.split('/')[0]} {r.timeframe} {d} | px {r.price:g} | q{r.quality:g}"
+    if r.vol_ratio and r.vol_ratio >= 1.5:
+        s += f" | vol x{r.vol_ratio:g}"
+    if r.hl_funding_apr is not None:
+        s += f" | fund {r.hl_funding_apr * 100:.0f}%/yr"
+    return s
+
+
+def send_digest(lines: list[str]) -> None:
+    """One message (split only if longer than Telegram's 4096-char limit)."""
+    if not lines:
+        return
+    head = f"Trendline scan: {len(lines)} new signal(s)\n"
+    chunk = head
+    for ln in lines:
+        if len(chunk) + len(ln) + 1 > 3800:
+            telegram(chunk.rstrip())
+            chunk = ""
+        chunk += ln + "\n"
+    telegram(chunk.rstrip())
+
+
 def enrich_variational(res: Result, listings: dict) -> None:
     import variational as v
     L = listings.get(v.base_of(res.symbol))
@@ -507,6 +532,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     if not jobs and not args.csv:
         print("ERROR: no candle data could be downloaded (exchange blocked or down?)", file=sys.stderr)
         args.failed = True
+    digest: list = []
     for sym, tf, df in jobs:
         out = analyse(df, sym, tf, cfg)
         if out is None:
@@ -530,7 +556,13 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
         key = f"{sym}|{tf}|{res.status}"
         if is_signal and key not in seen:       # alert once per new signal
             seen[key] = time.time()
-            telegram(fmt_alert(res), photo)
+            if getattr(args, "digest", False):
+                digest.append((res.quality, fmt_short(res)))
+            else:
+                telegram(fmt_alert(res), photo)
+    if digest:
+        digest.sort(reverse=True)               # best-quality channels first
+        send_digest([ln for _, ln in digest])
     return results
 
 
@@ -570,8 +602,11 @@ def main():
     ap.add_argument("--json", help="also write results to this json file")
     ap.add_argument("--test-telegram", action="store_true", help="send one test message and exit")
     ap.add_argument("--state", help="json file that remembers alerts already sent (for scheduled runs)")
-    ap.add_argument("--hyperliquid", type=int, default=0, metavar="N",
-                    help="scan the N most active Hyperliquid perps (public data, no key); ignores config symbols")
+    ap.add_argument("--hyperliquid", type=lambda v: 100000 if v.lower() == "all" else int(v), default=0,
+                    metavar="N|all",
+                    help="scan the N most active Hyperliquid perps, or 'all' (public data, no key); ignores config symbols")
+    ap.add_argument("--digest", action="store_true",
+                    help="send ONE Telegram message listing every new signal of the run (no per-coin messages)")
     ap.add_argument("--hl-coins", nargs="+", metavar="COIN", help="scan these Hyperliquid coins, e.g. BTC ETH SOL")
     ap.add_argument("--hl-min-volume", type=float, default=2_000_000,
                     help="skip coins with 24h volume below this many USD (default 2,000,000)")
