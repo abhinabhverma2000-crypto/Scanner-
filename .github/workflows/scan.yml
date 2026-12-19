@@ -57,6 +57,6 @@ jobs:
             *)              TF="${MANUAL_TF:-15m}" ;;
           esac
           echo "Timeframes this run: $TF"
-          # --hl-min-volume 500000 skips very thin coins (24h volume under $0.5M); set 0 for literally all.
-          python scanner.py --hyperliquid all --hl-min-volume 500000 --hl-delay 1.1 \
+          # --hl-min-volume 0 = every listed coin, including very thin ones (raise it, e.g. 500000, to skip thin coins).
+          python scanner.py --hyperliquid all --hl-min-volume 0 --hl-delay 1.1 \
             --timeframes $TF --mode bounce --only-signals --digest --variational --state state.json
