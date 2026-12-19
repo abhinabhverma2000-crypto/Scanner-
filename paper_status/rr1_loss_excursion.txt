@@ -1,0 +1,27 @@
+book rr1, SL trades: 21   (MFE = best profit % reached before exit; TP% = target distance)
+coin side tf | opened IST | held | TP dist | MFE (best profit before exit) | % of way to TP | stop dist | exit
+XMR      LONG  15m | 19 Dec 13:58 |   24m | TP 1.00% | MFE +0.30% |   31% | SL 1.06% | SL
+SAND     LONG  15m | 19 Dec 13:58 |  223m | TP 0.86% | MFE +0.29% |   34% | SL 0.92% | SL
+GRAM     SHORT 15m | 19 Dec 17:48 |    0m | TP 0.11% | MFE +0.00% |    0% | SL 0.17% | SL
+MON      SHORT 1h  | 19 Dec 17:48 |   42m | TP 1.24% | MFE +0.00% |    0% | SL 1.30% | SL
+EIGEN    SHORT 2h  | 19 Dec 17:48 |   58m | TP 2.22% | MFE +0.00% |    0% | SL 2.28% | SL
+CASHCAT  LONG  15m | 19 Dec 17:48 |   72m | TP 1.02% | MFE +0.18% |   18% | SL 1.08% | SL
+KAITO    SHORT 1h  | 19 Dec 17:48 |  252m | TP 0.93% | MFE +0.47% |   50% | SL 0.99% | SL
+BABY     SHORT 1h  | 19 Dec 18:48 |   19m | TP 0.84% | MFE +0.00% |    0% | SL 0.91% | SL
+BCH      SHORT 1h  | 19 Dec 18:48 |   93m | TP 0.50% | MFE +0.45% |   90% | SL 0.56% | SL
+AIXBT    SHORT 1h  | 19 Dec 18:48 |  144m | TP 0.53% | MFE +0.29% |   54% | SL 0.59% | SL
+PONS     LONG  5m  | 19 Dec 19:13 |    6m | TP 0.72% | MFE +0.00% |    0% | SL 0.78% | SL
+WIF      LONG  5m  | 19 Dec 19:13 |   53m | TP 0.15% | MFE +0.14% |   89% | SL 0.21% | SL
+ALGO     SHORT 1h  | 19 Dec 19:52 |    8m | TP 0.93% | MFE +0.00% |    0% | SL 0.99% | SL
+ZETA     SHORT 30m | 19 Dec 20:13 |   57m | TP 1.29% | MFE +0.32% |   25% | SL 1.35% | SL
+TAO      LONG  5m  | 19 Dec 20:47 |    1m | TP 0.04% | MFE +0.00% |    0% | SL 0.10% | SL
+CASHCAT  SHORT 1h  | 19 Dec 20:47 |   74m | TP 1.12% | MFE +0.16% |   14% | SL 1.18% | SL
+XMR      SHORT 5m  | 19 Dec 21:21 |    0m | TP 0.56% | MFE +0.00% |    0% | SL 0.62% | SL
+JUP      LONG  5m  | 19 Dec 21:21 |    0m | TP 0.19% | MFE +0.00% |    0% | SL 0.25% | SL
+BCH      LONG  5m  | 19 Dec 21:21 |    8m | TP 0.27% | MFE +0.25% |   94% | SL 0.33% | SL
+USELESS  SHORT 2h  | 19 Dec 21:50 |   19m | TP 4.19% | MFE +0.00% |    0% | SL 4.25% | SL
+FIL      LONG  5m  | 19 Dec 21:50 |   11m | TP 0.11% | MFE +0.00% |    0% | SL 0.17% | SL
+
+Median best-profit before exit: +0.00%   median share of way to TP: 0%
+Trades that never went into profit (MFE < 0.05%): 11 of 21
+Trades that got more than half way to TP before the stop: 5 of 21

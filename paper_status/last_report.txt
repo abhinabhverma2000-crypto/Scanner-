@@ -2,26 +2,26 @@
 Window: 19 Dec 13:58 → 20 Dec 13:58 IST | fund $1000 per book, $50 per trade
 
 channel  TP = channel middle, SL = beyond the line
-   closed 14 (win 1 / loss 13) | win rate 7% | net -6.93$ (-0.69% of fund) | profit factor 0.02
-   still open: 19 (unrealised +12.96$)
+   closed 16 (win 1 / loss 15) | win rate 6% | net -7.63$ (-0.76% of fund) | profit factor 0.02
+   still open: 19 (unrealised +12.78$)
 rr1      1:1 (TP as far as the stop)
-   closed 36 (win 20 / loss 16) | win rate 56% | net +2.66$ (+0.27% of fund) | profit factor 1.38
-   still open: 20 (unrealised +2.16$)
+   closed 45 (win 22 / loss 23) | win rate 49% | net -0.44$ (-0.04% of fund) | profit factor 0.96
+   still open: 18 (unrealised +2.58$)
 pct1     TP +1% / SL -0.5%
-   closed 51 (win 19 / loss 32) | win rate 37% | net -2.32$ (-0.23% of fund) | profit factor 0.78
-   still open: 19 (unrealised +0.11$)
+   closed 65 (win 23 / loss 42) | win rate 35% | net -3.87$ (-0.39% of fund) | profit factor 0.72
+   still open: 17 (unrealised +1.55$)
 pct2     TP +2% / SL -0.5%
-   closed 37 (win 6 / loss 31) | win rate 16% | net -4.52$ (-0.45% of fund) | profit factor 0.55
-   still open: 19 (unrealised +4.01$)
+   closed 45 (win 8 / loss 37) | win rate 18% | net -4.62$ (-0.46% of fund) | profit factor 0.62
+   still open: 19 (unrealised +2.76$)
 pct3     TP +3% / SL -0.5%
-   closed 30 (win 2 / loss 28) | win rate 7% | net -6.25$ (-0.63% of fund) | profit factor 0.31
-   still open: 19 (unrealised +5.25$)
+   closed 36 (win 2 / loss 34) | win rate 6% | net -8.20$ (-0.82% of fund) | profit factor 0.26
+   still open: 19 (unrealised +5.47$)
 pct4     TP +4% / SL -0.5%
-   closed 30 (win 2 / loss 28) | win rate 7% | net -5.25$ (-0.53% of fund) | profit factor 0.42
-   still open: 19 (unrealised +5.25$)
+   closed 36 (win 2 / loss 34) | win rate 6% | net -7.20$ (-0.72% of fund) | profit factor 0.35
+   still open: 19 (unrealised +5.47$)
 pct5     TP +5% / SL -0.5%
-   closed 28 (win 1 / loss 27) | win rate 4% | net -6.35$ (-0.64% of fund) | profit factor 0.28
-   still open: 19 (unrealised +6.89$)
+   closed 34 (win 1 / loss 33) | win rate 3% | net -8.31$ (-0.83% of fund) | profit factor 0.23
+   still open: 19 (unrealised +6.06$)
 
 Assumptions: taker fee 0.045% + slippage 0.03% on each side, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
