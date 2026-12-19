@@ -1,0 +1,27 @@
+📒 PAPER TRADING - SO FAR
+Window: 19 Dec 13:58 → 20 Dec 13:58 IST | fund $1000 per book, $50 per trade
+
+channel  TP = channel middle, SL = beyond the line
+   closed 12 (win 1 / loss 11) | win rate 8% | net -6.12$ (-0.61% of fund) | profit factor 0.02
+   still open: 19 (unrealised +8.88$)
+rr1      1:1 (TP as far as the stop)
+   closed 30 (win 17 / loss 13) | win rate 57% | net +1.94$ (+0.19% of fund) | profit factor 1.33
+   still open: 20 (unrealised +1.59$)
+pct1     TP +1% / SL -0.5%
+   closed 46 (win 17 / loss 29) | win rate 37% | net -2.19$ (-0.22% of fund) | profit factor 0.77
+   still open: 17 (unrealised +0.94$)
+pct2     TP +2% / SL -0.5%
+   closed 34 (win 5 / loss 29) | win rate 15% | net -4.80$ (-0.48% of fund) | profit factor 0.49
+   still open: 19 (unrealised +4.37$)
+pct3     TP +3% / SL -0.5%
+   closed 28 (win 1 / loss 27) | win rate 4% | net -7.35$ (-0.74% of fund) | profit factor 0.16
+   still open: 19 (unrealised +5.29$)
+pct4     TP +4% / SL -0.5%
+   closed 28 (win 1 / loss 27) | win rate 4% | net -6.85$ (-0.69% of fund) | profit factor 0.22
+   still open: 19 (unrealised +5.29$)
+pct5     TP +5% / SL -0.5%
+   closed 26 (win 0 / loss 26) | win rate 0% | net -8.45$ (-0.85% of fund) | profit factor 0.00
+   still open: 19 (unrealised +7.04$)
+
+Assumptions: taker fee 0.045% + slippage 0.03% on each side, no leverage, stop assumed first if stop and target touch in the same minute.
+A few trades in one day prove nothing - use this as a first look, not a verdict.
