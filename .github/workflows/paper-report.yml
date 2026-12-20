@@ -44,6 +44,7 @@ jobs:
           python scanner.py --paper-report --paper-state paper.json 2>&1 | tee paper_status/last_report.txt
           python paper_trades.py paper.json > paper_status/all_trades.txt 2>&1 || true
           python paper_excursion.py paper.json rr1 SL > paper_status/rr1_loss_excursion.txt 2>&1 || true
+          python paper_pro_analysis.py paper.json pro_own pro > paper_status/pro_own_analysis.txt 2>&1 || true
       - name: Save the standings file into the repo
         if: always()
         run: |
