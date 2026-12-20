@@ -42,6 +42,13 @@ PTP2_BOOKS = ["ptp2_own", "ptp2_rules"]
 CONF["ptp3_own"] = dict(CONF["pro_own"], text="indicator's own booking/stop, only when the TC lines and the Entry/TP/SL lines coincide")
 CONF["ptp3_rules"] = dict(CONF["pro_rules"], text="your rules (30/30 + stop to entry, 40% trails), only when the TC lines and the Entry/TP/SL lines coincide")
 PTP3_BOOKS = ["ptp3_own", "ptp3_rules"]
+CONF["proctc_own"] = {"text": "indicator's own booking 25/25/20/10/10/10% at TP1-TP6, but stop goes to ENTRY (cost to cost) as soon as TP2 is hit",
+                      "sells": [0.25, 0.25, 0.20, 0.10, 0.10, 0.10],
+                      "stops": {1: ("entry",), 2: ("entry",), 3: ("entry",), 4: ("mid", 1, 2)}}
+PROCTC_BOOKS = ["proctc_own"]
+PROCTC_NAME = "PRO INDICATOR CTC"
+PROCTC_SIGNAL_TEXT = ("same THH Pro signals and levels as PRO INDICATOR (no filter), but the stop moves to entry (cost to cost) "
+                      "right after TP2")
 PTP3_NAME = "PRO TESTING PHASE 3"
 PTP3_SIGNAL_TEXT = ("THH Pro signal, but only when the script's TC lines and its normal Entry/SL/TP lines sit on the same prices "
                     "(= the main engine takes the same signal; no RSI or probability filter)")
