@@ -36,6 +36,12 @@ CONF["emarsi_rules"] = dict(CONF["ema_rules"], text="your rules (30/30 + stop to
 CONF["ptp_own"] = dict(CONF["pro_own"], text="indicator's own booking/stop, only trades with RSI ok and probability >= 70%")
 CONF["ptp_rules"] = dict(CONF["pro_rules"], text="your rules (30/30 + stop to entry, 40% trails), only trades with RSI ok and probability >= 70%")
 PTP_BOOKS = ["ptp_own", "ptp_rules"]
+CONF["ptp2_own"] = dict(CONF["pro_own"], text="indicator's own booking/stop, only trades with RSI ok (no probability filter)")
+CONF["ptp2_rules"] = dict(CONF["pro_rules"], text="your rules (30/30 + stop to entry, 40% trails), only trades with RSI ok (no probability filter)")
+PTP2_BOOKS = ["ptp2_own", "ptp2_rules"]
+PTP2_NAME = "PRO TESTING PHASE 2"
+PTP2_SIGNAL_TEXT = ("THH Pro signal (RSI4/MACD/UT-Bot) AND RSI(4) agrees (no LONG when > 70, no SHORT when < 30). "
+                    "No probability filter (that is Phase 1)")
 PTP_NAME = "PRO TESTING PHASE"
 PTP_SIGNAL_TEXT = ("THH Pro signal (RSI4/MACD/UT-Bot) AND RSI(4) agrees (no LONG when > 70, no SHORT when < 30) AND the script's "
                    "probability C1 >= 70% in the signal's direction")

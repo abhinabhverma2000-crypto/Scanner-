@@ -869,6 +869,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     pro_sigs: list = []
     ema_sigs: list = []
     ptp_sigs: list = []
+    ptp2_sigs: list = []
     ptp_stats = {"checked": 0, "rsi_pass": 0, "ge70": 0, "ge80": 0, "ge90": 0, "max_c1": 0.0}
     for sym, tf, df in jobs:
         if getattr(args, "paper", False) and hl_ctx:       # PRO INDICATOR paper test (separate from alerts)
@@ -890,6 +891,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
                                 c1_ = PT.c1_for_signal(df, sg["i"], sg["side"], sg["coin"], tf)["c1"]
                             except Exception:
                                 c1_ = 0.0
+                            ptp2_sigs.append(dict(sg))
                             ptp_stats["max_c1"] = max(ptp_stats["max_c1"], c1_)
                             for th_ in (70, 80, 90):
                                 if c1_ >= th_:
@@ -992,6 +994,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     args._signals, args._hl_ctx = fresh, hl_ctx     # used by the paper-trading step
     args._pro_signals, args._ema_signals = pro_sigs, ema_sigs
     args._ptp_signals, args._ptp_signals_stats = ptp_sigs, ptp_stats
+    args._ptp2_signals = ptp2_sigs
     if ptp_sigs:
         print(f"[ptp] {len(ptp_sigs)} PRO TESTING PHASE signal(s) with probability >= 70%")
     import ema21pro as _EM
@@ -1076,6 +1079,7 @@ def pro_step(st: dict, args, hl_ctx: dict, now: int) -> None:
     _signal_test_step(st, "pro", args, hl_ctx, now, PR.NAME, PR.BOOKS, PR.SIGNAL_TEXT, "_pro_signals")
     _signal_test_step(st, "ema", args, hl_ctx, now, PR.EMA_NAME, PR.EMA_BOOKS, PR.EMA_SIGNAL_TEXT, "_ema_signals")
     _signal_test_step(st, "ptp", args, hl_ctx, now, PR.PTP_NAME, PR.PTP_BOOKS, PR.PTP_SIGNAL_TEXT, "_ptp_signals")
+    _signal_test_step(st, "ptp2", args, hl_ctx, now, PR.PTP2_NAME, PR.PTP2_BOOKS, PR.PTP2_SIGNAL_TEXT, "_ptp2_signals")
     _signal_test_step(st, "emarsi", args, hl_ctx, now, PR.EMARSI_NAME, PR.EMARSI_BOOKS, PR.EMARSI_SIGNAL_TEXT, "_emarsi_signals")
 
 
@@ -1223,7 +1227,7 @@ def main():
                 import paper2 as S
                 msg += "\n\n" + S.report(st["scale"], ctx, final=st["scale"]["finalized"])
             import paper3 as PR
-            for k_ in ("pro", "ptp", "ema", "emarsi"):
+            for k_ in ("pro", "ptp", "ptp2", "ema", "emarsi"):
                 if st.get(k_):
                     msg += "\n\n" + PR.report(st[k_], ctx, final=st[k_]["finalized"])
         print(msg)
