@@ -1,4 +1,4 @@
-book rr1, SL trades: 55   (MFE = best profit % reached before exit; TP% = target distance)
+book rr1, SL trades: 65   (MFE = best profit % reached before exit; TP% = target distance)
 coin side tf | opened IST | held | TP dist | MFE (best profit before exit) | % of way to TP | stop dist | exit
 XMR      LONG  15m | 19 Dec 13:58 |   24m | TP 1.00% | MFE +0.30% |   31% | SL 1.06% | SL
 SAND     LONG  15m | 19 Dec 13:58 |  223m | TP 0.86% | MFE +0.29% |   34% | SL 0.92% | SL
@@ -55,7 +55,17 @@ AERO     SHORT 30m | 20 Dec 05:13 |   59m | TP 1.01% | MFE +0.30% |   30% | SL 1
 HYPE     SHORT 30m | 20 Dec 05:50 |    6m | TP 0.37% | MFE +0.10% |   26% | SL 0.43% | SL
 PYTH     SHORT 30m | 20 Dec 06:12 |    0m | TP 0.78% | MFE +0.00% |    0% | SL 0.84% | SL
 PENDLE   SHORT 15m | 20 Dec 06:12 |    0m | TP 0.58% | MFE +0.00% |    0% | SL 0.64% | SL
+OP       LONG  30m | 20 Dec 06:12 |  109m | TP 1.32% | MFE +0.00% |    0% | SL 1.38% | SL
+VIRTUAL  LONG  15m | 20 Dec 06:12 |  125m | TP 1.92% | MFE +0.00% |    0% | SL 1.98% | SL
+CHIP     LONG  15m | 20 Dec 08:00 |   17m | TP 0.91% | MFE +0.00% |    0% | SL 0.97% | SL
+ETHFI    LONG  15m | 20 Dec 08:00 |    0m | TP 0.56% | MFE +0.00% |    0% | SL 0.62% | SL
+RUNE     LONG  30m | 20 Dec 08:00 |   31m | TP 0.28% | MFE +0.09% |   32% | SL 0.34% | SL
+UNI      LONG  15m | 20 Dec 08:28 |    5m | TP 0.39% | MFE +0.00% |    0% | SL 0.45% | SL
+kPEPE    LONG  15m | 20 Dec 08:28 |   10m | TP 0.72% | MFE +0.46% |   64% | SL 0.78% | SL
+ATOM     LONG  15m | 20 Dec 08:28 |    5m | TP 0.37% | MFE +0.00% |    0% | SL 0.43% | SL
+ANIME    LONG  15m | 20 Dec 08:28 |    2m | TP 0.04% | MFE +0.02% |   56% | SL 0.10% | SL
+LIT      LONG  5m  | 20 Dec 09:02 |    0m | TP 0.14% | MFE +0.00% |    0% | SL 0.20% | SL
 
-Median best-profit before exit: +0.10%   median share of way to TP: 14%
-Trades that never went into profit (MFE < 0.05%): 27 of 55
-Trades that got more than half way to TP before the stop: 15 of 55
+Median best-profit before exit: +0.01%   median share of way to TP: 2%
+Trades that never went into profit (MFE < 0.05%): 35 of 65
+Trades that got more than half way to TP before the stop: 17 of 65
