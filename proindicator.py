@@ -77,7 +77,7 @@ def latest_signal(df: pd.DataFrame, tf: str) -> Optional[dict]:
             px, atr = float(ind.close.iloc[i]), float(ind.atr14.iloc[i])
             if not atr > 0:
                 return None
-            return {"side": side, "tf": tf, "age": age, "bar_ts": int(df["ts"].iloc[i].value // 1_000_000),
+            return {"i": i, "rsi4": float(ind.rsi.iloc[i]), "side": side, "tf": tf, "age": age, "bar_ts": int(df["ts"].iloc[i].value // 1_000_000),
                     "close": px, "atr": atr, "sl": px - d * SL_MULT * atr,
                     "tps": [px + d * m * atr for m in TP_MULTS]}
     return None

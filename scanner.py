@@ -868,6 +868,8 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     fresh: list = []
     pro_sigs: list = []
     ema_sigs: list = []
+    ptp_sigs: list = []
+    ptp_stats = {"checked": 0, "rsi_pass": 0, "ge70": 0, "ge80": 0, "ge90": 0, "max_c1": 0.0}
     for sym, tf, df in jobs:
         if getattr(args, "paper", False) and hl_ctx:       # PRO INDICATOR paper test (separate from alerts)
             try:
@@ -879,6 +881,19 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
                         seen[pkey] = time.time()
                         sg["coin"] = sym.split("/")[0]
                         pro_sigs.append(sg)
+                        import ema21pro as _EMR
+                        import protest as PT
+                        ptp_stats["checked"] += 1
+                        if _EMR.rsi_ok(sg):
+                            ptp_stats["rsi_pass"] += 1
+                            pr_ = PT.c1_for_signal(df, sg["i"], sg["side"], sg["coin"], tf)
+                            c1_ = pr_["c1"]
+                            ptp_stats["max_c1"] = max(ptp_stats["max_c1"], c1_)
+                            for th_ in (70, 80, 90):
+                                if c1_ >= th_:
+                                    ptp_stats[f"ge{th_}"] += 1
+                            if c1_ >= 90.0:
+                                ptp_sigs.append(dict(sg, c1=c1_))
             except Exception as e:
                 print(f"[pro] signal check failed for {sym} {tf}: {e}", file=sys.stderr)
             try:
@@ -974,6 +989,9 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
         send_digest([ln for _, ln in digest])
     args._signals, args._hl_ctx = fresh, hl_ctx     # used by the paper-trading step
     args._pro_signals, args._ema_signals = pro_sigs, ema_sigs
+    args._ptp_signals, args._ptp_signals_stats = ptp_sigs, ptp_stats
+    if ptp_sigs:
+        print(f"[ptp] {len(ptp_sigs)} PRO TESTING PHASE signal(s) with probability >= 90%")
     import ema21pro as _EM
     args._emarsi_signals = [x for x in ema_sigs if _EM.rsi_ok(x)]
     if ema_sigs:
@@ -1037,6 +1055,11 @@ def _signal_test_step(st: dict, key: str, args, hl_ctx: dict, now: int, name: st
             else:
                 sigs = sorted(getattr(args, sig_attr, []) or [], key=lambda x: -TF_PERIOD_MIN.get(x["tf"], 0))
                 events += PR.open_trades(pr, sigs, hl_ctx, now)      # bigger timeframes get the free fund first
+                stt = getattr(args, sig_attr + "_stats", None)
+                if stt:
+                    cur = pr.setdefault("stats", {})
+                    for k_, v_ in stt.items():
+                        cur[k_] = max(cur.get(k_, 0), v_) if k_ == "max_c1" else cur.get(k_, 0) + v_
             if events:
                 more = f"\n... and {len(events) - 25} more" if len(events) > 25 else ""
                 telegram(f"📒 {name} paper update\n" + "\n".join(events[:25]) + more)
@@ -1050,6 +1073,7 @@ def pro_step(st: dict, args, hl_ctx: dict, now: int) -> None:
     import paper3 as PR
     _signal_test_step(st, "pro", args, hl_ctx, now, PR.NAME, PR.BOOKS, PR.SIGNAL_TEXT, "_pro_signals")
     _signal_test_step(st, "ema", args, hl_ctx, now, PR.EMA_NAME, PR.EMA_BOOKS, PR.EMA_SIGNAL_TEXT, "_ema_signals")
+    _signal_test_step(st, "ptp", args, hl_ctx, now, PR.PTP_NAME, PR.PTP_BOOKS, PR.PTP_SIGNAL_TEXT, "_ptp_signals")
     _signal_test_step(st, "emarsi", args, hl_ctx, now, PR.EMARSI_NAME, PR.EMARSI_BOOKS, PR.EMARSI_SIGNAL_TEXT, "_emarsi_signals")
 
 
@@ -1197,7 +1221,7 @@ def main():
                 import paper2 as S
                 msg += "\n\n" + S.report(st["scale"], ctx, final=st["scale"]["finalized"])
             import paper3 as PR
-            for k_ in ("pro", "ema", "emarsi"):
+            for k_ in ("pro", "ptp", "ema", "emarsi"):
                 if st.get(k_):
                     msg += "\n\n" + PR.report(st[k_], ctx, final=st[k_]["finalized"])
         print(msg)

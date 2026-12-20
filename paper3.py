@@ -33,6 +33,13 @@ CONF["ema_rules"] = {"text": "your rules: 30% at TP1 (1R), 30% at TP2 (2R) + sto
 BOOKS = ["pro_own", "pro_rules"]
 CONF["emarsi_own"] = dict(CONF["ema_own"], text="script's own levels (25% at each TP1-TP4), only RSI-filtered signals")
 CONF["emarsi_rules"] = dict(CONF["ema_rules"], text="your rules (30/30 + stop to entry, 40% trails), only RSI-filtered signals")
+CONF["ptp_own"] = dict(CONF["pro_own"], text="indicator's own booking/stop, only trades with RSI ok and probability >= 90%")
+CONF["ptp_rules"] = dict(CONF["pro_rules"], text="your rules (30/30 + stop to entry, 40% trails), only trades with RSI ok and probability >= 90%")
+PTP_BOOKS = ["ptp_own", "ptp_rules"]
+PTP_NAME = "PRO TESTING PHASE"
+PTP_MIN_C1 = 90.0
+PTP_SIGNAL_TEXT = ("THH Pro signal (RSI4/MACD/UT-Bot) AND RSI(4) agrees (no LONG when > 70, no SHORT when < 30) AND the script's "
+                   "probability C1 >= 90% in the signal's direction")
 EMA_BOOKS = ["ema_own", "ema_rules"]
 EMARSI_BOOKS = ["emarsi_own", "emarsi_rules"]
 EMARSI_NAME = "EMA21 + RSI FILTER"
@@ -236,6 +243,11 @@ def report(st, hl_ctx: Optional[dict] = None, final=False) -> str:
         if reasons:
             line += " | closed by " + ", ".join(f"{k} {v}" for k, v in sorted(reasons.items()))
         out.append(line)
+    stt = st.get("stats")
+    if stt:
+        out += ["", f"Signals checked so far: {stt.get('checked', 0)} THH Pro signals | RSI ok: {stt.get('rsi_pass', 0)} | "
+                    f"probability reached 70%+: {stt.get('ge70', 0)}, 80%+: {stt.get('ge80', 0)}, 90%+: {stt.get('ge90', 0)} | "
+                    f"best probability seen: {stt.get('max_c1', 0):.0f}%"]
     out += ["", f"Assumptions: taker fee {st['fee_pct']}% + slippage {st['slip_pct']}% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.",
             "A few trades in one day prove nothing - use this as a first look, not a verdict."]
     return "\n".join(out)
