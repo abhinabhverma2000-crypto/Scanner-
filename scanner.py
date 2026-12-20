@@ -886,15 +886,16 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
                         ptp_stats["checked"] += 1
                         if _EMR.rsi_ok(sg):
                             ptp_stats["rsi_pass"] += 1
-                            ptp_sigs.append(dict(sg))             # no probability filter: every RSI-ok THH Pro signal is traded
-                            try:                                  # probability is only recorded for information
+                            try:
                                 c1_ = PT.c1_for_signal(df, sg["i"], sg["side"], sg["coin"], tf)["c1"]
-                                ptp_stats["max_c1"] = max(ptp_stats["max_c1"], c1_)
-                                for th_ in (70, 80, 90):
-                                    if c1_ >= th_:
-                                        ptp_stats[f"ge{th_}"] += 1
                             except Exception:
-                                pass
+                                c1_ = 0.0
+                            ptp_stats["max_c1"] = max(ptp_stats["max_c1"], c1_)
+                            for th_ in (70, 80, 90):
+                                if c1_ >= th_:
+                                    ptp_stats[f"ge{th_}"] += 1
+                            if c1_ >= PT.MIN_C1:
+                                ptp_sigs.append(dict(sg, c1=c1_))
             except Exception as e:
                 print(f"[pro] signal check failed for {sym} {tf}: {e}", file=sys.stderr)
             try:
@@ -992,7 +993,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     args._pro_signals, args._ema_signals = pro_sigs, ema_sigs
     args._ptp_signals, args._ptp_signals_stats = ptp_sigs, ptp_stats
     if ptp_sigs:
-        print(f"[ptp] {len(ptp_sigs)} PRO TESTING PHASE signal(s) (THH Pro + RSI ok)")
+        print(f"[ptp] {len(ptp_sigs)} PRO TESTING PHASE signal(s) with probability >= 70%")
     import ema21pro as _EM
     args._emarsi_signals = [x for x in ema_sigs if _EM.rsi_ok(x)]
     if ema_sigs:

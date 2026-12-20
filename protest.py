@@ -16,6 +16,9 @@ import numpy as np
 import pandas as pd
 
 
+MIN_C1 = 70.0   # PRO TESTING PHASE trades only signals whose script-probability (C1) is at least this
+
+
 def _ema(s, n): return s.ewm(span=n, adjust=False).mean()
 def _rma(s, n): return s.ewm(alpha=1.0 / n, adjust=False).mean()
 
