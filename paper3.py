@@ -39,6 +39,12 @@ PTP_BOOKS = ["ptp_own", "ptp_rules"]
 CONF["ptp2_own"] = dict(CONF["pro_own"], text="indicator's own booking/stop, only trades with RSI ok (no probability filter)")
 CONF["ptp2_rules"] = dict(CONF["pro_rules"], text="your rules (30/30 + stop to entry, 40% trails), only trades with RSI ok (no probability filter)")
 PTP2_BOOKS = ["ptp2_own", "ptp2_rules"]
+CONF["ptp3_own"] = dict(CONF["pro_own"], text="indicator's own booking/stop, only when the TC lines and the Entry/TP/SL lines coincide")
+CONF["ptp3_rules"] = dict(CONF["pro_rules"], text="your rules (30/30 + stop to entry, 40% trails), only when the TC lines and the Entry/TP/SL lines coincide")
+PTP3_BOOKS = ["ptp3_own", "ptp3_rules"]
+PTP3_NAME = "PRO TESTING PHASE 3"
+PTP3_SIGNAL_TEXT = ("THH Pro signal, but only when the script's TC lines and its normal Entry/SL/TP lines sit on the same prices "
+                    "(= the main engine takes the same signal; no RSI or probability filter)")
 PTP2_NAME = "PRO TESTING PHASE 2"
 PTP2_SIGNAL_TEXT = ("THH Pro signal (RSI4/MACD/UT-Bot) AND RSI(4) agrees (no LONG when > 70, no SHORT when < 30). "
                     "No probability filter (that is Phase 1)")

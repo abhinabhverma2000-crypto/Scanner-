@@ -61,16 +61,91 @@ def compute(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def latest_signal(df: pd.DataFrame, tf: str) -> Optional[dict]:
+E2_MULT = 0.485          # Beginner mode entry-2 distance (not needed for signals, kept for the lock simulation)
+COOLDOWN_BARS = 2        # script default: bars to wait after a trade closes
+
+
+def main_engine_fires(ind: pd.DataFrame, df: pd.DataFrame) -> np.ndarray:
+    """Which raw signals the script's MAIN engine (the Entry1/Entry2/SL/TP lines on the right of the chart) accepts.
+
+    The same triple confluence also draws the separate 'TC-' lines every time, but the main engine ignores a new signal while its
+    previous trade is still running (trade lock) and for 2 bars after a trade closes.  When the main engine takes the same signal,
+    both line sets sit on exactly the same prices ('TC lines = TP/SL lines'); when it is still busy with an older trade they differ.
+    This is a line-by-line copy of the script's level / hit / exit logic (Beginner mode, Balanced TSL, all edge filters off).
+    """
+    n = len(ind)
+    hi, lo = df["high"].astype(float).values, df["low"].astype(float).values
+    cl = ind.close.values
+    atr = ind.atr14.values
+    buy, sell = ind.buy.values, ind.sell.values
+    fired = np.zeros(n, dtype=bool)
+    locked = False; trc = False; lsig = 0; trc_bar = None
+    f = {}
+    for i in range(n):
+        allow = ((not locked) or trc) and (trc_bar is None or i - trc_bar >= COOLDOWN_BARS)
+        fb = bool(buy[i]) and allow and (lsig != 1 or trc) and atr[i] > 0
+        fs = (not fb) and bool(sell[i]) and allow and (lsig != -1 or trc) and atr[i] > 0
+        if fb or fs:
+            d = 1 if fb else -1
+            lsig = d; fired[i] = True
+            trc, locked = False, True
+            a, px = float(atr[i]), float(cl[i])
+            f = dict(d=d, e1=px, sl=px - d * SL_MULT * a, t=[px + d * m * a for m in TP_MULTS],
+                     th=[False] * 6, slh=False, tc56=False, dsl=px - d * SL_MULT * a)
+        if lsig == 0 or not f:
+            continue
+        d = f["d"]; H, L = (hi[i], lo[i])
+        fav = (lambda lvl: H >= lvl) if d == 1 else (lambda lvl: L <= lvl)       # price reached a target
+        adv = (lambda lvl: L <= lvl) if d == 1 else (lambda lvl: H >= lvl)       # price reached a stop-type level
+
+        def close_trade():
+            nonlocal trc, locked, trc_bar
+            f["slh"] = True; trc = True; trc_bar = i; locked = False
+        if not trc:
+            th, t = f["th"], f["t"]
+            for k in range(4):
+                if not th[k] and fav(t[k]):
+                    th[k] = True
+                    if k == 2: f["dsl"] = f["e1"]
+                    if k == 3: f["dsl"] = (t[0] + t[1]) / 2
+            if th[3] and f["tc56"] and not f["slh"] and not trc and adv(f["e1"]):
+                close_trade()
+            if th[3] and not f["tc56"] and not f["slh"] and not trc and adv(f["dsl"]):
+                close_trade()
+            if th[2] and not th[3] and not f["slh"] and adv(f["dsl"]):
+                close_trade()
+            if not th[2] and not f["slh"] and adv(f["sl"]):
+                close_trade()
+        if (not trc) and th_ok(f) and not f["tc56"]:
+            f["tc56"] = True
+        if (not trc) and f["tc56"]:
+            th, t = f["th"], f["t"]
+            if not th[4] and fav(t[4]):
+                th[4] = True; f["dsl"] = (t[1] + t[2]) / 2
+            if not th[5] and fav(t[5]):
+                th[5] = True; trc = True; trc_bar = i; locked = False
+            if th[4] and not th[5] and not f["slh"] and not trc and adv(f["dsl"]):
+                close_trade()
+    return fired
+
+
+def th_ok(f) -> bool:
+    return bool(f["th"][3])
+
+
+def latest_signal(df: pd.DataFrame, tf: str, matched: bool = False) -> Optional[dict]:
     """The newest signal within MAX_AGE bars of the last closed candle (or None)."""
     if len(df) < 60:
         return None
     ind = compute(df)
     n = len(ind)
+    fired = main_engine_fires(ind, df) if matched else None
     for age in range(0, MAX_AGE.get(tf, 1) + 1):
         i = n - 1 - age
         if i < 30:
             break
+        if matched and not fired[i]:
+            continue
         if ind.buy.iloc[i] or ind.sell.iloc[i]:
             side = "LONG" if ind.buy.iloc[i] else "SHORT"
             d = 1 if side == "LONG" else -1

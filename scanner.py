@@ -870,6 +870,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     ema_sigs: list = []
     ptp_sigs: list = []
     ptp2_sigs: list = []
+    ptp3_sigs: list = []
     ptp_stats = {"checked": 0, "rsi_pass": 0, "ge70": 0, "ge80": 0, "ge90": 0, "max_c1": 0.0}
     for sym, tf, df in jobs:
         if getattr(args, "paper", False) and hl_ctx:       # PRO INDICATOR paper test (separate from alerts)
@@ -900,6 +901,17 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
                                 ptp_sigs.append(dict(sg, c1=c1_))
             except Exception as e:
                 print(f"[pro] signal check failed for {sym} {tf}: {e}", file=sys.stderr)
+            try:                                              # PRO TESTING PHASE 3: TC lines == main Entry/TP/SL lines
+                import proindicator as PI3
+                sg3 = PI3.latest_signal(df, tf, matched=True)
+                if sg3:
+                    k3 = f"PRO3|{sym}|{tf}|{sg3['bar_ts']}"
+                    if k3 not in seen:
+                        seen[k3] = time.time()
+                        sg3["coin"] = sym.split("/")[0]
+                        ptp3_sigs.append(sg3)
+            except Exception as e:
+                print(f"[pro3] signal check failed for {sym} {tf}: {e}", file=sys.stderr)
             try:
                 import ema21pro as EM
                 sg = EM.latest_signal(df, tf)
@@ -995,6 +1007,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     args._pro_signals, args._ema_signals = pro_sigs, ema_sigs
     args._ptp_signals, args._ptp_signals_stats = ptp_sigs, ptp_stats
     args._ptp2_signals = ptp2_sigs
+    args._ptp3_signals = ptp3_sigs
     if ptp_sigs:
         print(f"[ptp] {len(ptp_sigs)} PRO TESTING PHASE signal(s) with probability >= 70%")
     import ema21pro as _EM
@@ -1080,6 +1093,7 @@ def pro_step(st: dict, args, hl_ctx: dict, now: int) -> None:
     _signal_test_step(st, "ema", args, hl_ctx, now, PR.EMA_NAME, PR.EMA_BOOKS, PR.EMA_SIGNAL_TEXT, "_ema_signals")
     _signal_test_step(st, "ptp", args, hl_ctx, now, PR.PTP_NAME, PR.PTP_BOOKS, PR.PTP_SIGNAL_TEXT, "_ptp_signals")
     _signal_test_step(st, "ptp2", args, hl_ctx, now, PR.PTP2_NAME, PR.PTP2_BOOKS, PR.PTP2_SIGNAL_TEXT, "_ptp2_signals")
+    _signal_test_step(st, "ptp3", args, hl_ctx, now, PR.PTP3_NAME, PR.PTP3_BOOKS, PR.PTP3_SIGNAL_TEXT, "_ptp3_signals")
     _signal_test_step(st, "emarsi", args, hl_ctx, now, PR.EMARSI_NAME, PR.EMARSI_BOOKS, PR.EMARSI_SIGNAL_TEXT, "_emarsi_signals")
 
 
@@ -1227,7 +1241,7 @@ def main():
                 import paper2 as S
                 msg += "\n\n" + S.report(st["scale"], ctx, final=st["scale"]["finalized"])
             import paper3 as PR
-            for k_ in ("pro", "ptp", "ptp2", "ema", "emarsi"):
+            for k_ in ("pro", "ptp", "ptp2", "ptp3", "ema", "emarsi"):
                 if st.get(k_):
                     msg += "\n\n" + PR.report(st[k_], ctx, final=st[k_]["finalized"])
         print(msg)
