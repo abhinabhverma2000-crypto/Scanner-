@@ -1,0 +1,227 @@
+"""
+PRO INDICATOR paper test (NO real money, NO keys). Runs next to the other paper tests; state lives in paper.json under "pro".
+
+Entries: every PRO INDICATOR signal (see proindicator.py) on every scanned coin/timeframe opens a $SIZE fake trade at the
+current price, if the price is still between the stop and TP1. Two books (own fake fund each):
+  pro_own   : the indicator's own management: sell 25/25/20/10/10/10 % at TP1..TP6, stop fixed until TP3,
+              then stop -> entry (TP3, TP4), -> middle of TP2/TP3 (TP5), TP6 closes the rest.
+  pro_rules : the same signals and levels with YOUR rules: sell 30% at TP1, 30% at TP2 + stop to entry, last 40% trails
+              (TP3 -> stop at TP1, TP4 -> stop at TP2), closed only by the trailing stop or at the end of the test.
+Costs: taker fee on every fill + slippage, no leverage. Stop assumed first if stop and target are touched in the same minute.
+"""
+from __future__ import annotations
+
+import time
+from collections import defaultdict
+from typing import Optional
+
+import hyperliquid as hl
+import paper as P
+
+CONF = {
+    "pro_own": {"text": "indicator's own: sell 25/25/20/10/10/10% at TP1-TP6, stop fixed until TP3, then entry, TP6 closes",
+                "sells": [0.25, 0.25, 0.20, 0.10, 0.10, 0.10],
+                "stops": {2: ("entry",), 3: ("entry",), 4: ("mid", 1, 2)}},
+    "pro_rules": {"text": "your rules: 30% at TP1, 30% at TP2 + stop to entry, 40% trails (TP3 stop=TP1, TP4 stop=TP2)",
+                  "sells": [0.30, 0.30, 0.0, 0.0],
+                  "stops": {1: ("entry",), 2: ("tp", 0), 3: ("tp", 1)}},
+}
+BOOKS = list(CONF)
+NAME = "PRO INDICATOR"
+SIGNAL_TEXT = "RSI(4)>EMA13 + MACD(5,12,6) + UT-Bot(ATR7); SL 1 ATR, TP1-6 = 0.61/1.12/1.96/2.75/3.8/5.0 ATR"
+
+
+def new_state(capital, size, hours, fee_pct, slip_pct, now_ms) -> dict:
+    return {"version": 1, "books": list(BOOKS), "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
+            "capital": capital, "size": size, "fee_pct": fee_pct, "slip_pct": slip_pct,
+            "open": [], "closed": [], "finalized": False, "next_id": 1}
+
+
+def _leg(st, tr, frac, level, reason, ms):
+    d = P._d(tr["side"])
+    fill = level * (1 - d * st["slip_pct"] / 100)
+    qty = frac * tr["size"] / tr["entry"]
+    gross = qty * (fill - tr["entry"]) * d
+    fees = st["fee_pct"] / 100 * (frac * tr["size"] + qty * fill)
+    tr["legs"].append({"reason": reason, "frac": frac, "level": level, "fill": fill, "ms": ms, "pnl": gross - fees, "fees": fees})
+    tr["rem"] = round(tr["rem"] - frac, 10)
+
+
+def _finish(st, tr, reason, ms):
+    tr["exit_ms"], tr["reason"] = ms, reason
+    tr["pnl"] = sum(l["pnl"] for l in tr["legs"])
+    tr["fees"] = sum(l["fees"] for l in tr["legs"])
+    st["open"].remove(tr)
+    st["closed"].append(tr)
+    return tr
+
+
+def _fmt(t):
+    return f"{t['reason']:<5} {t['side']} {t['coin']} {t['tf']} [{t['book']}] {t['pnl']:+.2f}$ (TP hit {sum(t['hit'])})"
+
+
+def _free(st, book):
+    banked = sum(t["pnl"] for t in st["closed"] if t["book"] == book) + \
+        sum(l["pnl"] for t in st["open"] if t["book"] == book for l in t["legs"])
+    used = sum(t["size"] * t["rem"] for t in st["open"] if t["book"] == book)
+    return st["capital"] + banked - used
+
+
+def open_trades(st, signals: list, hl_ctx: dict, now_ms: int) -> list[str]:
+    lines = []
+    for s in signals:                                    # signals: dicts from proindicator.latest_signal (+ "coin")
+        coin = s["coin"]
+        c = hl_ctx.get(coin)
+        if c is None:
+            continue
+        price = c.mark_price
+        d = P._d(s["side"])
+        if not ((s["sl"] < price < s["tps"][0]) if d == 1 else (s["tps"][0] < price < s["sl"])):
+            continue                                     # price already past the stop or TP1
+        opened = []
+        for book in BOOKS:
+            if any(t["book"] == book and t["coin"] == coin for t in st["open"]):
+                continue
+            if _free(st, book) < st["size"]:
+                continue
+            n = len(CONF[book]["sells"])
+            st["open"].append({"id": st["next_id"], "book": book, "coin": coin, "tf": s["tf"], "side": s["side"],
+                               "entry": price * (1 + d * st["slip_pct"] / 100), "sl0": s["sl"], "sl": s["sl"],
+                               "tps": s["tps"][:n], "hit": [0] * n, "rem": 1.0, "legs": [], "size": st["size"],
+                               "opened_ms": now_ms, "checked_ms": now_ms, "first": True, "signal_ms": s["bar_ts"]})
+            st["next_id"] += 1
+            opened.append(book)
+        if opened:
+            lines.append(f"OPEN  {s['side']} {coin} {s['tf']} @ {price:g}  SL {s['sl']:g} TP1 {s['tps'][0]:g}  [{', '.join(opened)}]")
+    return lines
+
+
+def _new_stop(tr, rule):
+    if rule[0] == "entry":
+        return tr["entry"]
+    if rule[0] == "tp":
+        return tr["tps"][rule[1]]
+    return (tr["tps"][rule[1]] + tr["tps"][rule[2]]) / 2
+
+
+def _on_tp(st, tr, k, ms, events):
+    conf = CONF[tr["book"]]
+    tr["hit"][k] = 1
+    d = P._d(tr["side"])
+    frac = min(conf["sells"][k], tr["rem"])
+    note = "stop trails"
+    if frac > 0:
+        _leg(st, tr, frac, tr["tps"][k], f"TP{k + 1}", ms)
+        note = f"sold {frac * 100:.0f}% {tr['legs'][-1]['pnl']:+.2f}$"
+    rule = conf["stops"].get(k)
+    if rule:
+        new = _new_stop(tr, rule)
+        if (new - tr["sl"]) * d > 0:
+            tr["sl"] = new
+    events.append(f"TP{k + 1} {tr['side']} {tr['coin']} {tr['tf']} [{tr['book']}: {note}]")
+    if tr["rem"] <= 1e-9:
+        events.append(_fmt(_finish(st, tr, f"TP{k + 1}", ms)))
+
+
+def update_open(st, now_ms, delay=0.6) -> list[str]:
+    by_coin = defaultdict(list)
+    for t in st["open"]:
+        by_coin[t["coin"]].append(t)
+    events: list[str] = []
+    for coin, trs in by_coin.items():
+        start = min(P._floor_min(t["checked_ms"]) for t in trs)
+        try:
+            raw = hl._post({"type": "candleSnapshot",
+                            "req": {"coin": coin, "interval": "1m", "startTime": start, "endTime": now_ms}})
+        except Exception as e:
+            print(f"[pro] could not check {coin}: {e}")
+            continue
+        time.sleep(delay)
+        candles = sorted(raw, key=lambda c: int(c["t"]))
+        for tr in list(trs):
+            since = P._floor_min(tr["checked_ms"])
+            seen_any, done = False, False
+            for c in candles:
+                t = int(c["t"])
+                if (tr["first"] and t <= tr["opened_ms"]) or t < since:
+                    continue
+                seen_any = True
+                hi, lo = float(c["h"]), float(c["l"])
+                long_ = tr["side"] == "LONG"
+                if (lo <= tr["sl"]) if long_ else (hi >= tr["sl"]):
+                    if tr["sl"] == tr["sl0"]:
+                        why = "SL"
+                    elif abs(tr["sl"] - tr["entry"]) < 1e-12 * max(1.0, abs(tr["entry"])):
+                        why = "BE"
+                    else:
+                        why = "TRAIL"
+                    _leg(st, tr, tr["rem"], tr["sl"], why, t)
+                    events.append(_fmt(_finish(st, tr, why, t)))
+                    done = True
+                    break
+                for k in range(len(tr["tps"])):
+                    if tr["hit"][k]:
+                        continue
+                    if not ((hi >= tr["tps"][k]) if long_ else (lo <= tr["tps"][k])):
+                        break
+                    _on_tp(st, tr, k, t, events)
+                    if tr not in st["open"]:
+                        done = True
+                        break
+                if done:
+                    break
+            if not done:
+                tr["checked_ms"] = now_ms
+                if seen_any:
+                    tr["first"] = False
+    return events
+
+
+def finalize(st, hl_ctx, now_ms) -> list[str]:
+    events = []
+    for tr in list(st["open"]):
+        c = hl_ctx.get(tr["coin"])
+        mark = c.mark_price if c is not None else tr["entry"]
+        _leg(st, tr, tr["rem"], mark, "TIME", now_ms)
+        events.append(_fmt(_finish(st, tr, "TIME", now_ms)))
+    st["finalized"] = True
+    return events
+
+
+def report(st, hl_ctx: Optional[dict] = None, final=False) -> str:
+    head = f"{NAME} PAPER TEST - FINAL RESULT" if final else f"{NAME} PAPER TEST - SO FAR"
+    out = [f"📒 {head}", f"Window: {P._t(st['start_ms'])} → {P._t(st['end_ms'])} IST | fund ${st['capital']:g} per book, ${st['size']:g} per trade",
+           f"Signal: {SIGNAL_TEXT}", ""]
+    for b in BOOKS:
+        cl = [t for t in st["closed"] if t["book"] == b]
+        op = [t for t in st["open"] if t["book"] == b]
+        wins = [t for t in cl if t["pnl"] > 0]
+        net = sum(t["pnl"] for t in cl)
+        gw = sum(t["pnl"] for t in wins)
+        gl = -sum(t["pnl"] for t in cl if t["pnl"] <= 0)
+        pf = f"{gw / gl:.2f}" if gl > 0 else "-"
+        banked = sum(l["pnl"] for t in op for l in t["legs"])
+        unreal = 0.0
+        if hl_ctx:
+            for t in op:
+                c = hl_ctx.get(t["coin"])
+                if c is not None:
+                    unreal += t["rem"] * t["size"] / t["entry"] * (c.mark_price - t["entry"]) * P._d(t["side"])
+        allt = cl + op
+        n = len(CONF[b]["sells"])
+        hits = [sum(1 for t in allt if len(t["hit"]) > k and t["hit"][k]) for k in range(n)]
+        reasons = defaultdict(int)
+        for t in cl:
+            reasons[t["reason"]] += 1
+        wr = f"{len(wins) / len(cl) * 100:.0f}%" if cl else "-"
+        line = (f"{b}: {CONF[b]['text']}\n   trades {len(allt)} | closed {len(cl)} (win {len(wins)} / loss {len(cl) - len(wins)}) | win rate {wr} | "
+                f"net {net:+.2f}$ ({net / st['capital'] * 100:+.2f}% of fund) | profit factor {pf}")
+        if op:
+            line += f"\n   open {len(op)}: banked from partial sells {banked:+.2f}$" + (f", unrealised {unreal:+.2f}$" if hl_ctx else "")
+        line += "\n   reached " + " ".join(f"TP{k + 1}:{h}" for k, h in enumerate(hits))
+        if reasons:
+            line += " | closed by " + ", ".join(f"{k} {v}" for k, v in sorted(reasons.items()))
+        out.append(line)
+    out += ["", f"Assumptions: taker fee {st['fee_pct']}% + slippage {st['slip_pct']}% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.",
+            "A few trades in one day prove nothing - use this as a first look, not a verdict."]
+    return "\n".join(out)

@@ -866,7 +866,20 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     digest: list = []
     queue: list = []
     fresh: list = []
+    pro_sigs: list = []
     for sym, tf, df in jobs:
+        if getattr(args, "paper", False) and hl_ctx:       # PRO INDICATOR paper test (separate from alerts)
+            try:
+                import proindicator as PI
+                sg = PI.latest_signal(df, tf)
+                if sg:
+                    pkey = f"PRO|{sym}|{tf}|{sg['bar_ts']}"
+                    if pkey not in seen:
+                        seen[pkey] = time.time()
+                        sg["coin"] = sym.split("/")[0]
+                        pro_sigs.append(sg)
+            except Exception as e:
+                print(f"[pro] signal check failed for {sym} {tf}: {e}", file=sys.stderr)
         out = analyse(df, sym, tf, cfg)
         if out is None:
             continue
@@ -948,6 +961,9 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
         digest.sort(reverse=True)               # best-quality channels first
         send_digest([ln for _, ln in digest])
     args._signals, args._hl_ctx = fresh, hl_ctx     # used by the paper-trading step
+    args._pro_signals = pro_sigs
+    if pro_sigs:
+        print(f"[pro] {len(pro_sigs)} new PRO INDICATOR signal(s) this scan")
     return results
 
 
@@ -981,6 +997,38 @@ def scale_step(st: dict, args, hl_ctx: dict, now: int) -> None:
         print(f"[scale] step failed, skipped: {e}", file=sys.stderr)
 
 
+def pro_step(st: dict, args, hl_ctx: dict, now: int) -> None:
+    """PRO INDICATOR paper test. Lives inside the paper state under "pro"; never breaks the other tests."""
+    import copy
+    import paper3 as PR
+    try:
+        pr = copy.deepcopy(st.get("pro"))
+        if pr is None:
+            pr = PR.new_state(args.paper_capital, args.paper_size, args.paper_hours, args.paper_fee, args.paper_slip, now)
+            msg = (f"📒 NEW paper test started (fake money): {PR.NAME}, ${args.paper_capital:g} fund per book, "
+                   f"${args.paper_size:g} per trade.\nEnds {PR.P._t(pr['end_ms'])} IST.\nSignal: {PR.SIGNAL_TEXT}\n"
+                   + "\n".join(f"  {b}: {PR.CONF[b]['text']}" for b in PR.BOOKS) + "\nRuns next to the other tests, which are unchanged.")
+            print(msg)
+            telegram(msg)
+        if not pr["finalized"]:
+            events = PR.update_open(pr, now)
+            if now >= pr["end_ms"]:
+                events += PR.finalize(pr, hl_ctx, now)
+                rep_ = PR.report(pr, None, final=True)
+                print(rep_)
+                telegram(rep_)
+            else:
+                sigs = sorted(getattr(args, "_pro_signals", []) or [], key=lambda x: -TF_PERIOD_MIN.get(x["tf"], 0))
+                events += PR.open_trades(pr, sigs, hl_ctx, now)      # bigger timeframes get the free fund first
+            if events:
+                more = f"\n... and {len(events) - 25} more" if len(events) > 25 else ""
+                telegram(f"📒 {PR.NAME} paper update\n" + "\n".join(events[:25]) + more)
+            print(f"[pro] {len(pr['closed'])} closed, {len(pr['open'])} open | events this run: {len(events)}")
+        st["pro"] = pr
+    except Exception as e:                                  # the other tests must never suffer from this one
+        print(f"[pro] step failed, skipped: {e}", file=sys.stderr)
+
+
 def paper_step(args) -> None:
     """Fake-money trading that follows the alerts. Never touches a real account."""
     import paper as P
@@ -1004,6 +1052,7 @@ def paper_step(args) -> None:
     if st["finalized"]:
         print("[paper] test already finished - run the workflow with paper_reset=true to start a new one")
         scale_step(st, args, hl_ctx, now)
+        pro_step(st, args, hl_ctx, now)
         P.save(args.paper_state, st)
         return
     events = P.update_open(st, now)                              # 1) did open trades hit stop/target?
@@ -1017,6 +1066,7 @@ def paper_step(args) -> None:
         if events:
             telegram("📒 Paper update\n" + "\n".join(events[:30]))
     scale_step(st, args, hl_ctx, now)
+    pro_step(st, args, hl_ctx, now)
     P.save(args.paper_state, st)
     n_open = len(st["open"])
     print(f"[paper] {len(st['closed'])} closed, {n_open} open | events this run: {len(events)}")
@@ -1122,6 +1172,9 @@ def main():
             if st.get("scale"):
                 import paper2 as S
                 msg += "\n\n" + S.report(st["scale"], ctx, final=st["scale"]["finalized"])
+            if st.get("pro"):
+                import paper3 as PR
+                msg += "\n\n" + PR.report(st["pro"], ctx, final=st["pro"]["finalized"])
         print(msg)
         telegram(msg)
         sys.exit(0)
