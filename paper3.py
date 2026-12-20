@@ -31,7 +31,13 @@ CONF["ema_own"] = {"text": "script's own levels: sell 25% at each of TP1-TP4 (1R
 CONF["ema_rules"] = {"text": "your rules: 30% at TP1 (1R), 30% at TP2 (2R) + stop to entry, 40% trails (TP3 stop=TP1, TP4 stop=TP2)",
                      "sells": [0.30, 0.30, 0.0, 0.0], "stops": {1: ("entry",), 2: ("tp", 0), 3: ("tp", 1)}}
 BOOKS = ["pro_own", "pro_rules"]
+CONF["emarsi_own"] = dict(CONF["ema_own"], text="script's own levels (25% at each TP1-TP4), only RSI-filtered signals")
+CONF["emarsi_rules"] = dict(CONF["ema_rules"], text="your rules (30/30 + stop to entry, 40% trails), only RSI-filtered signals")
 EMA_BOOKS = ["ema_own", "ema_rules"]
+EMARSI_BOOKS = ["emarsi_own", "emarsi_rules"]
+EMARSI_NAME = "EMA21 + RSI FILTER"
+EMARSI_SIGNAL_TEXT = ("same EMA21 PRO signals, but only if RSI(4) agrees: no LONG when RSI(4) > 70 (overbought), "
+                      "no SHORT when RSI(4) < 30 (oversold); no trendline/channel logic")
 NAME = "PRO INDICATOR"
 EMA_NAME = "EMA21 PRO"
 EMA_SIGNAL_TEXT = "EMA21 cross + retest + counter candle + confirmation candle; SL = breakout candle extreme, TP1-4 = 1R/2R/3R/4R"

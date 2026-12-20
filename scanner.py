@@ -974,6 +974,8 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
         send_digest([ln for _, ln in digest])
     args._signals, args._hl_ctx = fresh, hl_ctx     # used by the paper-trading step
     args._pro_signals, args._ema_signals = pro_sigs, ema_sigs
+    import ema21pro as _EM
+    args._emarsi_signals = [x for x in ema_sigs if _EM.rsi_ok(x)]
     if ema_sigs:
         print(f"[ema] {len(ema_sigs)} new EMA21 PRO signal(s) this scan")
     if pro_sigs:
@@ -1048,6 +1050,7 @@ def pro_step(st: dict, args, hl_ctx: dict, now: int) -> None:
     import paper3 as PR
     _signal_test_step(st, "pro", args, hl_ctx, now, PR.NAME, PR.BOOKS, PR.SIGNAL_TEXT, "_pro_signals")
     _signal_test_step(st, "ema", args, hl_ctx, now, PR.EMA_NAME, PR.EMA_BOOKS, PR.EMA_SIGNAL_TEXT, "_ema_signals")
+    _signal_test_step(st, "emarsi", args, hl_ctx, now, PR.EMARSI_NAME, PR.EMARSI_BOOKS, PR.EMARSI_SIGNAL_TEXT, "_emarsi_signals")
 
 
 def paper_step(args) -> None:
@@ -1194,7 +1197,7 @@ def main():
                 import paper2 as S
                 msg += "\n\n" + S.report(st["scale"], ctx, final=st["scale"]["finalized"])
             import paper3 as PR
-            for k_ in ("pro", "ema"):
+            for k_ in ("pro", "ema", "emarsi"):
                 if st.get(k_):
                     msg += "\n\n" + PR.report(st[k_], ctx, final=st[k_]["finalized"])
         print(msg)
