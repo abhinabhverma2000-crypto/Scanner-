@@ -1,4 +1,4 @@
-book rr1, SL trades: 70   (MFE = best profit % reached before exit; TP% = target distance)
+book rr1, SL trades: 74   (MFE = best profit % reached before exit; TP% = target distance)
 coin side tf | opened IST | held | TP dist | MFE (best profit before exit) | % of way to TP | stop dist | exit
 XMR      LONG  15m | 19 Dec 13:58 |   24m | TP 1.00% | MFE +0.30% |   31% | SL 1.06% | SL
 SAND     LONG  15m | 19 Dec 13:58 |  223m | TP 0.86% | MFE +0.29% |   34% | SL 0.92% | SL
@@ -65,12 +65,16 @@ UNI      LONG  15m | 20 Dec 08:28 |    5m | TP 0.39% | MFE +0.00% |    0% | SL 0
 kPEPE    LONG  15m | 20 Dec 08:28 |   10m | TP 0.72% | MFE +0.46% |   64% | SL 0.78% | SL
 ATOM     LONG  15m | 20 Dec 08:28 |    5m | TP 0.37% | MFE +0.00% |    0% | SL 0.43% | SL
 ANIME    LONG  15m | 20 Dec 08:28 |    2m | TP 0.04% | MFE +0.02% |   56% | SL 0.10% | SL
+XMR      SHORT 30m | 20 Dec 08:28 |  177m | TP 1.25% | MFE +0.51% |   41% | SL 1.31% | SL
 LIT      LONG  5m  | 20 Dec 09:02 |    0m | TP 0.14% | MFE +0.00% |    0% | SL 0.20% | SL
 ICP      LONG  15m | 20 Dec 09:33 |    2m | TP 0.30% | MFE +0.00% |    0% | SL 0.36% | SL
 LIT      LONG  5m  | 20 Dec 10:02 |   19m | TP 0.35% | MFE +0.14% |   41% | SL 0.41% | SL
 RUNE     LONG  30m | 20 Dec 10:02 |   23m | TP 0.17% | MFE +0.00% |    0% | SL 0.23% | SL
 UNI      LONG  15m | 20 Dec 10:28 |   23m | TP 0.57% | MFE +0.00% |    0% | SL 0.63% | SL
+AERO     SHORT 30m | 20 Dec 10:28 |   75m | TP 1.68% | MFE +0.30% |   18% | SL 1.74% | SL
+ARB      SHORT 30m | 20 Dec 11:40 |    0m | TP 0.14% | MFE +0.00% |    0% | SL 0.20% | SL
+XMR      LONG  5m  | 20 Dec 12:01 |    0m | TP 0.46% | MFE +0.00% |    0% | SL 0.52% | SL
 
 Median best-profit before exit: +0.01%   median share of way to TP: 1%
-Trades that never went into profit (MFE < 0.05%): 38 of 70
-Trades that got more than half way to TP before the stop: 18 of 70
+Trades that never went into profit (MFE < 0.05%): 40 of 74
+Trades that got more than half way to TP before the stop: 18 of 74
