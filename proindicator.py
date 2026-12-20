@@ -17,7 +17,7 @@ import pandas as pd
 
 TP_MULTS = [0.61, 1.12, 1.96, 2.75, 3.80, 5.00]
 SL_MULT = 1.0
-MAX_AGE = {"5m": 6, "15m": 2, "30m": 1, "1h": 1, "2h": 1, "4h": 1, "1d": 1}   # how many bars old a signal may be
+MAX_AGE = {"3m": 6, "5m": 6, "15m": 2, "30m": 1, "1h": 1, "2h": 1, "4h": 1, "1d": 1}   # how many bars old a signal may be
 
 
 def _ema(s: pd.Series, n: int) -> pd.Series:

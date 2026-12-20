@@ -56,6 +56,12 @@ T1_SETUPS = {"t1_pro": "PRO INDICATOR signals", "t1_ptp": "PRO TESTING PHASE 1 s
 for _b, _txt in T1_SETUPS.items():
     CONF[_b] = {"text": f"{_txt}: sell 100% at the small THH Pro TP1 (0.61 ATR), stop = that setup's own stop", "sells": [1.0], "stops": {}}
 T1_BOOKS = list(T1_SETUPS)
+CONF["t5_pro"] = {"text": "THH Pro signals on 3m and 5m only, whole trade closed at the small THH Pro TP1 (0.61 ATR); stop = 1 ATR (the script's stop)",
+                  "sells": [1.0], "stops": {}}
+T5_BOOKS = ["t5_pro"]
+T5_NAME = "5 MIN TEST PHASE"
+T5_SIGNAL_TEXT = ("THH Pro signal (RSI4/MACD/UT-Bot, no other filter) on the 3m and 5m charts only; the whole trade is closed at the small "
+                  "THH Pro TP1 (0.61 ATR); stop 1 ATR. 3m is scanned for the 80 biggest-volume coins, 5m for all coins")
 T1_NAME = "TP1 ONLY"
 T1_SIGNAL_TEXT = ("every setup's own signals, but the whole trade is closed at the small THH Pro TP1 (0.61 ATR from the signal candle close); "
                   "stop is the setup's own stop. One fund of $1000 per setup")
