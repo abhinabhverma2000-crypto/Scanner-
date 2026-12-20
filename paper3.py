@@ -46,6 +46,13 @@ CONF["proctc_own"] = {"text": "indicator's own booking 25/25/20/10/10/10% at TP1
                       "sells": [0.25, 0.25, 0.20, 0.10, 0.10, 0.10],
                       "stops": {1: ("entry",), 2: ("entry",), 3: ("entry",), 4: ("mid", 1, 2)}}
 PROCTC_BOOKS = ["proctc_own"]
+CONF["protp1_own"] = {"text": "indicator's own booking 25/25/20/10/10/10% at TP1-TP6, stop moves to a little BELOW TP1 (25% of the way back toward entry) as soon as TP2 is hit",
+                      "sells": [0.25, 0.25, 0.20, 0.10, 0.10, 0.10],
+                      "stops": {1: ("tpb", 0, 0.25), 2: ("tpb", 0, 0.25), 3: ("tpb", 0, 0.25), 4: ("mid", 1, 2)}}
+PROTP1_BOOKS = ["protp1_own"]
+PROTP1_NAME = "PRO INDICATOR TP1-STOP"
+PROTP1_SIGNAL_TEXT = ("same THH Pro signals and levels as PRO INDICATOR (no filter), but after TP2 the stop moves to a little below TP1 "
+                      "(for a SHORT: a little above TP1)")
 PROCTC_NAME = "PRO INDICATOR CTC"
 PROCTC_SIGNAL_TEXT = ("same THH Pro signals and levels as PRO INDICATOR (no filter), but the stop moves to entry (cost to cost) "
                       "right after TP2")
@@ -139,6 +146,8 @@ def _new_stop(tr, rule):
         return tr["entry"]
     if rule[0] == "tp":
         return tr["tps"][rule[1]]
+    if rule[0] == "tpb":                                  # a little on the entry side of a TP: tp - frac * (tp - entry)
+        return tr["tps"][rule[1]] - rule[2] * (tr["tps"][rule[1]] - tr["entry"])
     return (tr["tps"][rule[1]] + tr["tps"][rule[2]]) / 2
 
 

@@ -1095,6 +1095,7 @@ def pro_step(st: dict, args, hl_ctx: dict, now: int) -> None:
     _signal_test_step(st, "ptp2", args, hl_ctx, now, PR.PTP2_NAME, PR.PTP2_BOOKS, PR.PTP2_SIGNAL_TEXT, "_ptp2_signals")
     _signal_test_step(st, "ptp3", args, hl_ctx, now, PR.PTP3_NAME, PR.PTP3_BOOKS, PR.PTP3_SIGNAL_TEXT, "_ptp3_signals")
     _signal_test_step(st, "proctc", args, hl_ctx, now, PR.PROCTC_NAME, PR.PROCTC_BOOKS, PR.PROCTC_SIGNAL_TEXT, "_pro_signals")
+    _signal_test_step(st, "protp1", args, hl_ctx, now, PR.PROTP1_NAME, PR.PROTP1_BOOKS, PR.PROTP1_SIGNAL_TEXT, "_pro_signals")
     _signal_test_step(st, "emarsi", args, hl_ctx, now, PR.EMARSI_NAME, PR.EMARSI_BOOKS, PR.EMARSI_SIGNAL_TEXT, "_emarsi_signals")
 
 
@@ -1242,7 +1243,7 @@ def main():
                 import paper2 as S
                 msg += "\n\n" + S.report(st["scale"], ctx, final=st["scale"]["finalized"])
             import paper3 as PR
-            for k_ in ("pro", "proctc", "ptp", "ptp2", "ptp3", "ema", "emarsi"):
+            for k_ in ("pro", "proctc", "protp1", "ptp", "ptp2", "ptp3", "ema", "emarsi"):
                 if st.get(k_):
                     msg += "\n\n" + PR.report(st[k_], ctx, final=st[k_]["finalized"])
         print(msg)
