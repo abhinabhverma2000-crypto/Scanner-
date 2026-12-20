@@ -867,6 +867,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     queue: list = []
     fresh: list = []
     pro_sigs: list = []
+    ema_sigs: list = []
     for sym, tf, df in jobs:
         if getattr(args, "paper", False) and hl_ctx:       # PRO INDICATOR paper test (separate from alerts)
             try:
@@ -880,6 +881,17 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
                         pro_sigs.append(sg)
             except Exception as e:
                 print(f"[pro] signal check failed for {sym} {tf}: {e}", file=sys.stderr)
+            try:
+                import ema21pro as EM
+                sg = EM.latest_signal(df, tf)
+                if sg:
+                    ekey = f"EMA|{sym}|{tf}|{sg['bar_ts']}"
+                    if ekey not in seen:
+                        seen[ekey] = time.time()
+                        sg["coin"] = sym.split("/")[0]
+                        ema_sigs.append(sg)
+            except Exception as e:
+                print(f"[ema] signal check failed for {sym} {tf}: {e}", file=sys.stderr)
         out = analyse(df, sym, tf, cfg)
         if out is None:
             continue
@@ -961,7 +973,9 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
         digest.sort(reverse=True)               # best-quality channels first
         send_digest([ln for _, ln in digest])
     args._signals, args._hl_ctx = fresh, hl_ctx     # used by the paper-trading step
-    args._pro_signals = pro_sigs
+    args._pro_signals, args._ema_signals = pro_sigs, ema_sigs
+    if ema_sigs:
+        print(f"[ema] {len(ema_sigs)} new EMA21 PRO signal(s) this scan")
     if pro_sigs:
         print(f"[pro] {len(pro_sigs)} new PRO INDICATOR signal(s) this scan")
     return results
@@ -997,17 +1011,18 @@ def scale_step(st: dict, args, hl_ctx: dict, now: int) -> None:
         print(f"[scale] step failed, skipped: {e}", file=sys.stderr)
 
 
-def pro_step(st: dict, args, hl_ctx: dict, now: int) -> None:
-    """PRO INDICATOR paper test. Lives inside the paper state under "pro"; never breaks the other tests."""
+def _signal_test_step(st: dict, key: str, args, hl_ctx: dict, now: int, name: str, books: list, sig_text: str, sig_attr: str) -> None:
+    """A signal-based paper test living inside the paper state under `key`; never breaks the other tests."""
     import copy
     import paper3 as PR
     try:
-        pr = copy.deepcopy(st.get("pro"))
+        pr = copy.deepcopy(st.get(key))
         if pr is None:
-            pr = PR.new_state(args.paper_capital, args.paper_size, args.paper_hours, args.paper_fee, args.paper_slip, now)
-            msg = (f"📒 NEW paper test started (fake money): {PR.NAME}, ${args.paper_capital:g} fund per book, "
-                   f"${args.paper_size:g} per trade.\nEnds {PR.P._t(pr['end_ms'])} IST.\nSignal: {PR.SIGNAL_TEXT}\n"
-                   + "\n".join(f"  {b}: {PR.CONF[b]['text']}" for b in PR.BOOKS) + "\nRuns next to the other tests, which are unchanged.")
+            pr = PR.new_state(args.paper_capital, args.paper_size, args.paper_hours, args.paper_fee, args.paper_slip, now,
+                              books=books, name=name, signal_text=sig_text)
+            msg = (f"📒 NEW paper test started (fake money): {name}, ${args.paper_capital:g} fund per book, "
+                   f"${args.paper_size:g} per trade.\nEnds {PR.P._t(pr['end_ms'])} IST.\nSignal: {sig_text}\n"
+                   + "\n".join(f"  {b}: {PR.CONF[b]['text']}" for b in books) + "\nRuns next to the other tests, which are unchanged.")
             print(msg)
             telegram(msg)
         if not pr["finalized"]:
@@ -1018,15 +1033,21 @@ def pro_step(st: dict, args, hl_ctx: dict, now: int) -> None:
                 print(rep_)
                 telegram(rep_)
             else:
-                sigs = sorted(getattr(args, "_pro_signals", []) or [], key=lambda x: -TF_PERIOD_MIN.get(x["tf"], 0))
+                sigs = sorted(getattr(args, sig_attr, []) or [], key=lambda x: -TF_PERIOD_MIN.get(x["tf"], 0))
                 events += PR.open_trades(pr, sigs, hl_ctx, now)      # bigger timeframes get the free fund first
             if events:
                 more = f"\n... and {len(events) - 25} more" if len(events) > 25 else ""
-                telegram(f"📒 {PR.NAME} paper update\n" + "\n".join(events[:25]) + more)
-            print(f"[pro] {len(pr['closed'])} closed, {len(pr['open'])} open | events this run: {len(events)}")
-        st["pro"] = pr
-    except Exception as e:                                  # the other tests must never suffer from this one
-        print(f"[pro] step failed, skipped: {e}", file=sys.stderr)
+                telegram(f"📒 {name} paper update\n" + "\n".join(events[:25]) + more)
+            print(f"[{key}] {len(pr['closed'])} closed, {len(pr['open'])} open | events this run: {len(events)}")
+        st[key] = pr
+    except Exception as e:
+        print(f"[{key}] step failed, skipped: {e}", file=sys.stderr)
+
+
+def pro_step(st: dict, args, hl_ctx: dict, now: int) -> None:
+    import paper3 as PR
+    _signal_test_step(st, "pro", args, hl_ctx, now, PR.NAME, PR.BOOKS, PR.SIGNAL_TEXT, "_pro_signals")
+    _signal_test_step(st, "ema", args, hl_ctx, now, PR.EMA_NAME, PR.EMA_BOOKS, PR.EMA_SIGNAL_TEXT, "_ema_signals")
 
 
 def paper_step(args) -> None:
@@ -1172,9 +1193,10 @@ def main():
             if st.get("scale"):
                 import paper2 as S
                 msg += "\n\n" + S.report(st["scale"], ctx, final=st["scale"]["finalized"])
-            if st.get("pro"):
-                import paper3 as PR
-                msg += "\n\n" + PR.report(st["pro"], ctx, final=st["pro"]["finalized"])
+            import paper3 as PR
+            for k_ in ("pro", "ema"):
+                if st.get(k_):
+                    msg += "\n\n" + PR.report(st[k_], ctx, final=st[k_]["finalized"])
         print(msg)
         telegram(msg)
         sys.exit(0)

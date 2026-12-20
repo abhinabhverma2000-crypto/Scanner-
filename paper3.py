@@ -26,13 +26,20 @@ CONF = {
                   "sells": [0.30, 0.30, 0.0, 0.0],
                   "stops": {1: ("entry",), 2: ("tp", 0), 3: ("tp", 1)}},
 }
-BOOKS = list(CONF)
+CONF["ema_own"] = {"text": "script's own levels: sell 25% at each of TP1-TP4 (1R,2R,3R,4R), stop fixed",
+                   "sells": [0.25, 0.25, 0.25, 0.25], "stops": {}}
+CONF["ema_rules"] = {"text": "your rules: 30% at TP1 (1R), 30% at TP2 (2R) + stop to entry, 40% trails (TP3 stop=TP1, TP4 stop=TP2)",
+                     "sells": [0.30, 0.30, 0.0, 0.0], "stops": {1: ("entry",), 2: ("tp", 0), 3: ("tp", 1)}}
+BOOKS = ["pro_own", "pro_rules"]
+EMA_BOOKS = ["ema_own", "ema_rules"]
 NAME = "PRO INDICATOR"
+EMA_NAME = "EMA21 PRO"
+EMA_SIGNAL_TEXT = "EMA21 cross + retest + counter candle + confirmation candle; SL = breakout candle extreme, TP1-4 = 1R/2R/3R/4R"
 SIGNAL_TEXT = "RSI(4)>EMA13 + MACD(5,12,6) + UT-Bot(ATR7); SL 1 ATR, TP1-6 = 0.61/1.12/1.96/2.75/3.8/5.0 ATR"
 
 
-def new_state(capital, size, hours, fee_pct, slip_pct, now_ms) -> dict:
-    return {"version": 1, "books": list(BOOKS), "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
+def new_state(capital, size, hours, fee_pct, slip_pct, now_ms, books=None, name=None, signal_text=None) -> dict:
+    return {"version": 2, "books": list(books or BOOKS), "name": name or NAME, "signal_text": signal_text or SIGNAL_TEXT, "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
             "capital": capital, "size": size, "fee_pct": fee_pct, "slip_pct": slip_pct,
             "open": [], "closed": [], "finalized": False, "next_id": 1}
 
@@ -79,7 +86,7 @@ def open_trades(st, signals: list, hl_ctx: dict, now_ms: int) -> list[str]:
         if not ((s["sl"] < price < s["tps"][0]) if d == 1 else (s["tps"][0] < price < s["sl"])):
             continue                                     # price already past the stop or TP1
         opened = []
-        for book in BOOKS:
+        for book in st.get("books", BOOKS):
             if any(t["book"] == book and t["coin"] == coin for t in st["open"]):
                 continue
             if _free(st, book) < st["size"]:
@@ -189,10 +196,11 @@ def finalize(st, hl_ctx, now_ms) -> list[str]:
 
 
 def report(st, hl_ctx: Optional[dict] = None, final=False) -> str:
-    head = f"{NAME} PAPER TEST - FINAL RESULT" if final else f"{NAME} PAPER TEST - SO FAR"
+    nm = st.get("name", NAME)
+    head = f"{nm} PAPER TEST - FINAL RESULT" if final else f"{nm} PAPER TEST - SO FAR"
     out = [f"📒 {head}", f"Window: {P._t(st['start_ms'])} → {P._t(st['end_ms'])} IST | fund ${st['capital']:g} per book, ${st['size']:g} per trade",
-           f"Signal: {SIGNAL_TEXT}", ""]
-    for b in BOOKS:
+           f"Signal: {st.get('signal_text', SIGNAL_TEXT)}", ""]
+    for b in st.get("books", BOOKS):
         cl = [t for t in st["closed"] if t["book"] == b]
         op = [t for t in st["open"] if t["book"] == b]
         wins = [t for t in cl if t["pnl"] > 0]
