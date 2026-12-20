@@ -50,6 +50,15 @@ CONF["protp1_own"] = {"text": "indicator's own booking 25/25/20/10/10/10% at TP1
                       "sells": [0.25, 0.25, 0.20, 0.10, 0.10, 0.10],
                       "stops": {1: ("tpb", 0, 0.25), 2: ("tpb", 0, 0.25), 3: ("tpb", 0, 0.25), 4: ("mid", 1, 2)}}
 PROTP1_BOOKS = ["protp1_own"]
+T1_SETUPS = {"t1_pro": "PRO INDICATOR signals", "t1_ptp": "PRO TESTING PHASE 1 signals (RSI ok + probability >= 70%)",
+             "t1_ptp2": "PRO TESTING PHASE 2 signals (RSI ok)", "t1_ptp3": "PRO TESTING PHASE 3 signals (TC lines = Entry/TP/SL lines)",
+             "t1_ema": "EMA21 PRO signals", "t1_emarsi": "EMA21 + RSI FILTER signals"}
+for _b, _txt in T1_SETUPS.items():
+    CONF[_b] = {"text": f"{_txt}: sell 100% at the small THH Pro TP1 (0.61 ATR), stop = that setup's own stop", "sells": [1.0], "stops": {}}
+T1_BOOKS = list(T1_SETUPS)
+T1_NAME = "TP1 ONLY"
+T1_SIGNAL_TEXT = ("every setup's own signals, but the whole trade is closed at the small THH Pro TP1 (0.61 ATR from the signal candle close); "
+                  "stop is the setup's own stop. One fund of $1000 per setup")
 PROTP1_NAME = "PRO INDICATOR TP1-STOP"
 PROTP1_SIGNAL_TEXT = ("same THH Pro signals and levels as PRO INDICATOR (no filter), but after TP2 the stop moves to a little below TP1 "
                       "(for a SHORT: a little above TP1)")
@@ -125,6 +134,8 @@ def open_trades(st, signals: list, hl_ctx: dict, now_ms: int) -> list[str]:
             continue                                     # price already past the stop or TP1
         opened = []
         for book in st.get("books", BOOKS):
+            if s.get("only") and book not in s["only"]:  # signal belongs to one particular book only
+                continue
             if any(t["book"] == book and t["coin"] == coin for t in st["open"]):
                 continue
             if _free(st, book) < st["size"]:

@@ -920,6 +920,11 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
                     if ekey not in seen:
                         seen[ekey] = time.time()
                         sg["coin"] = sym.split("/")[0]
+                        try:                                   # ATR14 of the signal candle, for the TP1 ONLY test
+                            import proindicator as _PIa
+                            sg["atr"] = float(_PIa.compute(df).atr14.iloc[len(df) - 1 - sg["age"]])
+                        except Exception:
+                            sg["atr"] = None
                         ema_sigs.append(sg)
             except Exception as e:
                 print(f"[ema] signal check failed for {sym} {tf}: {e}", file=sys.stderr)
@@ -1008,6 +1013,25 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     args._ptp_signals, args._ptp_signals_stats = ptp_sigs, ptp_stats
     args._ptp2_signals = ptp2_sigs
     args._ptp3_signals = ptp3_sigs
+    try:                                                   # TP1 ONLY test: same signals, whole trade closed at the small THH Pro TP1
+        import ema21pro as _EM1
+        import proindicator as _PI1
+        def _t1(lst, book):
+            return [dict(x, only=[book], tps=[x["tps"][0]]) for x in lst]
+        def _t1_ema(lst, book):
+            out_ = []
+            for x in lst:
+                a_ = x.get("atr")
+                if not a_ or a_ <= 0:
+                    continue
+                d_ = 1 if x["side"] == "LONG" else -1
+                out_.append(dict(x, only=[book], tps=[x["close"] + d_ * _PI1.TP_MULTS[0] * a_]))
+            return out_
+        args._t1_signals = (_t1(pro_sigs, "t1_pro") + _t1(ptp_sigs, "t1_ptp") + _t1(ptp2_sigs, "t1_ptp2") + _t1(ptp3_sigs, "t1_ptp3")
+                            + _t1_ema(ema_sigs, "t1_ema") + _t1_ema([x for x in ema_sigs if _EM1.rsi_ok(x)], "t1_emarsi"))
+    except Exception as e:
+        print(f"[t1] could not build TP1 ONLY signals: {e}", file=sys.stderr)
+        args._t1_signals = []
     if ptp_sigs:
         print(f"[ptp] {len(ptp_sigs)} PRO TESTING PHASE signal(s) with probability >= 70%")
     import ema21pro as _EM
@@ -1095,6 +1119,7 @@ def pro_step(st: dict, args, hl_ctx: dict, now: int) -> None:
     _signal_test_step(st, "ptp2", args, hl_ctx, now, PR.PTP2_NAME, PR.PTP2_BOOKS, PR.PTP2_SIGNAL_TEXT, "_ptp2_signals")
     _signal_test_step(st, "ptp3", args, hl_ctx, now, PR.PTP3_NAME, PR.PTP3_BOOKS, PR.PTP3_SIGNAL_TEXT, "_ptp3_signals")
     _signal_test_step(st, "proctc", args, hl_ctx, now, PR.PROCTC_NAME, PR.PROCTC_BOOKS, PR.PROCTC_SIGNAL_TEXT, "_pro_signals")
+    _signal_test_step(st, "t1", args, hl_ctx, now, PR.T1_NAME, PR.T1_BOOKS, PR.T1_SIGNAL_TEXT, "_t1_signals")
     _signal_test_step(st, "protp1", args, hl_ctx, now, PR.PROTP1_NAME, PR.PROTP1_BOOKS, PR.PROTP1_SIGNAL_TEXT, "_pro_signals")
     _signal_test_step(st, "emarsi", args, hl_ctx, now, PR.EMARSI_NAME, PR.EMARSI_BOOKS, PR.EMARSI_SIGNAL_TEXT, "_emarsi_signals")
 
@@ -1243,7 +1268,7 @@ def main():
                 import paper2 as S
                 msg += "\n\n" + S.report(st["scale"], ctx, final=st["scale"]["finalized"])
             import paper3 as PR
-            for k_ in ("pro", "proctc", "protp1", "ptp", "ptp2", "ptp3", "ema", "emarsi"):
+            for k_ in ("pro", "proctc", "protp1", "t1", "ptp", "ptp2", "ptp3", "ema", "emarsi"):
                 if st.get(k_):
                     msg += "\n\n" + PR.report(st[k_], ctx, final=st[k_]["finalized"])
         print(msg)
