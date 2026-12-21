@@ -59,6 +59,13 @@ T1_BOOKS = list(T1_SETUPS)
 CONF["t5_pro"] = {"text": "THH Pro signals on 3m and 5m only, whole trade closed at the small THH Pro TP1 (0.61 ATR); stop = 1 ATR (the script's stop)",
                   "sells": [1.0], "stops": {}}
 T5_BOOKS = ["t5_pro"]
+T5B_MIN_PCT = 0.7
+CONF["t5b_pro"] = {"text": f"THH Pro signals on 3m and 5m only, whole trade closed at the target = max(THH Pro TP1, {T5B_MIN_PCT}% from the signal close); stop = 1 ATR",
+                   "sells": [1.0], "stops": {}}
+T5B_BOOKS = ["t5b_pro"]
+T5B_NAME = "5 MIN TEST PHASE 0.7%"
+T5B_SIGNAL_TEXT = (f"same 3m/5m THH Pro signals as the 5 MIN TEST PHASE, but the target is at least {T5B_MIN_PCT}% away from the signal close "
+                   "(the small THH Pro TP1 is used only when it is already further away); the whole trade closes there; stop 1 ATR")
 T5_NAME = "5 MIN TEST PHASE"
 T5_SIGNAL_TEXT = ("THH Pro signal (RSI4/MACD/UT-Bot, no other filter) on the 3m and 5m charts only; the whole trade is closed at the small "
                   "THH Pro TP1 (0.61 ATR); stop 1 ATR. 3m is scanned for the 80 biggest-volume coins, 5m for all coins")
