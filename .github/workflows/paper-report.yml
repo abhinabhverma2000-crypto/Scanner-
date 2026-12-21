@@ -18,7 +18,7 @@ concurrency:
 jobs:
   report:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,6 +45,7 @@ jobs:
           python paper_trades.py paper.json > paper_status/all_trades.txt 2>&1 || true
           python paper_excursion.py paper.json rr1 SL > paper_status/rr1_loss_excursion.txt 2>&1 || true
           python paper_pro_analysis.py paper.json pro_own pro > paper_status/pro_own_analysis.txt 2>&1 || true
+          python paper_whatif.py paper.json t5 t5_pro 0.7 > paper_status/t5_whatif.txt 2>&1 || true
       - name: Save the standings file into the repo
         if: always()
         run: |
