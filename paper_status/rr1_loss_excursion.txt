@@ -1,2 +1,43 @@
-book rr1, SL trades: 0   (MFE = best profit % reached before exit; TP% = target distance)
+book rr1, SL trades: 37   (MFE = best profit % reached before exit; TP% = target distance)
 coin side tf | opened IST | held | TP dist | MFE (best profit before exit) | % of way to TP | stop dist | exit
+INIT     LONG  1h  | 22 Dec 09:20 |   14m | TP 11.11% | MFE +4.20% |   38% | SL 11.17% | SL
+MET      SHORT 15m | 22 Dec 09:20 |   24m | TP 0.51% | MFE +0.00% |    0% | SL 0.57% | SL
+BABY     SHORT 15m | 22 Dec 09:20 |   15m | TP 0.28% | MFE +0.20% |   72% | SL 0.34% | SL
+kFLOKI   LONG  1h  | 22 Dec 09:20 |   92m | TP 1.10% | MFE +0.09% |    8% | SL 1.16% | SL
+ONDO     LONG  15m | 22 Dec 09:20 |  132m | TP 5.12% | MFE +0.64% |   13% | SL 5.18% | SL
+ARB      LONG  1h  | 22 Dec 09:20 |  105m | TP 2.12% | MFE +0.45% |   21% | SL 2.18% | SL
+TRX      LONG  15m | 22 Dec 09:20 |  126m | TP 0.22% | MFE +0.15% |   66% | SL 0.28% | SL
+SAGA     LONG  30m | 22 Dec 09:20 |  106m | TP 0.98% | MFE +0.30% |   30% | SL 1.04% | SL
+SUPER    LONG  1h  | 22 Dec 09:20 |  101m | TP 1.20% | MFE +0.09% |    8% | SL 1.26% | SL
+PAXG     LONG  2h  | 22 Dec 09:48 |   12m | TP 0.36% | MFE +0.00% |    0% | SL 0.42% | SL
+GRASS    SHORT 15m | 22 Dec 09:48 |    0m | TP 0.02% | MFE +0.00% |    0% | SL 0.08% | SL
+PENGU    LONG  15m | 22 Dec 09:48 |   63m | TP 0.94% | MFE +0.29% |   31% | SL 1.00% | SL
+SOPH     LONG  30m | 22 Dec 09:48 |   43m | TP 0.46% | MFE +0.00% |    0% | SL 0.52% | SL
+DYM      LONG  2h  | 22 Dec 09:48 |  169m | TP 3.65% | MFE +0.10% |    3% | SL 3.71% | SL
+LIT      LONG  15m | 22 Dec 10:26 |    0m | TP 0.28% | MFE +0.00% |    0% | SL 0.34% | SL
+PUMP     LONG  15m | 22 Dec 10:59 |    0m | TP 0.75% | MFE +0.00% |    0% | SL 0.81% | SL
+DASH     LONG  15m | 22 Dec 10:59 |    0m | TP 0.52% | MFE +0.00% |    0% | SL 0.58% | SL
+USUAL    LONG  15m | 22 Dec 10:59 |   76m | TP 1.73% | MFE +0.00% |    0% | SL 1.79% | SL
+RUNE     LONG  30m | 22 Dec 10:59 |  151m | TP 1.50% | MFE +0.84% |   56% | SL 1.56% | SL
+SPX      LONG  15m | 22 Dec 11:39 |    2m | TP 0.44% | MFE +0.00% |    0% | SL 0.50% | SL
+DOGE     LONG  5m  | 22 Dec 11:39 |    1m | TP 0.26% | MFE +0.00% |    0% | SL 0.32% | SL
+kBONK    LONG  15m | 22 Dec 11:39 |    2m | TP 0.71% | MFE +0.00% |    0% | SL 0.77% | SL
+FARTCOIN LONG  15m | 22 Dec 11:39 |    1m | TP 0.05% | MFE +0.00% |    0% | SL 0.11% | SL
+TIA      LONG  5m  | 22 Dec 11:39 |    1m | TP 0.11% | MFE +0.00% |    0% | SL 0.17% | SL
+PENGU    LONG  15m | 22 Dec 11:39 |    1m | TP 0.47% | MFE +0.00% |    0% | SL 0.53% | SL
+GRIFFAIN SHORT 30m | 22 Dec 11:39 |   40m | TP 2.89% | MFE +0.52% |   18% | SL 2.95% | SL
+TRUMP    LONG  5m  | 22 Dec 12:01 |    3m | TP 0.35% | MFE +0.00% |    0% | SL 0.40% | SL
+XRP      LONG  15m | 22 Dec 12:01 |    1m | TP 0.29% | MFE +0.00% |    0% | SL 0.35% | SL
+ICP      LONG  5m  | 22 Dec 12:01 |   14m | TP 0.49% | MFE +0.00% |    0% | SL 0.55% | SL
+AVAX     LONG  15m | 22 Dec 12:01 |   33m | TP 0.53% | MFE +0.00% |    0% | SL 0.59% | SL
+LTC      LONG  30m | 22 Dec 12:01 |   35m | TP 1.09% | MFE +0.10% |    9% | SL 1.15% | SL
+TAO      SHORT 30m | 22 Dec 12:34 |   60m | TP 0.88% | MFE +0.46% |   53% | SL 0.94% | SL
+GALA     LONG  5m  | 22 Dec 12:34 |   63m | TP 0.73% | MFE +0.00% |    0% | SL 0.79% | SL
+ICP      SHORT 15m | 22 Dec 12:59 |    5m | TP 0.33% | MFE +0.00% |    0% | SL 0.39% | SL
+TIA      LONG  15m | 22 Dec 12:59 |    8m | TP 0.07% | MFE +0.06% |   93% | SL 0.13% | SL
+FET      SHORT 15m | 22 Dec 13:39 |   44m | TP 1.76% | MFE +0.00% |    0% | SL 1.82% | SL
+FOGO     SHORT 1h  | 22 Dec 13:39 |    7m | TP 3.53% | MFE +0.00% |    0% | SL 3.59% | SL
+
+Median best-profit before exit: +0.00%   median share of way to TP: 0%
+Trades that never went into profit (MFE < 0.05%): 22 of 37
+Trades that got more than half way to TP before the stop: 5 of 37
