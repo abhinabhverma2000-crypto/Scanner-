@@ -1072,17 +1072,48 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     return results
 
 
+def _rolling_on() -> bool:
+    """Tests keep rolling into a new 24 h round after each final report, until a file named paper_stop.txt exists in the repo."""
+    import os
+    return not os.path.exists("paper_stop.txt")
+
+
+def _round_info(old: dict) -> tuple:
+    """(new round number, history list incl. the finished round's per-book result) for a finished test state."""
+    nets: dict = {}
+    for t in old.get("closed", []):
+        nets[t["book"]] = nets.get(t["book"], 0.0) + t.get("pnl", 0.0)
+    hist = list(old.get("history", [])) + [{"round": old.get("round", 1), "start_ms": old.get("start_ms"), "end_ms": old.get("end_ms"),
+                                             "trades": len(old.get("closed", [])), "net": {b: round(v, 2) for b, v in nets.items()}}]
+    return old.get("round", 1) + 1, hist
+
+
+def _round_text(hist: list) -> str:
+    tot: dict = {}
+    for h in hist:
+        for b, v in h["net"].items():
+            tot[b] = tot.get(b, 0.0) + v
+    return "All finished rounds so far (net of closed trades): " + ", ".join(f"{b} {v:+.2f}$" for b, v in sorted(tot.items()))
+
+
 def scale_step(st: dict, args, hl_ctx: dict, now: int) -> None:
     """Second paper test (scale-out + trailing). Lives inside the paper state under "scale"; never breaks the first test."""
     import copy
     import paper2 as S
     try:
         sc = copy.deepcopy(st.get("scale"))
+        roll = None
+        if sc is not None and sc.get("finalized") and _rolling_on():
+            roll, sc = sc, None
         if sc is None:
             sc = S.new_state(args.paper_capital, args.paper_size, args.paper_hours, args.paper_fee, args.paper_slip, now)
+            extra = ""
+            if roll:
+                sc["round"], sc["history"] = _round_info(roll)
+                extra = f"\nRound {sc['round']} (the test keeps running until you say stop). " + _round_text(sc["history"])
             msg = (f"📒 NEW paper test started (fake money): SCALE-OUT, ${args.paper_capital:g} fund, "
-                   f"${args.paper_size:g} per trade.\nEnds {S.P._t(sc['end_ms'])} IST.\n{S.TEXT}\n"
-                   "Runs next to the first test, which is unchanged.")
+                   f"${args.paper_size:g} per trade.\nEnds {S.P._t(sc['end_ms'])} IST.\n{S.TEXT}{extra}\n"
+                   "Runs next to the other tests, which are unchanged.")
             print(msg)
             telegram(msg)
         if not sc["finalized"]:
@@ -1108,11 +1139,18 @@ def _signal_test_step(st: dict, key: str, args, hl_ctx: dict, now: int, name: st
     import paper3 as PR
     try:
         pr = copy.deepcopy(st.get(key))
+        roll = None
+        if pr is not None and pr.get("finalized") and _rolling_on():
+            roll, pr = pr, None
         if pr is None:
+            rn, hist = (_round_info(roll) if roll else (1, []))
             pr = PR.new_state(args.paper_capital, args.paper_size, args.paper_hours, args.paper_fee, args.paper_slip, now,
-                              books=books, name=name, signal_text=sig_text)
-            msg = (f"📒 NEW paper test started (fake money): {name}, ${args.paper_capital:g} fund per book, "
-                   f"${args.paper_size:g} per trade.\nEnds {PR.P._t(pr['end_ms'])} IST.\nSignal: {sig_text}\n"
+                              books=books, name=(f"{name} (round {rn})" if roll else name), signal_text=sig_text)
+            if roll:
+                pr["round"], pr["history"] = rn, hist
+            extra = (f"Round {rn} (the test keeps running until you say stop). " + _round_text(hist) + "\n") if roll else ""
+            msg = (f"📒 NEW paper test started (fake money): {pr['name']}, ${args.paper_capital:g} fund per book, "
+                   f"${args.paper_size:g} per trade.\nEnds {PR.P._t(pr['end_ms'])} IST.\n{extra}Signal: {sig_text}\n"
                    + "\n".join(f"  {b}: {PR.CONF[b]['text']}" for b in books) + "\nRuns next to the other tests, which are unchanged.")
             print(msg)
             telegram(msg)
@@ -1173,6 +1211,18 @@ def paper_step(args) -> None:
         msg = (f"📒 Paper trading started (fake money): ${args.paper_capital:g} per strategy, "
                f"${args.paper_size:g} per trade.\nEnds {P._t(st['end_ms'])} IST. "
                f"Strategies:\n" + "\n".join(f"  {b}: {P.BOOK_TEXT[b]}" for b in P.BOOKS))
+        print(msg)
+        telegram(msg)
+    if st["finalized"] and _rolling_on():                        # keep going: a new 24 h round, the other tests stay untouched
+        rn, hist = _round_info(st)
+        fresh = P.new_state(args.paper_capital, args.paper_size, args.paper_hours, args.paper_fee, args.paper_slip, now)
+        for k_, v_ in st.items():
+            if k_ not in fresh:
+                fresh[k_] = v_                                   # scale / pro / ... test states live next to the main one
+        fresh["round"], fresh["history"] = rn, hist
+        st = fresh
+        msg = (f"📒 Paper trading round {rn} started (fake money, keeps running until you say stop): ${args.paper_capital:g} per strategy, "
+               f"${args.paper_size:g} per trade.\nEnds {P._t(st['end_ms'])} IST.\n" + _round_text(hist))
         print(msg)
         telegram(msg)
     if st["finalized"]:
