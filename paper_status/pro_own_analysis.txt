@@ -35,9 +35,9 @@ pro_own: 105 trades | reached TP1: 55 | still open and not yet at TP1: 0 | decid
 
 -- script probability
    <55%               trades  11 | reached TP1   7 | decided  11 | TP1 rate  64%
-   55-62%             trades  55 | reached TP1  31 | decided  55 | TP1 rate  56%
-   62-70%             trades  18 | reached TP1   7 | decided  18 | TP1 rate  39%
-   >=70%              trades  21 | reached TP1  10 | decided  21 | TP1 rate  48%
+   55-62%             trades  56 | reached TP1  32 | decided  56 | TP1 rate  57%
+   62-70%             trades  19 | reached TP1   7 | decided  19 | TP1 rate  37%
+   >=70%              trades  19 | reached TP1   9 | decided  19 | TP1 rate  47%
 
 -- time of day IST
    00-06              trades  24 | reached TP1  17 | decided  24 | TP1 rate  71%
@@ -60,7 +60,7 @@ pro_own: 105 trades | reached TP1: 55 | still open and not yet at TP1: 0 | decid
    SHORT BTC      30m  reached TP3 | closed | stop 0.47% | RSI4 20 | against trend | prob 74%
    SHORT XTEN     1h   reached TP3 | closed | stop 6.15% | RSI4 48 | against trend | prob 59%
    SHORT SUI      2h   reached TP3 | closed | stop 2.10% | RSI4 41 | against trend | prob 63%
-   SHORT NEAR     1h   reached TP2 | closed | stop 1.47% | RSI4 28 | with trend | prob 62%
+   SHORT NEAR     1h   reached TP2 | closed | stop 1.47% | RSI4 28 | with trend | prob 59%
    SHORT XMR      30m  reached TP2 | closed | stop 0.97% | RSI4 38 | against trend | prob 59%
    SHORT NEAR     30m  reached TP2 | closed | stop 1.01% | RSI4 25 | with trend | prob 70%
    LONG  ETH      30m  reached TP2 | closed | stop 1.02% | RSI4 56 | with trend | prob 57%
@@ -73,7 +73,7 @@ pro_own: 105 trades | reached TP1: 55 | still open and not yet at TP1: 0 | decid
    SHORT CRV      4h   reached TP2 | closed | stop 2.63% | RSI4 38 | with trend | prob 58%
    SHORT WIF      4h   reached TP2 | closed | stop 3.01% | RSI4 34 | with trend | prob 58%
    SHORT VIRTUAL  4h   reached TP2 | closed | stop 2.98% | RSI4 39 | with trend | prob 54%
-   SHORT DOGE     2h   reached TP2 | closed | stop 1.59% | RSI4 32 | against trend | prob 76%
+   SHORT DOGE     2h   reached TP2 | closed | stop 1.59% | RSI4 32 | against trend | prob 67%
    SHORT XRP      4h   reached TP2 | closed | stop 1.75% | RSI4 33 | with trend | prob 59%
    SHORT EIGEN    2h   reached TP2 | closed | stop 4.65% | RSI4 30 | against trend | prob 56%
    LONG  HYPE     2h   reached TP2 | closed | stop 2.08% | RSI4 63 | with trend | prob 61%
@@ -87,7 +87,7 @@ pro_own: 105 trades | reached TP1: 55 | still open and not yet at TP1: 0 | decid
    SHORT ETH      1h   reached TP1 | closed | stop 1.51% | RSI4 25 | against trend | prob 58%
    SHORT JUP      1h   reached TP1 | closed | stop 1.37% | RSI4 23 | against trend | prob 61%
    SHORT XLM      1h   reached TP1 | closed | stop 1.32% | RSI4 21 | with trend | prob 58%
-   SHORT TAO      1h   reached TP1 | closed | stop 1.18% | RSI4 30 | against trend | prob 62%
+   SHORT TAO      1h   reached TP1 | closed | stop 1.18% | RSI4 30 | against trend | prob 61%
    LONG  XMR      30m  reached TP1 | closed | stop 1.27% | RSI4 73 | with trend | prob 62%
    LONG  NEAR     30m  reached TP1 | closed | stop 0.86% | RSI4 86 | with trend | prob 80%
    LONG  EIGEN    2h   reached TP1 | closed | stop 3.01% | RSI4 82 | with trend | prob 71%

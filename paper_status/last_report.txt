@@ -109,9 +109,9 @@ Window: 21 Dec 09:49 → 22 Dec 09:49 IST | fund $1000 per book, $50 per trade
 Signal: same 3m/5m THH Pro signals as the 5 MIN TEST PHASE, but the target is at least 0.7% away from the signal close (the small THH Pro TP1 is used only when it is already further away); the whole trade closes there; stop 1 ATR
 
 t5b_pro: THH Pro signals on 3m and 5m only, whole trade closed at the target = max(THH Pro TP1, 0.7% from the signal close); stop = 1 ATR
-   trades 652 | closed 633 (win 202 / loss 431) | win rate 32% | net -8.23$ (-0.82% of fund) | profit factor 0.90
-   open 19: banked from partial sells +0.00$, unrealised +5.68$
-   reached TP1:207 | closed by SL 426, TP1 207
+   trades 686 | closed 667 (win 216 / loss 451) | win rate 32% | net -5.86$ (-0.59% of fund) | profit factor 0.93
+   open 19: banked from partial sells +0.00$, unrealised -0.42$
+   reached TP1:221 | closed by SL 446, TP1 221
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
