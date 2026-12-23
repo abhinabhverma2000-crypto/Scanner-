@@ -1128,7 +1128,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
     args._smc15_signals_stats = smc_stats
     def _orb(x, book):
         d_ = 1 if x["side"] == "LONG" else -1
-        return dict(x, only=[book], tps=[x["fill_price"] + d_ * abs(x["fill_price"] - x["sl"]) * PR3.NYORB_RR[book]])
+        return dict(x, only=[book], tps=[x["fill_price"] + d_ * abs(x["fill_price"] - x["sl"]) * k_ for k_ in PR3.NYORB_RR[book]])
     args._nyorb_signals = [_orb(x, b_) for x in orb_sigs for b_ in PR3.NYORB_BOOKS]
     args._nyorb_signals_stats = orb_stats
     args._smc15b_signals = [_smc(x, b_) for x in smcb_sigs for b_ in PR3.SMC_BOOKS]

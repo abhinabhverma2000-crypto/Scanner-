@@ -79,15 +79,20 @@ SMC_SIGNAL_TEXT = ("course model with NO candle below 15 minutes: 1h bias from s
 SMC2_NAME = "CRYPTO SMC TEST"
 SMC2_SIGNAL_TEXT = ("same SMC 5-step rules and the same 15m+ time frames as phase 1 (1h bias, 15m shift, 30m order block / FVG / inverted FVG, last Asia "
                     "high/low taken out first), but NO trading-time window because crypto runs 24 hours; one setup per coin and side per 3-hour slot; top-40 volume coins")
-NYORB_RR = {"orb_rr1": 1, "orb_rr2": 2, "orb_rr3": 3}
+NYORB_RR = {"orb_rr1": [1], "orb_rr2": [2], "orb_rr3": [3], "orb_ctc2": [1, 2], "orb_ctc3": [1, 3]}   # book: targets as multiples of the stop distance
 NYORB_BOOKS = list(NYORB_RR)
 NYORB_NAME = "15 MINUTES CANDLE NEW YORK TESTING"
-for _b, _k in NYORB_RR.items():
+for _b, _ks in NYORB_RR.items():
+    if len(_ks) == 2:
+        CONF[_b] = {"text": f"same entry (retest) and stop; at TP1 = {_ks[0]}x the stop distance sell 50% and move the stop to ENTRY (cost to cost); the other 50% closes at {_ks[1]}x the stop distance",
+                    "sells": [0.5, 0.5], "stops": {0: ("entry",)}}
+        continue
+    _k = _ks[0]
     CONF[_b] = {"text": f"first 5m close outside the 9:30 New York 15m candle, entry on the retest of the range; stop = the 15m candle's opposite end; whole trade closed at {_k}x the stop distance",
                 "sells": [1.0], "stops": {}}
 NYORB_SIGNAL_TEXT = ("at 9:30 New York time (20:00 IST in winter) the first 15-minute candle gives the range high/low; the first 5-minute candle that closes "
                      "is NOT the entry; the trade is entered on the RETEST, a later 5-minute candle that comes back to the range level and closes beyond it again (LONG above, SHORT below); stop = the 15m candle's low (long) or high (short); "
-                     "target 1:1, 1:2 or 1:3 (target is my assumption); one trade per coin per day, until 16:00 New York time; top-40 volume crypto coins PLUS gold, silver, platinum, copper, oil, natural gas, EUR, JPY, S&P 500, Nasdaq-100 and big US stocks (Hyperliquid xyz markets)")
+                     "target 1:1, 1:2 or 1:3 (target is my assumption); plus two books that sell 50% at 1:1, move the stop to entry (cost to cost) and let the rest run to 1:2 or 1:3; one trade per coin per day, until 16:00 New York time; top-40 volume crypto coins PLUS gold, silver, platinum, copper, oil, natural gas, EUR, JPY, S&P 500, Nasdaq-100 and big US stocks (Hyperliquid xyz markets)")
 T5B_MIN_PCT = 0.7
 CONF["t5b_pro"] = {"text": f"THH Pro signals on 3m and 5m only, whole trade closed at the target = max(THH Pro TP1, {T5B_MIN_PCT}% from the signal close); stop = 1 ATR",
                    "sells": [1.0], "stops": {}}
