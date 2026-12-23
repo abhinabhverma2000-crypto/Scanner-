@@ -7,11 +7,15 @@ Rules (from the user, based on the 9:30 opening-range short he shared):
   2. On the 5-minute chart wait for a candle that CLOSES outside the range.
        close above the range high -> LONG,  stop loss = LOW of the 15-minute candle
        close below the range low  -> SHORT, stop loss = HIGH of the 15-minute candle
-  3. Entry = close of that 5-minute breakout candle (the signal is replayed from that candle's close, price and time).
+  3. The breakout candle is NOT the confirmation: let it close, do not enter. Entry comes on the RETEST: a LATER 5-minute candle that
+     comes back and touches the broken range level (long: its low <= range high; short: its high >= range low). The trade is entered at
+     the close of that retest candle (the signal is replayed from that candle's close, price and time).
 Everything the user did not state is MY ASSUMPTION:
-  - only the FIRST breakout per coin per day is traded (one trade per coin per day),
-  - a breakout counts only until 16:00 New York time,
-  - entry at the breakout candle's close (the video enters on a pullback to support; not coded because it is not exactly defined),
+  - the retest candle must HOLD the level: long = it closes above the range high, short = it closes below the range low. If a candle
+    comes back and closes back INSIDE the range the breakout failed and nothing is traded that day for that coin,
+  - entry at the close of the retest candle,
+  - only the FIRST breakout per coin per day is followed (one trade per coin per day),
+  - breakout and retest must both be finished by 16:00 New York time,
   - take profit was not given: three books test 1:1, 1:2 and 1:3 (profit target = that multiple of the stop distance).
 """
 from __future__ import annotations
@@ -40,7 +44,7 @@ def in_active_period(now_ms: int) -> bool:
 
 
 def orb_signals(coin: str, df5: pd.DataFrame, stats: dict | None = None) -> list[dict]:
-    """All first-breakout setups visible in the 5m data (closed candles only; the caller de-duplicates by key)."""
+    """All first-breakout + retest setups visible in the 5m data (closed candles only; the caller de-duplicates by key)."""
     st = stats if stats is not None else {}
     out: list[dict] = []
     if len(df5) < 12:
@@ -61,18 +65,34 @@ def orb_signals(coin: str, df5: pd.DataFrame, stats: dict | None = None) -> list
         st["orb_ranges"] = st.get("orb_ranges", 0) + 1
         for i in np.where((t >= b) & (t + 5 * 60_000 <= end))[0]:       # 5m candles that close after 9:45 and by 16:00
             if c[i] > hi:
-                side, entry, sl = "LONG", float(c[i]), lo
+                side, sl = "LONG", lo
             elif c[i] < lo:
-                side, entry, sl = "SHORT", float(c[i]), hi
+                side, sl = "SHORT", hi
             else:
                 continue
-            risk = abs(entry - sl)
-            if risk <= 0:
-                break
             st["orb_breakouts"] = st.get("orb_breakouts", 0) + 1
-            fill = int(t[i]) + 5 * 60_000                    # decision time = close of the breakout candle
-            out.append({"coin": coin, "tf": "5m", "side": side, "bar_ts": int(t[i]), "fill_ms": fill, "fill_price": entry,
+            hit = None                                       # retest: first later candle that touches the broken level
+            for m in np.where((t > t[i]) & (t + 5 * 60_000 <= end))[0]:
+                touched = (l[m] <= hi) if side == "LONG" else (h[m] >= lo)
+                if not touched:
+                    continue
+                held = (c[m] > hi) if side == "LONG" else (c[m] < lo)
+                if held:
+                    hit = int(m)
+                else:
+                    st["orb_failed"] = st.get("orb_failed", 0) + 1          # came back and closed inside the range = failed breakout
+                break
+            if hit is None:
+                break
+            entry = float(c[hit])
+            risk = abs(entry - sl)
+            if risk <= 0 or (side == "LONG" and entry <= sl) or (side == "SHORT" and entry >= sl):
+                break
+            st["orb_retests"] = st.get("orb_retests", 0) + 1
+            fill = int(t[hit]) + 5 * 60_000                  # decision time = close of the retest candle
+            out.append({"coin": coin, "tf": "5m", "side": side, "bar_ts": int(t[hit]), "fill_ms": fill, "fill_price": entry,
                         "close": entry, "sl": sl, "tps": [entry], "risk_pct": risk / entry * 100,
-                        "range_high": hi, "range_low": lo, "day": str(day), "key": f"NYORB|{coin}|{day}"})
+                        "range_high": hi, "range_low": lo, "breakout_ms": int(t[i]) + 5 * 60_000, "day": str(day),
+                        "key": f"NYORB|{coin}|{day}"})
             break                                            # first breakout of the day only
     return out
