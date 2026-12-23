@@ -2,26 +2,26 @@
 Window: 23 Dec 10:04 → 24 Dec 10:04 IST | fund $1000 per book, $50 per trade
 
 channel  TP = channel middle, SL = beyond the line
-   closed 31 (win 2 / loss 29) | win rate 6% | net -11.14$ (-1.11% of fund) | profit factor 0.16
-   still open: 19 (unrealised +4.48$)
+   closed 34 (win 2 / loss 32) | win rate 6% | net -13.51$ (-1.35% of fund) | profit factor 0.14
+   still open: 19 (unrealised +11.43$)
 rr1      1:1 (TP as far as the stop)
-   closed 68 (win 36 / loss 32) | win rate 53% | net +7.00$ (+0.70% of fund) | profit factor 1.47
-   still open: 20 (unrealised +2.80$)
+   closed 72 (win 37 / loss 35) | win rate 51% | net +6.66$ (+0.67% of fund) | profit factor 1.38
+   still open: 20 (unrealised +6.79$)
 pct1     TP +1% / SL -0.5%
-   closed 131 (win 52 / loss 79) | win rate 40% | net -3.58$ (-0.36% of fund) | profit factor 0.86
-   still open: 15 (unrealised +1.35$)
+   closed 145 (win 60 / loss 85) | win rate 41% | net -2.12$ (-0.21% of fund) | profit factor 0.92
+   still open: 13 (unrealised +1.12$)
 pct2     TP +2% / SL -0.5%
-   closed 83 (win 17 / loss 66) | win rate 20% | net -5.73$ (-0.57% of fund) | profit factor 0.73
-   still open: 19 (unrealised +2.88$)
+   closed 92 (win 19 / loss 73) | win rate 21% | net -6.15$ (-0.62% of fund) | profit factor 0.74
+   still open: 19 (unrealised +2.79$)
 pct3     TP +3% / SL -0.5%
-   closed 60 (win 6 / loss 54) | win rate 10% | net -9.00$ (-0.90% of fund) | profit factor 0.49
-   still open: 19 (unrealised +3.25$)
+   closed 67 (win 7 / loss 60) | win rate 10% | net -9.53$ (-0.95% of fund) | profit factor 0.51
+   still open: 19 (unrealised +6.08$)
 pct4     TP +4% / SL -0.5%
-   closed 60 (win 6 / loss 54) | win rate 10% | net -6.01$ (-0.60% of fund) | profit factor 0.66
-   still open: 19 (unrealised +3.45$)
+   closed 67 (win 7 / loss 60) | win rate 10% | net -6.03$ (-0.60% of fund) | profit factor 0.69
+   still open: 19 (unrealised +5.68$)
 pct5     TP +5% / SL -0.5%
-   closed 56 (win 4 / loss 52) | win rate 7% | net -7.20$ (-0.72% of fund) | profit factor 0.57
-   still open: 19 (unrealised +4.88$)
+   closed 62 (win 5 / loss 57) | win rate 8% | net -6.40$ (-0.64% of fund) | profit factor 0.65
+   still open: 19 (unrealised +7.32$)
 
 Assumptions: taker fee 0.045% + slippage 0.03% on each side, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -30,11 +30,11 @@ A few trades in one day prove nothing - use this as a first look, not a verdict.
 Window: 23 Dec 10:04 → 24 Dec 10:04 IST | fund $1000, $50 per trade
 TP1 0.6R sell 30% | TP2 1.1R sell 30% + stop to entry | TP3 2.0R stop to TP1 | TP4 2.75R stop to TP2 | last 40% trails
 
-trades taken 80 | closed 57 (win 21 / loss 36) | still open 23
-net of closed trades -5.10$ (-0.51% of fund) | profit factor 0.65
-open trades: already banked from partial sells +2.20$, unrealised on the rest +0.13$
-reached TP1 39 | TP2 27 | TP3 15 | TP4 10 (out of 80)
-closed by: BE 11, SL 33, TRAIL 13
+trades taken 84 | closed 61 (win 22 / loss 39) | still open 23
+net of closed trades -7.33$ (-0.73% of fund) | profit factor 0.57
+open trades: already banked from partial sells +3.53$, unrealised on the rest +6.15$
+reached TP1 40 | TP2 29 | TP3 15 | TP4 10 (out of 84)
+closed by: BE 11, SL 36, TRAIL 14
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -44,13 +44,13 @@ Window: 23 Dec 10:04 → 24 Dec 10:04 IST | fund $1000 per book, $50 per trade
 Signal: RSI(4)>EMA13 + MACD(5,12,6) + UT-Bot(ATR7); SL 1 ATR, TP1-6 = 0.61/1.12/1.96/2.75/3.8/5.0 ATR
 
 pro_own: indicator's own: sell 25/25/20/10/10/10% at TP1-TP6, stop fixed until TP3, then entry, TP6 closes
-   trades 62 | closed 37 (win 8 / loss 29) | win rate 22% | net -14.63$ (-1.46% of fund) | profit factor 0.27
-   open 25: banked from partial sells +4.74$, unrealised +4.33$
-   reached TP1:32 TP2:15 TP3:10 TP4:4 TP5:3 TP6:2 | closed by BE 5, SL 29, TP6 2, TRAIL 1
+   trades 64 | closed 38 (win 8 / loss 30) | win rate 21% | net -14.66$ (-1.47% of fund) | profit factor 0.27
+   open 26: banked from partial sells +5.72$, unrealised +2.54$
+   reached TP1:35 TP2:18 TP3:11 TP4:4 TP5:3 TP6:2 | closed by BE 5, SL 30, TP6 2, TRAIL 1
 pro_rules: your rules: 30% at TP1, 30% at TP2 + stop to entry, 40% trails (TP3 stop=TP1, TP4 stop=TP2)
-   trades 66 | closed 41 (win 11 / loss 30) | win rate 27% | net -17.30$ (-1.73% of fund) | profit factor 0.18
-   open 25: banked from partial sells +4.20$, unrealised +5.69$
-   reached TP1:33 TP2:16 TP3:8 TP4:3 | closed by BE 5, SL 31, TRAIL 5
+   trades 69 | closed 42 (win 11 / loss 31) | win rate 26% | net -18.63$ (-1.86% of fund) | profit factor 0.17
+   open 27: banked from partial sells +5.46$, unrealised +3.35$
+   reached TP1:37 TP2:19 TP3:9 TP4:3 | closed by BE 5, SL 32, TRAIL 5
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -60,9 +60,9 @@ Window: 23 Dec 10:04 → 24 Dec 10:04 IST | fund $1000 per book, $50 per trade
 Signal: same THH Pro signals and levels as PRO INDICATOR (no filter), but the stop moves to entry (cost to cost) right after TP2
 
 proctc_own: indicator's own booking 25/25/20/10/10/10% at TP1-TP6, but stop goes to ENTRY (cost to cost) as soon as TP2 is hit
-   trades 64 | closed 40 (win 11 / loss 29) | win rate 28% | net -16.33$ (-1.63% of fund) | profit factor 0.23
-   open 24: banked from partial sells +4.38$, unrealised +4.56$
-   reached TP1:32 TP2:15 TP3:8 TP4:3 TP5:2 TP6:1 | closed by BE 9, SL 29, TP6 1, TRAIL 1
+   trades 66 | closed 40 (win 11 / loss 29) | win rate 28% | net -16.33$ (-1.63% of fund) | profit factor 0.23
+   open 26: banked from partial sells +5.66$, unrealised +2.79$
+   reached TP1:36 TP2:18 TP3:9 TP4:3 TP5:2 TP6:1 | closed by BE 9, SL 29, TP6 1, TRAIL 1
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -72,9 +72,9 @@ Window: 23 Dec 10:04 → 24 Dec 10:04 IST | fund $1000 per book, $50 per trade
 Signal: same THH Pro signals and levels as PRO INDICATOR (no filter), but after TP2 the stop moves to a little below TP1 (for a SHORT: a little above TP1)
 
 protp1_own: indicator's own booking 25/25/20/10/10/10% at TP1-TP6, stop moves to a little BELOW TP1 (25% of the way back toward entry) as soon as TP2 is hit
-   trades 63 | closed 39 (win 11 / loss 28) | win rate 28% | net -15.30$ (-1.53% of fund) | profit factor 0.25
-   open 24: banked from partial sells +4.42$, unrealised +4.64$
-   reached TP1:32 TP2:14 TP3:6 TP4:2 TP5:1 TP6:1 | closed by SL 28, TP6 1, TRAIL 10
+   trades 66 | closed 41 (win 12 / loss 29) | win rate 29% | net -16.14$ (-1.61% of fund) | profit factor 0.26
+   open 25: banked from partial sells +4.79$, unrealised +4.08$
+   reached TP1:35 TP2:17 TP3:6 TP4:2 TP5:1 TP6:1 | closed by SL 29, TP6 1, TRAIL 11
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -84,29 +84,29 @@ Window: 23 Dec 10:04 → 24 Dec 10:04 IST | fund $1000 per book, $50 per trade
 Signal: every setup's own signals, but the whole trade is closed at the small THH Pro TP1 (0.61 ATR from the signal candle close); stop is the setup's own stop. One fund of $1000 per setup
 
 t1_pro: PRO INDICATOR signals: sell 100% at the small THH Pro TP1 (0.61 ATR), stop = that setup's own stop
-   trades 88 | closed 68 (win 39 / loss 29) | win rate 57% | net +8.57$ (+0.86% of fund) | profit factor 1.54
-   open 20: banked from partial sells +0.00$, unrealised +0.65$
-   reached TP1:43 | closed by SL 25, TP1 43
+   trades 96 | closed 76 (win 44 / loss 32) | win rate 58% | net +9.23$ (+0.92% of fund) | profit factor 1.51
+   open 20: banked from partial sells +0.00$, unrealised -2.61$
+   reached TP1:49 | closed by SL 27, TP1 49
 t1_ptp: PRO TESTING PHASE 1 signals (RSI ok + probability >= 70%): sell 100% at the small THH Pro TP1 (0.61 ATR), stop = that setup's own stop
-   trades 117 | closed 102 (win 41 / loss 61) | win rate 40% | net -8.49$ (-0.85% of fund) | profit factor 0.41
-   open 15: banked from partial sells +0.00$, unrealised +0.72$
-   reached TP1:57 | closed by SL 45, TP1 57
+   trades 126 | closed 113 (win 45 / loss 68) | win rate 40% | net -7.94$ (-0.79% of fund) | profit factor 0.48
+   open 13: banked from partial sells +0.00$, unrealised +1.47$
+   reached TP1:65 | closed by SL 48, TP1 65
 t1_ptp2: PRO TESTING PHASE 2 signals (RSI ok): sell 100% at the small THH Pro TP1 (0.61 ATR), stop = that setup's own stop
-   trades 92 | closed 73 (win 36 / loss 37) | win rate 49% | net -5.61$ (-0.56% of fund) | profit factor 0.74
-   open 19: banked from partial sells +0.00$, unrealised +1.10$
-   reached TP1:39 | closed by SL 34, TP1 39
+   trades 99 | closed 80 (win 40 / loss 40) | win rate 50% | net -5.41$ (-0.54% of fund) | profit factor 0.77
+   open 19: banked from partial sells +0.00$, unrealised +0.14$
+   reached TP1:44 | closed by SL 36, TP1 44
 t1_ptp3: PRO TESTING PHASE 3 signals (TC lines = Entry/TP/SL lines): sell 100% at the small THH Pro TP1 (0.61 ATR), stop = that setup's own stop
-   trades 101 | closed 82 (win 45 / loss 37) | win rate 55% | net -3.00$ (-0.30% of fund) | profit factor 0.85
-   open 19: banked from partial sells +0.00$, unrealised +0.51$
-   reached TP1:47 | closed by SL 35, TP1 47
+   trades 108 | closed 89 (win 49 / loss 40) | win rate 55% | net -4.06$ (-0.41% of fund) | profit factor 0.81
+   open 19: banked from partial sells +0.00$, unrealised -1.99$
+   reached TP1:52 | closed by SL 37, TP1 52
 t1_ema: EMA21 PRO signals: sell 100% at the small THH Pro TP1 (0.61 ATR), stop = that setup's own stop
-   trades 115 | closed 96 (win 52 / loss 44) | win rate 54% | net -8.53$ (-0.85% of fund) | profit factor 0.61
-   open 19: banked from partial sells +0.00$, unrealised -6.00$
-   reached TP1:57 | closed by SL 39, TP1 57
+   trades 120 | closed 101 (win 55 / loss 46) | win rate 54% | net -8.64$ (-0.86% of fund) | profit factor 0.61
+   open 19: banked from partial sells +0.00$, unrealised -1.98$
+   reached TP1:61 | closed by SL 40, TP1 61
 t1_emarsi: EMA21 + RSI FILTER signals: sell 100% at the small THH Pro TP1 (0.61 ATR), stop = that setup's own stop
-   trades 107 | closed 88 (win 46 / loss 42) | win rate 52% | net -8.56$ (-0.86% of fund) | profit factor 0.56
-   open 19: banked from partial sells +0.00$, unrealised -2.45$
-   reached TP1:53 | closed by SL 35, TP1 53
+   trades 115 | closed 96 (win 51 / loss 45) | win rate 53% | net -8.24$ (-0.82% of fund) | profit factor 0.60
+   open 19: banked from partial sells +0.00$, unrealised +1.16$
+   reached TP1:59 | closed by SL 37, TP1 59
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -116,9 +116,9 @@ Window: 23 Dec 10:04 → 24 Dec 10:04 IST | fund $1000 per book, $50 per trade
 Signal: THH Pro signal (RSI4/MACD/UT-Bot, no other filter) on the 3m and 5m charts only; the whole trade is closed at the small THH Pro TP1 (0.61 ATR); stop 1 ATR. 3m is scanned for the 80 biggest-volume coins, 5m for all coins
 
 t5_pro: THH Pro signals on 3m and 5m only, whole trade closed at the small THH Pro TP1 (0.61 ATR); stop = 1 ATR (the script's stop)
-   trades 372 | closed 353 (win 161 / loss 192) | win rate 46% | net -1.14$ (-0.11% of fund) | profit factor 0.95
-   open 19: banked from partial sells +0.00$, unrealised +1.45$
-   reached TP1:229 | closed by SL 124, TP1 229
+   trades 391 | closed 372 (win 174 / loss 198) | win rate 47% | net -0.99$ (-0.10% of fund) | profit factor 0.96
+   open 19: banked from partial sells +0.00$, unrealised +2.62$
+   reached TP1:245 | closed by SL 127, TP1 245
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -128,9 +128,9 @@ Window: 23 Dec 11:34 → 24 Dec 11:34 IST | fund $1000 per book, $50 per trade
 Signal: same 3m/5m THH Pro signals as the 5 MIN TEST PHASE, but the target is at least 0.7% away from the signal close (the small THH Pro TP1 is used only when it is already further away); the whole trade closes there; stop 1 ATR
 
 t5b_pro: THH Pro signals on 3m and 5m only, whole trade closed at the target = max(THH Pro TP1, 0.7% from the signal close); stop = 1 ATR
-   trades 250 | closed 230 (win 88 / loss 142) | win rate 38% | net +5.76$ (+0.58% of fund) | profit factor 1.23
-   open 20: banked from partial sells +0.00$, unrealised +1.03$
-   reached TP1:88 | closed by SL 142, TP1 88
+   trades 270 | closed 250 (win 91 / loss 159) | win rate 36% | net +2.92$ (+0.29% of fund) | profit factor 1.10
+   open 20: banked from partial sells +0.00$, unrealised +2.89$
+   reached TP1:91 | closed by SL 159, TP1 91
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -140,21 +140,21 @@ Window: 23 Dec 10:30 → 24 Dec 10:30 IST | fund $1000 per book, $50 per trade
 Signal: same THH Pro signals as PRO INDICATOR (no filter, all timeframes); the whole trade closes at a big fixed target (+3% or +4% from the signal close) like the best trendline books; stop is either 0.5% (like those books) or the indicator's own 1 ATR stop
 
 pb3: THH Pro signals, whole trade closed at +3% from the signal close; stop = 0.5% from the signal close
-   trades 105 | closed 86 (win 7 / loss 79) | win rate 8% | net -20.70$ (-2.07% of fund) | profit factor 0.25
-   open 19: banked from partial sells +0.00$, unrealised +6.56$
-   reached TP1:8 | closed by SL 78, TP1 8
+   trades 110 | closed 91 (win 8 / loss 83) | win rate 9% | net -20.77$ (-2.08% of fund) | profit factor 0.29
+   open 19: banked from partial sells +0.00$, unrealised +0.61$
+   reached TP1:9 | closed by SL 82, TP1 9
 pb4: THH Pro signals, whole trade closed at +4% from the signal close; stop = 0.5% from the signal close
-   trades 97 | closed 78 (win 5 / loss 73) | win rate 6% | net -19.59$ (-1.96% of fund) | profit factor 0.24
-   open 19: banked from partial sells +0.00$, unrealised +5.59$
-   reached TP1:5 | closed by SL 73, TP1 5
+   trades 102 | closed 83 (win 6 / loss 77) | win rate 7% | net -19.16$ (-1.92% of fund) | profit factor 0.30
+   open 19: banked from partial sells +0.00$, unrealised -0.51$
+   reached TP1:6 | closed by SL 77, TP1 6
 pb3a: THH Pro signals, whole trade closed at +3% from the signal close; stop = the indicator's own stop (1 ATR)
-   trades 51 | closed 32 (win 8 / loss 24) | win rate 25% | net -2.21$ (-0.22% of fund) | profit factor 0.84
-   open 19: banked from partial sells +0.00$, unrealised +2.69$
-   reached TP1:8 | closed by SL 24, TP1 8
+   trades 52 | closed 33 (win 9 / loss 24) | win rate 27% | net -0.71$ (-0.07% of fund) | profit factor 0.95
+   open 19: banked from partial sells +0.00$, unrealised -0.13$
+   reached TP1:9 | closed by SL 24, TP1 9
 pb4a: THH Pro signals, whole trade closed at +4% from the signal close; stop = the indicator's own stop (1 ATR)
-   trades 47 | closed 28 (win 4 / loss 24) | win rate 14% | net -4.38$ (-0.44% of fund) | profit factor 0.65
-   open 19: banked from partial sells +0.00$, unrealised +3.75$
-   reached TP1:4 | closed by SL 24, TP1 4
+   trades 48 | closed 29 (win 5 / loss 24) | win rate 17% | net -2.37$ (-0.24% of fund) | profit factor 0.81
+   open 19: banked from partial sells +0.00$, unrealised +1.40$
+   reached TP1:5 | closed by SL 24, TP1 5
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -173,7 +173,7 @@ smc_rr5: SMC 5-step setups; whole trade closed at the target (target = 1:5 risk-
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
    reached TP1:0
 
-SMC funnel so far: coins checked 240 | 15m shifts (phase 1: inside a window) 1071 | 15m bias agrees 542 | Asia/London level taken first 335 | no 5m zone 167 | entry not filled 97 | stop under 0.3% 0 | no 1:2 target 6 | setups found 65 (a setup can be counted again on the next run)
+SMC funnel so far: coins checked 280 | 15m shifts (phase 1: inside a window) 1244 | 15m bias agrees 623 | Asia/London level taken first 384 | no 5m zone 191 | entry not filled 111 | stop under 0.3% 0 | no 1:2 target 7 | setups found 75 (a setup can be counted again on the next run)
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -192,7 +192,7 @@ smc_rr5: SMC 5-step setups; whole trade closed at the target (target = 1:5 risk-
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
    reached TP1:0
 
-SMC funnel so far: coins checked 280 | 15m shifts (phase 1: inside a window) 4013 | 15m bias agrees 1701 | Asia/London level taken first 753 | no 5m zone 389 | entry not filled 210 | stop under 0.3% 0 | no 1:2 target 14 | setups found 140 (a setup can be counted again on the next run)
+SMC funnel so far: coins checked 320 | 15m shifts (phase 1: inside a window) 4576 | 15m bias agrees 1935 | Asia/London level taken first 859 | no 5m zone 446 | entry not filled 237 | stop under 0.3% 0 | no 1:2 target 16 | setups found 160 (a setup can be counted again on the next run)
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -202,24 +202,29 @@ Window: 23 Dec 17:51 → 24 Dec 17:51 IST | fund $1000 per book, $50 per trade
 Signal: at 9:30 New York time (20:00 IST in winter) the first 15-minute candle gives the range high/low; the first 5-minute candle that closes is NOT the entry; the trade is entered on the RETEST, a later 5-minute candle that comes back to the range level and closes beyond it again (LONG above, SHORT below); stop = the 15m candle's low (long) or high (short); target 1:1, 1:2 or 1:3 (target is my assumption); plus two books that sell 50% at 1:1, move the stop to entry (cost to cost) and let the rest run to 1:2 or 1:3; one trade per coin per day, until 16:00 New York time; top-40 volume crypto coins PLUS gold, silver, platinum, copper, oil, natural gas, EUR, JPY, S&P 500, Nasdaq-100 and big US stocks (Hyperliquid xyz markets)
 
 orb_rr1: first 5m close outside the 9:30 New York 15m candle, entry on the retest of the range; stop = the 15m candle's opposite end; whole trade closed at 1x the stop distance
-   trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
+   trades 10 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
+   open 10: banked from partial sells +0.00$, unrealised -1.37$
    reached TP1:0
 orb_rr2: first 5m close outside the 9:30 New York 15m candle, entry on the retest of the range; stop = the 15m candle's opposite end; whole trade closed at 2x the stop distance
-   trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
+   trades 10 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
+   open 10: banked from partial sells +0.00$, unrealised -1.37$
    reached TP1:0
 orb_rr3: first 5m close outside the 9:30 New York 15m candle, entry on the retest of the range; stop = the 15m candle's opposite end; whole trade closed at 3x the stop distance
-   trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
+   trades 10 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
+   open 10: banked from partial sells +0.00$, unrealised -1.37$
    reached TP1:0
 orb_ctc2: same entry (retest) and stop; at TP1 = 1x the stop distance sell 50% and move the stop to ENTRY (cost to cost); the other 50% closes at 2x the stop distance
-   trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
+   trades 10 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
+   open 10: banked from partial sells +0.00$, unrealised -1.37$
    reached TP1:0 TP2:0
 orb_ctc3: same entry (retest) and stop; at TP1 = 1x the stop distance sell 50% and move the stop to ENTRY (cost to cost); the other 50% closes at 3x the stop distance
-   trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
+   trades 10 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
+   open 10: banked from partial sells +0.00$, unrealised -1.37$
    reached TP1:0 TP2:0
 
-New York 15m-candle funnel so far (crypto): markets checked 40 | 9:30 ranges found 80 | breakouts (first close outside the range) 52 | retest entries 17 | failed (closed back inside) 23 (counted again on every run that replays the same day)
+New York 15m-candle funnel so far (crypto): markets checked 80 | 9:30 ranges found 160 | breakouts (first close outside the range) 124 | retest entries 38 | failed (closed back inside) 74 (counted again on every run that replays the same day)
 
-New York 15m-candle funnel so far (gold / silver / FX / indices / stocks): markets checked 26 | 9:30 ranges found 52 | breakouts (first close outside the range) 28 | retest entries 12 | failed (closed back inside) 13 (counted again on every run that replays the same day)
+New York 15m-candle funnel so far (gold / silver / FX / indices / stocks): markets checked 52 | 9:30 ranges found 104 | breakouts (first close outside the range) 71 | retest entries 30 | failed (closed back inside) 37 (counted again on every run that replays the same day)
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -229,15 +234,15 @@ Window: 23 Dec 10:04 → 24 Dec 10:04 IST | fund $1000 per book, $50 per trade
 Signal: THH Pro signal (RSI4/MACD/UT-Bot) AND RSI(4) agrees (no LONG when > 70, no SHORT when < 30) AND the script's probability C1 >= 70% in the signal's direction
 
 ptp_own: indicator's own booking/stop, only trades with RSI ok and probability >= 70%
-   trades 108 | closed 88 (win 25 / loss 63) | win rate 28% | net -11.31$ (-1.13% of fund) | profit factor 0.31
-   open 20: banked from partial sells +2.54$, unrealised +2.14$
-   reached TP1:53 TP2:45 TP3:32 TP4:23 TP5:18 TP6:13 | closed by BE 10, SL 62, TP6 13, TRAIL 3
+   trades 116 | closed 92 (win 25 / loss 67) | win rate 27% | net -12.34$ (-1.23% of fund) | profit factor 0.29
+   open 24: banked from partial sells +4.35$, unrealised +3.52$
+   reached TP1:58 TP2:48 TP3:35 TP4:25 TP5:19 TP6:13 | closed by BE 11, SL 65, TP6 13, TRAIL 3
 ptp_rules: your rules (30/30 + stop to entry, 40% trails), only trades with RSI ok and probability >= 70%
-   trades 109 | closed 83 (win 25 / loss 58) | win rate 30% | net -12.93$ (-1.29% of fund) | profit factor 0.15
-   open 26: banked from partial sells +1.46$, unrealised +5.77$
-   reached TP1:55 TP2:45 TP3:28 TP4:20 | closed by BE 16, SL 53, TRAIL 14
+   trades 117 | closed 88 (win 26 / loss 62) | win rate 30% | net -13.95$ (-1.40% of fund) | profit factor 0.14
+   open 29: banked from partial sells +1.83$, unrealised +7.62$
+   reached TP1:60 TP2:48 TP3:30 TP4:22 | closed by BE 18, SL 56, TRAIL 14
 
-Signals checked so far: 5422 THH Pro signals | RSI ok: 3439 | probability reached 70%+: 196, 80%+: 7, 90%+: 0 | best probability seen: 87%
+Signals checked so far: 5700 THH Pro signals | RSI ok: 3612 | probability reached 70%+: 208, 80%+: 7, 90%+: 0 | best probability seen: 87%
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -247,13 +252,13 @@ Window: 23 Dec 10:04 → 24 Dec 10:04 IST | fund $1000 per book, $50 per trade
 Signal: THH Pro signal (RSI4/MACD/UT-Bot) AND RSI(4) agrees (no LONG when > 70, no SHORT when < 30). No probability filter (that is Phase 1)
 
 ptp2_own: indicator's own booking/stop, only trades with RSI ok (no probability filter)
-   trades 64 | closed 38 (win 5 / loss 33) | win rate 13% | net -17.19$ (-1.72% of fund) | profit factor 0.12
-   open 26: banked from partial sells +5.10$, unrealised +6.74$
-   reached TP1:32 TP2:15 TP3:7 TP4:2 TP5:2 TP6:1 | closed by BE 3, SL 33, TP6 1, TRAIL 1
+   trades 68 | closed 41 (win 6 / loss 35) | win rate 15% | net -18.82$ (-1.88% of fund) | profit factor 0.13
+   open 27: banked from partial sells +5.96$, unrealised +6.65$
+   reached TP1:34 TP2:19 TP3:7 TP4:2 TP5:2 TP6:1 | closed by BE 4, SL 35, TP6 1, TRAIL 1
 ptp2_rules: your rules (30/30 + stop to entry, 40% trails), only trades with RSI ok (no probability filter)
-   trades 68 | closed 43 (win 9 / loss 34) | win rate 21% | net -18.22$ (-1.82% of fund) | profit factor 0.13
-   open 25: banked from partial sells +4.34$, unrealised +5.11$
-   reached TP1:30 TP2:16 TP3:6 TP4:2 | closed by BE 5, SL 34, TRAIL 4
+   trades 73 | closed 46 (win 10 / loss 36) | win rate 22% | net -20.11$ (-2.01% of fund) | profit factor 0.12
+   open 27: banked from partial sells +5.41$, unrealised +3.89$
+   reached TP1:34 TP2:19 TP3:6 TP4:2 | closed by BE 6, SL 36, TRAIL 4
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -263,13 +268,13 @@ Window: 23 Dec 10:04 → 24 Dec 10:04 IST | fund $1000 per book, $50 per trade
 Signal: THH Pro signal, but only when the script's TC lines and its normal Entry/SL/TP lines sit on the same prices (= the main engine takes the same signal; no RSI or probability filter)
 
 ptp3_own: indicator's own booking/stop, only when the TC lines and the Entry/TP/SL lines coincide
-   trades 72 | closed 47 (win 12 / loss 35) | win rate 26% | net -9.98$ (-1.00% of fund) | profit factor 0.41
-   open 25: banked from partial sells +2.95$, unrealised +2.53$
-   reached TP1:36 TP2:21 TP3:13 TP4:12 TP5:6 TP6:4 | closed by BE 6, SL 35, TP6 4, TRAIL 2
+   trades 74 | closed 48 (win 12 / loss 36) | win rate 25% | net -10.00$ (-1.00% of fund) | profit factor 0.41
+   open 26: banked from partial sells +3.58$, unrealised +0.71$
+   reached TP1:38 TP2:25 TP3:14 TP4:12 TP5:7 TP6:4 | closed by BE 6, SL 36, TP6 4, TRAIL 2
 ptp3_rules: your rules (30/30 + stop to entry, 40% trails), only when the TC lines and the Entry/TP/SL lines coincide
-   trades 73 | closed 48 (win 14 / loss 34) | win rate 29% | net -11.43$ (-1.14% of fund) | profit factor 0.32
-   open 25: banked from partial sells +2.33$, unrealised +2.06$
-   reached TP1:34 TP2:20 TP3:12 TP4:11 | closed by BE 5, SL 34, TRAIL 9
+   trades 77 | closed 52 (win 16 / loss 36) | win rate 31% | net -13.20$ (-1.32% of fund) | profit factor 0.30
+   open 25: banked from partial sells +2.69$, unrealised -1.48$
+   reached TP1:37 TP2:23 TP3:13 TP4:11 | closed by BE 6, SL 36, TRAIL 10
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -280,12 +285,12 @@ Signal: EMA21 cross + retest + counter candle + confirmation candle; SL = breako
 
 ema_own: script's own levels: sell 25% at each of TP1-TP4 (1R,2R,3R,4R), stop fixed
    trades 58 | closed 34 (win 4 / loss 30) | win rate 12% | net -15.68$ (-1.57% of fund) | profit factor 0.13
-   open 24: banked from partial sells +4.83$, unrealised -4.12$
+   open 24: banked from partial sells +4.83$, unrealised -3.73$
    reached TP1:23 TP2:11 TP3:5 TP4:3 | closed by SL 31, TP4 3
 ema_rules: your rules: 30% at TP1 (1R), 30% at TP2 (2R) + stop to entry, 40% trails (TP3 stop=TP1, TP4 stop=TP2)
-   trades 58 | closed 35 (win 7 / loss 28) | win rate 20% | net -14.39$ (-1.44% of fund) | profit factor 0.17
-   open 23: banked from partial sells +3.82$, unrealised -4.81$
-   reached TP1:21 TP2:11 TP3:4 TP4:2 | closed by BE 3, SL 28, TRAIL 4
+   trades 59 | closed 36 (win 8 / loss 28) | win rate 22% | net -14.10$ (-1.41% of fund) | profit factor 0.18
+   open 23: banked from partial sells +3.51$, unrealised -5.25$
+   reached TP1:21 TP2:11 TP3:4 TP4:2 | closed by BE 4, SL 28, TRAIL 4
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.
@@ -295,13 +300,13 @@ Window: 23 Dec 10:04 → 24 Dec 10:04 IST | fund $1000 per book, $50 per trade
 Signal: same EMA21 PRO signals, but only if RSI(4) agrees: no LONG when RSI(4) > 70 (overbought), no SHORT when RSI(4) < 30 (oversold); no trendline/channel logic
 
 emarsi_own: script's own levels (25% at each TP1-TP4), only RSI-filtered signals
-   trades 56 | closed 34 (win 4 / loss 30) | win rate 12% | net -11.38$ (-1.14% of fund) | profit factor 0.14
-   open 22: banked from partial sells +2.54$, unrealised -3.19$
-   reached TP1:15 TP2:7 TP3:5 TP4:3 | closed by SL 31, TP4 3
+   trades 57 | closed 35 (win 4 / loss 31) | win rate 11% | net -11.89$ (-1.19% of fund) | profit factor 0.14
+   open 22: banked from partial sells +2.54$, unrealised +0.14$
+   reached TP1:15 TP2:7 TP3:5 TP4:3 | closed by SL 32, TP4 3
 emarsi_rules: your rules (30/30 + stop to entry, 40% trails), only RSI-filtered signals
-   trades 53 | closed 31 (win 4 / loss 27) | win rate 13% | net -10.40$ (-1.04% of fund) | profit factor 0.12
-   open 22: banked from partial sells +2.15$, unrealised -2.88$
-   reached TP1:14 TP2:7 TP3:4 TP4:2 | closed by BE 1, SL 27, TRAIL 3
+   trades 53 | closed 32 (win 5 / loss 27) | win rate 16% | net -10.12$ (-1.01% of fund) | profit factor 0.14
+   open 21: banked from partial sells +1.84$, unrealised +0.22$
+   reached TP1:14 TP2:7 TP3:4 TP4:2 | closed by BE 2, SL 27, TRAIL 3
 
 Assumptions: taker fee 0.045% + slippage 0.03% on every fill, no leverage, stop assumed first if stop and target touch in the same minute.
 A few trades in one day prove nothing - use this as a first look, not a verdict.

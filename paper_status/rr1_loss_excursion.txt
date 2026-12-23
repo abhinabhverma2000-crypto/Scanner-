@@ -1,9 +1,10 @@
-book rr1, SL trades: 31   (MFE = best profit % reached before exit; TP% = target distance)
+book rr1, SL trades: 34   (MFE = best profit % reached before exit; TP% = target distance)
 coin side tf | opened IST | held | TP dist | MFE (best profit before exit) | % of way to TP | stop dist | exit
 ALGO     LONG  5m  | 23 Dec 10:04 |    0m | TP 0.33% | MFE +0.00% |    0% | SL 0.39% | SL
 XTEN     SHORT 5m  | 23 Dec 10:04 |    0m | TP 0.16% | MFE +0.00% |    0% | SL 0.22% | SL
 ATOM     SHORT 15m | 23 Dec 10:04 |   11m | TP 1.50% | MFE +0.00% |    0% | SL 1.56% | SL
 BOME     LONG  30m | 23 Dec 10:04 |   53m | TP 1.61% | MFE +0.00% |    0% | SL 1.67% | SL
+CASHCAT  LONG  30m | 23 Dec 10:04 |  643m | TP 3.31% | MFE +1.26% |   38% | SL 3.37% | SL
 XRP      LONG  5m  | 23 Dec 10:30 |    9m | TP 0.49% | MFE +0.00% |    0% | SL 0.55% | SL
 ALGO     LONG  5m  | 23 Dec 10:30 |    0m | TP 0.68% | MFE +0.00% |    0% | SL 0.74% | SL
 BTC      LONG  5m  | 23 Dec 10:30 |    0m | TP 0.21% | MFE +0.00% |    0% | SL 0.27% | SL
@@ -31,7 +32,9 @@ TRUMP    SHORT 1h  | 23 Dec 16:36 |   17m | TP 1.43% | MFE +0.00% |    0% | SL 1
 AAVE     LONG  5m  | 23 Dec 18:54 |    0m | TP 0.11% | MFE +0.00% |    0% | SL 0.17% | SL
 XLM      LONG  5m  | 23 Dec 19:40 |   24m | TP 0.39% | MFE +0.11% |   29% | SL 0.45% | SL
 kBONK    LONG  5m  | 23 Dec 19:40 |   11m | TP 0.11% | MFE +0.00% |    0% | SL 0.17% | SL
+ZEC      LONG  5m  | 23 Dec 20:24 |    0m | TP 0.62% | MFE +0.00% |    0% | SL 0.68% | SL
+ALGO     SHORT 5m  | 23 Dec 20:24 |    5m | TP 0.29% | MFE +0.00% |    0% | SL 0.35% | SL
 
 Median best-profit before exit: +0.00%   median share of way to TP: 0%
-Trades that never went into profit (MFE < 0.05%): 20 of 31
-Trades that got more than half way to TP before the stop: 3 of 31
+Trades that never went into profit (MFE < 0.05%): 22 of 34
+Trades that got more than half way to TP before the stop: 3 of 34
