@@ -1197,6 +1197,9 @@ def _signal_test_step(st: dict, key: str, args, hl_ctx: dict, now: int, name: st
         roll = None
         if pr is not None and pr.get("finalized") and _rolling_on():
             roll, pr = pr, None
+        if pr is not None and key in ("smc15", "smc15b") and not str(pr.get("name", "")).startswith(name):
+            sfx = pr["name"][pr["name"].index(" (round"):] if " (round" in pr.get("name", "") else ""
+            pr["name"] = name + sfx                         # user-chosen display names (rename only, nothing else changes)
         if pr is None:
             rn, hist = (_round_info(roll) if roll else (1, []))
             pr = PR.new_state(args.paper_capital, args.paper_size, args.paper_hours, args.paper_fee, args.paper_slip, now,
