@@ -79,6 +79,15 @@ SMC_SIGNAL_TEXT = ("course model with NO candle below 15 minutes: 1h bias from s
 SMC2_NAME = "CRYPTO SMC TEST"
 SMC2_SIGNAL_TEXT = ("same SMC 5-step rules and the same 15m+ time frames as phase 1 (1h bias, 15m shift, 30m order block / FVG / inverted FVG, last Asia "
                     "high/low taken out first), but NO trading-time window because crypto runs 24 hours; one setup per coin and side per 3-hour slot; top-40 volume coins")
+NYORB_RR = {"orb_rr1": 1, "orb_rr2": 2, "orb_rr3": 3}
+NYORB_BOOKS = list(NYORB_RR)
+NYORB_NAME = "15 MINUTES CANDLE NEW YORK TESTING"
+for _b, _k in NYORB_RR.items():
+    CONF[_b] = {"text": f"first 5m close outside the 9:30 New York 15m candle; stop = the 15m candle's opposite end; whole trade closed at {_k}x the stop distance",
+                "sells": [1.0], "stops": {}}
+NYORB_SIGNAL_TEXT = ("at 9:30 New York time (20:00 IST in winter) the first 15-minute candle gives the range high/low; the first 5-minute candle that closes "
+                     "outside it opens a trade in that direction (LONG above, SHORT below); stop = the 15m candle's low (long) or high (short); "
+                     "target 1:1, 1:2 or 1:3 (target is my assumption); one trade per coin per day, until 16:00 New York time; top-40 volume coins")
 T5B_MIN_PCT = 0.7
 CONF["t5b_pro"] = {"text": f"THH Pro signals on 3m and 5m only, whole trade closed at the target = max(THH Pro TP1, {T5B_MIN_PCT}% from the signal close); stop = 1 ATR",
                    "sells": [1.0], "stops": {}}
@@ -325,6 +334,9 @@ def report(st, hl_ctx: Optional[dict] = None, final=False) -> str:
                     f"15m bias agrees {stt.get('smc_bias_ok', 0)} | Asia/London level taken first {stt.get('smc_liquidated', 0)} | "
                     f"no 5m zone {stt.get('smc_no_zone', 0)} | entry not filled {stt.get('smc_not_filled', 0)} | stop under {0.30}% {stt.get('smc_stop_too_small', 0)} | "
                     f"no 1:2 target {stt.get('smc_no_target', 0)} | setups found {stt.get('smc_signals', 0)} (a setup can be counted again on the next run)"]
+    elif stt and "orb_coins" in stt:
+        out += ["", f"New York 15m-candle funnel so far: coins checked {stt.get('orb_coins', 0)} | 9:30 ranges found {stt.get('orb_ranges', 0)} | "
+                    f"breakouts (first close outside the range) {stt.get('orb_breakouts', 0)} (counted again on every run that replays the same day)"]
     elif stt:
         out += ["", f"Signals checked so far: {stt.get('checked', 0)} THH Pro signals | RSI ok: {stt.get('rsi_pass', 0)} | "
                     f"probability reached 70%+: {stt.get('ge70', 0)}, 80%+: {stt.get('ge80', 0)}, 90%+: {stt.get('ge90', 0)} | "
