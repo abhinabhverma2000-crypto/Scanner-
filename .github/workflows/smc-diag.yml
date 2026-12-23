@@ -1,0 +1,15 @@
+name: smc diag
+# Read-only: runs the SMC model once on live public data and prints what it sees. Separate from the scan loop.
+on:
+  workflow_dispatch:
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python smc_diag.py
