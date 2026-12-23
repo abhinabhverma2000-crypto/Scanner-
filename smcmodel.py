@@ -3,16 +3,18 @@ SMC 5-STEP MODEL (paper test only, NO real money, NO keys).
 
 Rebuilt from the instructor's final "intraday bias model" (course video zrkfntcsorg, 3:51:21-4:18:40) plus his order-block
 rules (2:08-2:17). The five rules:
-  1. Directional bias on the 15m chart from EXTERNAL swing structure (a candle CLOSE beyond the last swing point flips the
+  1. Directional bias on the 1h chart (course: 15m) from EXTERNAL swing structure (a candle CLOSE beyond the last swing point flips the
      trend; a wick is only a liquidity grab).
   2. Time windows (New York clock, DST aware): London 02:00-05:00 and New York 07:00-10:00. Nothing outside them.
   3. Liquidation first: for a SHORT the Asia-session high (20:00-24:00 NY, evening before) must have been taken out
      (for a LONG the Asia low). In the New York window the London high/low counts as well.
-  4. Lower-time-frame confirmation: after that, the 1m chart must shift (CHoCH) to the 15m direction.
-  5. Entry on the 5m chart from an order block, a fair value gap or an inverted fair value gap. Stop beyond the zone / the
-     1m swing point, target = next 15m swing point.
+  4. Lower-time-frame confirmation: after that, the 15m chart (course: 1m) must shift (CHoCH) to the 1h direction.
+  5. Entry on the 30m chart (course: 5m) from an order block, a fair value gap or an inverted fair value gap. Stop beyond the zone / the
+     15m swing point, target = next 1h swing point.
 Everything the course does not state exactly is MY ASSUMPTION and is marked "ASSUMPTION" below.
 
+TIME FRAMES (user rule: nothing below 15 minutes): bias = 1h, 1m-shift -> 15m shift, 5m zones -> 30m zones.
+(The course uses 15m / 1m / 5m; every frame was moved up so that no candle below 15 minutes is used.)
 A LONG is computed by mirroring all prices (x -1), so one SHORT implementation serves both sides.
 """
 from __future__ import annotations
@@ -27,15 +29,16 @@ ET = ZoneInfo("America/New_York")
 WINDOWS = {"london": (2, 5), "newyork": (7, 10)}          # hours, New York clock (course rule 2)
 ASIA = (20, 24)                                            # Asia session 8pm-midnight NY (course: "from 8 till midnight EST")
 LONDON_LEVEL = (2, 5)                                      # ASSUMPTION: London range is the liquidity for the New York window
-PIVOT_N_15M = 3                                            # ASSUMPTION: swing = 3 bars each side (course: pullback of >= 3 candles)
-PIVOT_N_1M = 2                                             # ASSUMPTION
-ZONE_LOOKBACK_5M = 24                                      # ASSUMPTION: zones from the last 2 hours of 5m candles
-MAX_ZONE_DIST_PCT = 0.8                                    # ASSUMPTION: price may retrace at most 0.8% to reach the zone
+BIAS_TF, ZONE_TF, CONF_TF = ("1h", 60), ("30m", 30), ("15m", 15)   # (interval, minutes) - nothing below 15 minutes
+PIVOT_N_BIAS = 3                                           # ASSUMPTION: swing = 3 bars each side (course: pullback of >= 3 candles)
+PIVOT_N_CONF = 2                                           # ASSUMPTION
+ZONE_LOOKBACK_BARS = 8                                     # ASSUMPTION: zones from the last 4 hours of 30m candles
+MAX_ZONE_DIST_PCT = 1.2                                    # ASSUMPTION: price may retrace at most 1.2% to reach the zone
 ENTRY_WAIT_MIN = 45                                        # ASSUMPTION: a pending (limit) entry is cancelled after 45 minutes
 STOP_BUFFER_PCT = 0.05                                     # ASSUMPTION: small buffer beyond the stop point
 MIN_STOP_PCT = 0.30                                        # ASSUMPTION: skip tiny stops (fees of ~0.15% would eat them)
 MIN_RR_SWING = 2.0                                         # ASSUMPTION: course says 1:5 on average; we need at least 1:2 to the swing target
-SESSION_NAMES = {"smc_swing": "target = next 15m swing point (min 1:2)", "smc_rr3": "target = 1:3", "smc_rr5": "target = 1:5"}
+SESSION_NAMES = {"smc_swing": "target = next 1h swing point (min 1:2)", "smc_rr3": "target = 1:3", "smc_rr5": "target = 1:5"}
 
 
 def _ms(df: pd.DataFrame) -> np.ndarray:
@@ -107,10 +110,10 @@ def _flip(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _zones_short(o, h, l, c, i5: int, price: float):
-    """Zones on the 5m chart (SHORT space) from the last ZONE_LOOKBACK_5M closed bars: bearish order block, bearish FVG,
+    """Zones on the 30m chart (SHORT space) from the last ZONE_LOOKBACK_5M closed bars: bearish order block, bearish FVG,
     inverted (formerly bullish) FVG. Each as (low, high, kind)."""
     zones = []
-    a = max(2, i5 - ZONE_LOOKBACK_5M)
+    a = max(2, i5 - ZONE_LOOKBACK_BARS)
     for i in range(a, i5 + 1):
         c1, c2, c3 = i - 2, i - 1, i
         if l[c1] > h[c3] and c[c2] < o[c2]:                       # bearish fair value gap: candle1 low above candle3 high
@@ -128,25 +131,26 @@ def _zones_short(o, h, l, c, i5: int, price: float):
 
 
 def smc_signals(coin: str, df15: pd.DataFrame, df5: pd.DataFrame, df1: pd.DataFrame, stats: dict | None = None) -> list[dict]:
+    # NOTE: df15 = BIAS frame (1h), df5 = ZONE frame (30m), df1 = CONFIRMATION frame (15m); names kept from the first version.
     """All SMC 5-STEP setups visible in the data (past fills included; the caller de-duplicates). Each signal carries the
     FILL time/price so the paper engine can replay the trade from the fill."""
     st = stats if stats is not None else {}
     out: list[dict] = []
-    if len(df15) < 60 or len(df5) < 120 or len(df1) < 60:
+    if len(df15) < 60 or len(df5) < 100 or len(df1) < 60:
         return out
     t15, t5, t1 = _ms(df15), _ms(df5), _ms(df1)
     for flipped in (False, True):                                  # False = SHORT space, True = LONG (mirrored)
         d15, d5, d1 = (_flip(df15), _flip(df5), _flip(df1)) if flipped else (df15, df5, df1)
         o5, h5, l5, c5 = (d5[k].to_numpy(float) for k in ("open", "high", "low", "close"))
         h1, l1, c1_ = (d1[k].to_numpy(float) for k in ("high", "low", "close"))
-        tr15, _, _, pls15 = structure(d15["high"].to_numpy(float), d15["low"].to_numpy(float), d15["close"].to_numpy(float), PIVOT_N_15M)
-        tr1, ev1, phs1, _ = structure(h1, l1, c1_, PIVOT_N_1M)
+        tr15, _, _, pls15 = structure(d15["high"].to_numpy(float), d15["low"].to_numpy(float), d15["close"].to_numpy(float), PIVOT_N_BIAS)
+        tr1, ev1, phs1, _ = structure(h1, l1, c1_, PIVOT_N_CONF)
         side = "LONG" if flipped else "SHORT"
         done: set = set()
         for (j, kind, dirn) in ev1:
-            if dirn != -1 or kind != "CHoCH":                      # rule 4: the 1m must SHIFT bearish (in SHORT space)
+            if dirn != -1 or kind != "CHoCH":                      # rule 4: the 15m must SHIFT bearish (in SHORT space)
                 continue
-            tc = int(t1[j]) + 60_000                               # decision time = close of the shift candle
+            tc = int(t1[j]) + CONF_TF[1] * 60_000                      # decision time = close of the shift candle
             w = window_of(int(t1[j]))
             if w is None:
                 continue
@@ -154,8 +158,8 @@ def smc_signals(coin: str, df15: pd.DataFrame, df5: pd.DataFrame, df1: pd.DataFr
             day = _et(int(t1[j])).date()
             if (day, w) in done:
                 continue
-            i15 = int(np.searchsorted(t15 + 900_000, tc, side="right")) - 1
-            if i15 < 10 or tr15[i15] != -1:                        # rule 1: 15m bias must be bearish (SHORT space)
+            i15 = int(np.searchsorted(t15 + BIAS_TF[1] * 60_000, tc, side="right")) - 1
+            if i15 < 10 or tr15[i15] != -1:                        # rule 1: 1h bias must be bearish (SHORT space)
                 continue
             st["smc_bias_ok"] = st.get("smc_bias_ok", 0) + 1
             # rule 3: Asia high (and London high in the NY window) taken out before the shift
@@ -170,18 +174,18 @@ def smc_signals(coin: str, df15: pd.DataFrame, df5: pd.DataFrame, df1: pd.DataFr
             liq_ms = None
             for a, b in levels:
                 sel = (t5 >= a) & (t5 < b)
-                if sel.sum() < 6:
+                if sel.sum() < 3:
                     continue
                 lvl = float(h5[sel].max())
-                after = (t5 >= b) & (t5 + 300_000 <= tc) & (h5 > lvl)
+                after = (t5 >= b) & (t5 + ZONE_TF[1] * 60_000 <= tc) & (h5 > lvl)
                 if after.any():
                     cand = int(t5[np.argmax(after)])
                     liq_ms = cand if liq_ms is None else min(liq_ms, cand)
-            if liq_ms is None or liq_ms + 300_000 > tc:
+            if liq_ms is None or liq_ms + ZONE_TF[1] * 60_000 > tc:
                 continue
             st["smc_liquidated"] = st.get("smc_liquidated", 0) + 1
-            # rule 5: zone on the 5m chart
-            i5 = int(np.searchsorted(t5 + 300_000, tc, side="right")) - 1
+            # rule 5: zone on the 30m chart
+            i5 = int(np.searchsorted(t5 + ZONE_TF[1] * 60_000, tc, side="right")) - 1
             price = float(c1_[j])
             zs = _zones_short(o5, h5, l5, c5, i5, price)
             zs = [z for z in zs if (z[0] - price) / abs(price) * 100 <= MAX_ZONE_DIST_PCT]
@@ -197,7 +201,7 @@ def smc_signals(coin: str, df15: pd.DataFrame, df5: pd.DataFrame, df1: pd.DataFr
                 entry, fill_k = price, j
             else:
                 entry, fill_k = zl, None
-                last = min(len(t1) - 1, j + ENTRY_WAIT_MIN)
+                last = min(len(t1) - 1, j + max(1, ENTRY_WAIT_MIN // CONF_TF[1]))
                 for m in range(j + 1, last + 1):
                     if window_of(int(t1[m])) != w:
                         break
@@ -211,7 +215,7 @@ def smc_signals(coin: str, df15: pd.DataFrame, df5: pd.DataFrame, df1: pd.DataFr
             if risk <= 0 or risk / abs(entry) * 100 < MIN_STOP_PCT:
                 st["smc_stop_too_small"] = st.get("smc_stop_too_small", 0) + 1
                 continue
-            # target: nearest confirmed 15m swing low below entry that gives >= 1:2; else the next lower one
+            # target: nearest confirmed 1h swing low below entry that gives >= 1:2; else the next lower one
             lows = sorted({p for (_, p, conf) in pls15 if conf <= i15 and p < entry}, reverse=True)
             tgt = next((p for p in lows if (entry - p) / risk >= MIN_RR_SWING), None)
             if tgt is None:
@@ -220,8 +224,8 @@ def smc_signals(coin: str, df15: pd.DataFrame, df5: pd.DataFrame, df1: pd.DataFr
             done.add((day, w))
             st["smc_signals"] = st.get("smc_signals", 0) + 1
             sgn = -1.0 if flipped else 1.0
-            out.append({"coin": coin, "tf": "1m", "side": side, "bar_ts": int(t1[fill_k]), "fill_ms": int(t1[fill_k]),
+            out.append({"coin": coin, "tf": CONF_TF[0], "side": side, "bar_ts": int(t1[fill_k]), "fill_ms": int(t1[fill_k]),
                         "fill_price": sgn * entry, "close": sgn * entry, "sl": sgn * stop, "tps": [sgn * tgt],
                         "risk_pct": risk / abs(entry) * 100, "rr_swing": (entry - tgt) / risk, "zone": zk,
-                        "window": w, "day": str(day), "key": f"SMC|{coin}|{day}|{w}|{side}"})
+                        "window": w, "day": str(day), "key": f"SMC15|{coin}|{day}|{w}|{side}"})
     return out

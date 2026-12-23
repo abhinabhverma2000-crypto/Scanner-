@@ -70,12 +70,12 @@ PB_NAME = "PRO INDICATOR BIG TARGET"
 PB_SIGNAL_TEXT = ("same THH Pro signals as PRO INDICATOR (no filter, all timeframes); the whole trade closes at a big fixed target "
                   "(+3% or +4% from the signal close) like the best trendline books; stop is either 0.5% (like those books) or the indicator's own 1 ATR stop")
 SMC_BOOKS = ["smc_swing", "smc_rr3", "smc_rr5"]
-SMC_NAME = "SMC 5-STEP MODEL"
-SMC_TARGET_TEXT = {"smc_swing": "target = next 15m swing point (needs at least 1:2)", "smc_rr3": "target = 1:3 risk-reward", "smc_rr5": "target = 1:5 risk-reward"}
+SMC_NAME = "SMC 5-STEP MODEL 15m+"
+SMC_TARGET_TEXT = {"smc_swing": "target = next 1h swing point (needs at least 1:2)", "smc_rr3": "target = 1:3 risk-reward", "smc_rr5": "target = 1:5 risk-reward"}
 for _b, _t in SMC_TARGET_TEXT.items():
-    CONF[_b] = {"text": f"SMC 5-step setups; whole trade closed at the target ({_t}); stop beyond the entry zone / 1m swing point", "sells": [1.0], "stops": {}}
-SMC_SIGNAL_TEXT = ("course model: 15m bias from swing structure + only 02:00-05:00 / 07:00-10:00 New York time + Asia high/low (London in the NY window) "
-                   "taken out first + 1m shift to the 15m direction + 5m order block / FVG / inverted FVG entry; top-40 volume coins")
+    CONF[_b] = {"text": f"SMC 5-step setups; whole trade closed at the target ({_t}); stop beyond the entry zone / 15m swing point", "sells": [1.0], "stops": {}}
+SMC_SIGNAL_TEXT = ("course model with NO candle below 15 minutes: 1h bias from swing structure + only 02:00-05:00 / 07:00-10:00 New York time + Asia high/low "
+                   "(London in the NY window) taken out first + 15m shift to the 1h direction + 30m order block / FVG / inverted FVG entry; top-40 volume coins")
 T5B_MIN_PCT = 0.7
 CONF["t5b_pro"] = {"text": f"THH Pro signals on 3m and 5m only, whole trade closed at the target = max(THH Pro TP1, {T5B_MIN_PCT}% from the signal close); stop = 1 ATR",
                    "sells": [1.0], "stops": {}}
