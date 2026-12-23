@@ -69,6 +69,13 @@ PB_BOOKS = list(PB_BOOKS_DEF)
 PB_NAME = "PRO INDICATOR BIG TARGET"
 PB_SIGNAL_TEXT = ("same THH Pro signals as PRO INDICATOR (no filter, all timeframes); the whole trade closes at a big fixed target "
                   "(+3% or +4% from the signal close) like the best trendline books; stop is either 0.5% (like those books) or the indicator's own 1 ATR stop")
+SMC_BOOKS = ["smc_swing", "smc_rr3", "smc_rr5"]
+SMC_NAME = "SMC 5-STEP MODEL"
+SMC_TARGET_TEXT = {"smc_swing": "target = next 15m swing point (needs at least 1:2)", "smc_rr3": "target = 1:3 risk-reward", "smc_rr5": "target = 1:5 risk-reward"}
+for _b, _t in SMC_TARGET_TEXT.items():
+    CONF[_b] = {"text": f"SMC 5-step setups; whole trade closed at the target ({_t}); stop beyond the entry zone / 1m swing point", "sells": [1.0], "stops": {}}
+SMC_SIGNAL_TEXT = ("course model: 15m bias from swing structure + only 02:00-05:00 / 07:00-10:00 New York time + Asia high/low (London in the NY window) "
+                   "taken out first + 1m shift to the 15m direction + 5m order block / FVG / inverted FVG entry; top-40 volume coins")
 T5B_MIN_PCT = 0.7
 CONF["t5b_pro"] = {"text": f"THH Pro signals on 3m and 5m only, whole trade closed at the target = max(THH Pro TP1, {T5B_MIN_PCT}% from the signal close); stop = 1 ATR",
                    "sells": [1.0], "stops": {}}
@@ -152,6 +159,11 @@ def open_trades(st, signals: list, hl_ctx: dict, now_ms: int) -> list[str]:
         if c is None:
             continue
         price = c.mark_price
+        open_ms = now_ms
+        if s.get("fill_price") is not None:              # replayed setup: the trade starts at its own fill time/price
+            if s["fill_ms"] < st["start_ms"]:
+                continue
+            price, open_ms = s["fill_price"], s["fill_ms"]
         d = P._d(s["side"])
         if not ((s["sl"] < price < s["tps"][0]) if d == 1 else (s["tps"][0] < price < s["sl"])):
             continue                                     # price already past the stop or TP1
@@ -167,7 +179,7 @@ def open_trades(st, signals: list, hl_ctx: dict, now_ms: int) -> list[str]:
             st["open"].append({"id": st["next_id"], "book": book, "coin": coin, "tf": s["tf"], "side": s["side"],
                                "entry": price * (1 + d * st["slip_pct"] / 100), "sl0": s["sl"], "sl": s["sl"],
                                "tps": s["tps"][:n], "hit": [0] * n, "rem": 1.0, "legs": [], "size": st["size"],
-                               "opened_ms": now_ms, "checked_ms": now_ms, "first": True, "signal_ms": s["bar_ts"]})
+                               "opened_ms": open_ms, "checked_ms": open_ms, "first": True, "signal_ms": s["bar_ts"]})
             st["next_id"] += 1
             opened.append(book)
         if opened:
@@ -305,7 +317,12 @@ def report(st, hl_ctx: Optional[dict] = None, final=False) -> str:
             line += " | closed by " + ", ".join(f"{k} {v}" for k, v in sorted(reasons.items()))
         out.append(line)
     stt = st.get("stats")
-    if stt:
+    if stt and "smc_coins" in stt:
+        out += ["", f"SMC funnel so far: coins checked {stt.get('smc_coins', 0)} | 1m shifts inside a window {stt.get('smc_shift_in_window', 0)} | "
+                    f"15m bias agrees {stt.get('smc_bias_ok', 0)} | Asia/London level taken first {stt.get('smc_liquidated', 0)} | "
+                    f"no 5m zone {stt.get('smc_no_zone', 0)} | entry not filled {stt.get('smc_not_filled', 0)} | stop under {0.30}% {stt.get('smc_stop_too_small', 0)} | "
+                    f"no 1:2 target {stt.get('smc_no_target', 0)} | setups found {stt.get('smc_signals', 0)} (a setup can be counted again on the next run)"]
+    elif stt:
         out += ["", f"Signals checked so far: {stt.get('checked', 0)} THH Pro signals | RSI ok: {stt.get('rsi_pass', 0)} | "
                     f"probability reached 70%+: {stt.get('ge70', 0)}, 80%+: {stt.get('ge80', 0)}, 90%+: {stt.get('ge90', 0)} | "
                     f"best probability seen: {stt.get('max_c1', 0):.0f}%"]
