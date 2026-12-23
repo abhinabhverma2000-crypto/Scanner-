@@ -894,33 +894,44 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
             print(f"[3m] scanned in {time.time() - t0_:.0f}s, {len(t5_sigs)} new THH Pro signal(s)")
         except Exception as e:
             print(f"[3m] extra scan failed: {e}", file=sys.stderr)
-    smc_sigs: list = []                                     # SMC 5-STEP MODEL test: only scanned while a New York time window is open
+    smc_sigs: list = []                                     # SMC 5-STEP MODEL test (phase 1): only scanned while a New York time window is open
     smc_stats: dict = {}
+    smcb_sigs: list = []                                    # SMC PHASE 2 (24h crypto): same rules, scanned around the clock
+    smcb_stats: dict = {}
     if getattr(args, "paper", False) and hl_ctx and getattr(args, "hyperliquid", 0):
         try:
             import hyperliquid as _hlS
             import smcmodel as _SMC
-            if _SMC.in_active_period(int(time.time() * 1000)):
-                t0_ = time.time()
-                for coinS in _hlS.top_coins(hl_ctx, 40, 0.0):
-                    try:
-                        d15_ = _hlS.fetch_candles(coinS, _SMC.BIAS_TF[0], 300)      # bias (1h)
-                        time.sleep(float(getattr(args, "hl_delay", 1.0)))
-                        d5_ = _hlS.fetch_candles(coinS, _SMC.ZONE_TF[0], 300)       # zones (30m)
-                        time.sleep(float(getattr(args, "hl_delay", 1.0)))
-                        d1_ = _hlS.fetch_candles(coinS, _SMC.CONF_TF[0], 300)       # confirmation (15m)
+            act_ = _SMC.in_active_period(int(time.time() * 1000))
+            t0_ = time.time()
+            for coinS in _hlS.top_coins(hl_ctx, 40, 0.0):
+                try:
+                    d15_ = _hlS.fetch_candles(coinS, _SMC.BIAS_TF[0], 300)      # bias (1h)
+                    time.sleep(float(getattr(args, "hl_delay", 1.0)))
+                    d5_ = _hlS.fetch_candles(coinS, _SMC.ZONE_TF[0], 300)       # zones (30m)
+                    time.sleep(float(getattr(args, "hl_delay", 1.0)))
+                    d1_ = _hlS.fetch_candles(coinS, _SMC.CONF_TF[0], 300)       # confirmation (15m)
+                    if act_:
                         smc_stats["smc_coins"] = smc_stats.get("smc_coins", 0) + 1
                         for sg_ in _SMC.smc_signals(coinS, d15_, d5_, d1_, smc_stats):
                             if sg_["key"] in seen:
                                 continue
                             seen[sg_["key"]] = time.time()
                             smc_sigs.append(sg_)
+                    try:                                                         # phase 2 must never disturb phase 1
+                        smcb_stats["smc_coins"] = smcb_stats.get("smc_coins", 0) + 1
+                        for sg_ in _SMC.smc_signals(coinS, d15_, d5_, d1_, smcb_stats, mode="24h"):
+                            if sg_["key"] in seen:
+                                continue
+                            seen[sg_["key"]] = time.time()
+                            smcb_sigs.append(sg_)
                     except Exception as e:
-                        print(f"[smc] skip {coinS}: {e}", file=sys.stderr)
-                    time.sleep(float(getattr(args, "hl_delay", 1.0)))
-                print(f"[smc] scanned in {time.time() - t0_:.0f}s, {len(smc_sigs)} new setup(s)")
-            else:
-                print("[smc] outside the London / New York windows - not scanned")
+                        print(f"[smc2] skip {coinS}: {e}", file=sys.stderr)
+                except Exception as e:
+                    print(f"[smc] skip {coinS}: {e}", file=sys.stderr)
+                time.sleep(float(getattr(args, "hl_delay", 1.0)))
+            print(f"[smc] scanned in {time.time() - t0_:.0f}s, {len(smc_sigs)} new setup(s)" + ("" if act_ else " (phase 1 outside its time windows, not evaluated)"))
+            print(f"[smc2] phase 2 (24h): {len(smcb_sigs)} new setup(s)")
         except Exception as e:
             print(f"[smc] scan failed: {e}", file=sys.stderr)
     for sym, tf, df in jobs:
@@ -1083,6 +1094,8 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
         return dict(x, only=[book], tps=[tp_])
     args._smc15_signals = [_smc(x, b_) for x in smc_sigs for b_ in PR3.SMC_BOOKS]
     args._smc15_signals_stats = smc_stats
+    args._smc15b_signals = [_smc(x, b_) for x in smcb_sigs for b_ in PR3.SMC_BOOKS]
+    args._smc15b_signals_stats = smcb_stats
     args._t5b_signals = [dict(x, only=["t5b_pro"], tps=[_t5b_tp(x)]) for x in (t5_sigs + [y for y in pro_sigs if y["tf"] == "5m"])]
     try:                                                   # TP1 ONLY test: same signals, whole trade closed at the small THH Pro TP1
         import ema21pro as _EM1
@@ -1230,6 +1243,7 @@ def pro_step(st: dict, args, hl_ctx: dict, now: int) -> None:
     _signal_test_step(st, "proctc", args, hl_ctx, now, PR.PROCTC_NAME, PR.PROCTC_BOOKS, PR.PROCTC_SIGNAL_TEXT, "_pro_signals")
     _signal_test_step(st, "t1", args, hl_ctx, now, PR.T1_NAME, PR.T1_BOOKS, PR.T1_SIGNAL_TEXT, "_t1_signals")
     _signal_test_step(st, "smc15", args, hl_ctx, now, PR.SMC_NAME, PR.SMC_BOOKS, PR.SMC_SIGNAL_TEXT, "_smc15_signals")
+    _signal_test_step(st, "smc15b", args, hl_ctx, now, PR.SMC2_NAME, PR.SMC_BOOKS, PR.SMC2_SIGNAL_TEXT, "_smc15b_signals")
     _signal_test_step(st, "pb", args, hl_ctx, now, PR.PB_NAME, PR.PB_BOOKS, PR.PB_SIGNAL_TEXT, "_pb_signals")
     _signal_test_step(st, "t5b", args, hl_ctx, now, PR.T5B_NAME, PR.T5B_BOOKS, PR.T5B_SIGNAL_TEXT, "_t5b_signals")
     _signal_test_step(st, "t5", args, hl_ctx, now, PR.T5_NAME, PR.T5_BOOKS, PR.T5_SIGNAL_TEXT, "_t5_signals")
@@ -1393,7 +1407,7 @@ def main():
                 import paper2 as S
                 msg += "\n\n" + S.report(st["scale"], ctx, final=st["scale"]["finalized"])
             import paper3 as PR
-            for k_ in ("pro", "proctc", "protp1", "t1", "t5", "t5b", "pb", "smc15", "ptp", "ptp2", "ptp3", "ema", "emarsi"):
+            for k_ in ("pro", "proctc", "protp1", "t1", "t5", "t5b", "pb", "smc15", "smc15b", "ptp", "ptp2", "ptp3", "ema", "emarsi"):
                 if st.get(k_):
                     msg += "\n\n" + PR.report(st[k_], ctx, final=st[k_]["finalized"])
         print(msg)

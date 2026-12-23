@@ -68,6 +68,12 @@ def window_of(ms: int) -> str | None:
     return None
 
 
+def slot_of(ms: int) -> str:
+    """PHASE 2 (24h crypto): no trading-window restriction; the day is cut into eight 3-hour New York slots (same length as the
+    course windows) only so that one setup per coin/side per slot is taken, like one per window in phase 1."""
+    return f"h{_et(ms).hour // 3 * 3:02d}"
+
+
 def structure(high: np.ndarray, low: np.ndarray, close: np.ndarray, n: int):
     """External-structure state machine on CLOSES. trend[j] = +1 bullish / -1 bearish / 0 unknown.
     A pivot is confirmed n bars late. A close above the last unbroken pivot high -> bullish (BOS if already bullish, else
@@ -130,11 +136,15 @@ def _zones_short(o, h, l, c, i5: int, price: float):
     return [z for z in zones if z[1] >= price]
 
 
-def smc_signals(coin: str, df15: pd.DataFrame, df5: pd.DataFrame, df1: pd.DataFrame, stats: dict | None = None) -> list[dict]:
+def smc_signals(coin: str, df15: pd.DataFrame, df5: pd.DataFrame, df1: pd.DataFrame, stats: dict | None = None, mode: str = "windows") -> list[dict]:
     # NOTE: df15 = BIAS frame (1h), df5 = ZONE frame (30m), df1 = CONFIRMATION frame (15m); names kept from the first version.
     """All SMC 5-STEP setups visible in the data (past fills included; the caller de-duplicates). Each signal carries the
     FILL time/price so the paper engine can replay the trade from the fill."""
+    # mode "windows" = phase 1 (course time windows). mode "24h" = phase 2: every other rule identical, but crypto trades around the
+    # clock, so there is no time-window rule; the liquidity level is always the most recent completed Asia session (8pm-midnight NY).
     st = stats if stats is not None else {}
+    wof = window_of if mode == "windows" else slot_of
+    kp = "SMC15" if mode == "windows" else "SMC15B"
     out: list[dict] = []
     if len(df15) < 60 or len(df5) < 100 or len(df1) < 60:
         return out
@@ -151,7 +161,7 @@ def smc_signals(coin: str, df15: pd.DataFrame, df5: pd.DataFrame, df1: pd.DataFr
             if dirn != -1 or kind != "CHoCH":                      # rule 4: the 15m must SHIFT bearish (in SHORT space)
                 continue
             tc = int(t1[j]) + CONF_TF[1] * 60_000                      # decision time = close of the shift candle
-            w = window_of(int(t1[j]))
+            w = wof(int(t1[j]))
             if w is None:
                 continue
             st["smc_shift_in_window"] = st.get("smc_shift_in_window", 0) + 1
@@ -203,7 +213,7 @@ def smc_signals(coin: str, df15: pd.DataFrame, df5: pd.DataFrame, df1: pd.DataFr
                 entry, fill_k = zl, None
                 last = min(len(t1) - 1, j + max(1, ENTRY_WAIT_MIN // CONF_TF[1]))
                 for m in range(j + 1, last + 1):
-                    if window_of(int(t1[m])) != w:
+                    if wof(int(t1[m])) != w:
                         break
                     if h1[m] >= entry:
                         fill_k = m
@@ -227,5 +237,5 @@ def smc_signals(coin: str, df15: pd.DataFrame, df5: pd.DataFrame, df1: pd.DataFr
             out.append({"coin": coin, "tf": CONF_TF[0], "side": side, "bar_ts": int(t1[fill_k]), "fill_ms": int(t1[fill_k]),
                         "fill_price": sgn * entry, "close": sgn * entry, "sl": sgn * stop, "tps": [sgn * tgt],
                         "risk_pct": risk / abs(entry) * 100, "rr_swing": (entry - tgt) / risk, "zone": zk,
-                        "window": w, "day": str(day), "key": f"SMC15|{coin}|{day}|{w}|{side}"})
+                        "window": w, "day": str(day), "key": f"{kp}|{coin}|{day}|{w}|{side}"})
     return out

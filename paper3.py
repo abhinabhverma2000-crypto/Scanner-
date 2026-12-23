@@ -76,6 +76,9 @@ for _b, _t in SMC_TARGET_TEXT.items():
     CONF[_b] = {"text": f"SMC 5-step setups; whole trade closed at the target ({_t}); stop beyond the entry zone / 15m swing point", "sells": [1.0], "stops": {}}
 SMC_SIGNAL_TEXT = ("course model with NO candle below 15 minutes: 1h bias from swing structure + only 02:00-05:00 / 07:00-10:00 New York time + Asia high/low "
                    "(London in the NY window) taken out first + 15m shift to the 1h direction + 30m order block / FVG / inverted FVG entry; top-40 volume coins")
+SMC2_NAME = "SMC PHASE 2 24h CRYPTO 15m+"
+SMC2_SIGNAL_TEXT = ("same SMC 5-step rules and the same 15m+ time frames as phase 1 (1h bias, 15m shift, 30m order block / FVG / inverted FVG, last Asia "
+                    "high/low taken out first), but NO trading-time window because crypto runs 24 hours; one setup per coin and side per 3-hour slot; top-40 volume coins")
 T5B_MIN_PCT = 0.7
 CONF["t5b_pro"] = {"text": f"THH Pro signals on 3m and 5m only, whole trade closed at the target = max(THH Pro TP1, {T5B_MIN_PCT}% from the signal close); stop = 1 ATR",
                    "sells": [1.0], "stops": {}}
@@ -318,7 +321,7 @@ def report(st, hl_ctx: Optional[dict] = None, final=False) -> str:
         out.append(line)
     stt = st.get("stats")
     if stt and "smc_coins" in stt:
-        out += ["", f"SMC funnel so far: coins checked {stt.get('smc_coins', 0)} | 1m shifts inside a window {stt.get('smc_shift_in_window', 0)} | "
+        out += ["", f"SMC funnel so far: coins checked {stt.get('smc_coins', 0)} | 15m shifts (phase 1: inside a window) {stt.get('smc_shift_in_window', 0)} | "
                     f"15m bias agrees {stt.get('smc_bias_ok', 0)} | Asia/London level taken first {stt.get('smc_liquidated', 0)} | "
                     f"no 5m zone {stt.get('smc_no_zone', 0)} | entry not filled {stt.get('smc_not_filled', 0)} | stop under {0.30}% {stt.get('smc_stop_too_small', 0)} | "
                     f"no 1:2 target {stt.get('smc_no_target', 0)} | setups found {stt.get('smc_signals', 0)} (a setup can be counted again on the next run)"]
