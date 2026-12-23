@@ -29,6 +29,10 @@ import pandas as pd
 ET = ZoneInfo("America/New_York")
 OPEN_H, OPEN_M = 9, 30
 RANGE_MIN = 15
+# Non-crypto markets on Hyperliquid's "xyz" dex (HIP-3), picked by the user's wish: gold above all, silver and other metals/oil, EUR and JPY
+# against the dollar, the S&P 500 / Nasdaq-100 indices and the biggest US stocks. Only those that exist at scan time are used.
+XYZ_COINS = ["GOLD", "SILVER", "PLATINUM", "COPPER", "CL", "BRENTOIL", "NATGAS", "EUR", "JPY", "SP500", "XYZ100",
+             "NVDA", "AAPL", "MSFT", "GOOGL", "AMZN", "META", "TSLA", "AMD", "AVGO", "PLTR", "COIN", "MSTR", "ORCL", "TSM", "BABA"]
 LAST_H = 16                                              # ASSUMPTION: breakouts only until 16:00 New York time
 
 
@@ -46,6 +50,7 @@ def in_active_period(now_ms: int) -> bool:
 def orb_signals(coin: str, df5: pd.DataFrame, stats: dict | None = None) -> list[dict]:
     """All first-breakout + retest setups visible in the 5m data (closed candles only; the caller de-duplicates by key)."""
     st = stats if stats is not None else {}
+    px = "orbx" if ":" in coin else "orb"                    # separate counters for gold/stocks/FX (xyz:...) and crypto
     out: list[dict] = []
     if len(df5) < 12:
         return out
@@ -62,7 +67,7 @@ def orb_signals(coin: str, df5: pd.DataFrame, stats: dict | None = None) -> list
         if sel.sum() != 3:                                   # the whole 9:30-9:45 candle must be present (3 x 5m)
             continue
         hi, lo = float(h[sel].max()), float(l[sel].min())
-        st["orb_ranges"] = st.get("orb_ranges", 0) + 1
+        st[px + "_ranges"] = st.get(px + "_ranges", 0) + 1
         for i in np.where((t >= b) & (t + 5 * 60_000 <= end))[0]:       # 5m candles that close after 9:45 and by 16:00
             if c[i] > hi:
                 side, sl = "LONG", lo
@@ -70,7 +75,7 @@ def orb_signals(coin: str, df5: pd.DataFrame, stats: dict | None = None) -> list
                 side, sl = "SHORT", hi
             else:
                 continue
-            st["orb_breakouts"] = st.get("orb_breakouts", 0) + 1
+            st[px + "_breakouts"] = st.get(px + "_breakouts", 0) + 1
             hit = None                                       # retest: first later candle that touches the broken level
             for m in np.where((t > t[i]) & (t + 5 * 60_000 <= end))[0]:
                 touched = (l[m] <= hi) if side == "LONG" else (h[m] >= lo)
@@ -80,7 +85,7 @@ def orb_signals(coin: str, df5: pd.DataFrame, stats: dict | None = None) -> list
                 if held:
                     hit = int(m)
                 else:
-                    st["orb_failed"] = st.get("orb_failed", 0) + 1          # came back and closed inside the range = failed breakout
+                    st[px + "_failed"] = st.get(px + "_failed", 0) + 1          # came back and closed inside the range = failed breakout
                 break
             if hit is None:
                 break
@@ -88,7 +93,7 @@ def orb_signals(coin: str, df5: pd.DataFrame, stats: dict | None = None) -> list
             risk = abs(entry - sl)
             if risk <= 0 or (side == "LONG" and entry <= sl) or (side == "SHORT" and entry >= sl):
                 break
-            st["orb_retests"] = st.get("orb_retests", 0) + 1
+            st[px + "_retests"] = st.get(px + "_retests", 0) + 1
             fill = int(t[hit]) + 5 * 60_000                  # decision time = close of the retest candle
             out.append({"coin": coin, "tf": "5m", "side": side, "bar_ts": int(t[hit]), "fill_ms": fill, "fill_price": entry,
                         "close": entry, "sl": sl, "tps": [entry], "risk_pct": risk / entry * 100,

@@ -940,12 +940,19 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
         try:
             import hyperliquid as _hlO
             import nyorb as _ORB
+            try:                                                 # gold / silver / FX / indices / stocks (Hyperliquid "xyz" dex); prices for the paper engine
+                args._xyz_ctx = _hlO.load_dex_universe("xyz")
+            except Exception as e:
+                args._xyz_ctx = {}
+                print(f"[orb] xyz markets unavailable: {e}", file=sys.stderr)
             if _ORB.in_active_period(int(time.time() * 1000)):
                 t0_ = time.time()
-                for coinO in _hlO.top_coins(hl_ctx, 40, 0.0):
+                orb_coins_ = list(_hlO.top_coins(hl_ctx, 40, 0.0)) + [f"xyz:{c_}" for c_ in _ORB.XYZ_COINS if f"xyz:{c_}" in args._xyz_ctx]
+                for coinO in orb_coins_:
                     try:
                         d5o_ = _hlO.fetch_candles(coinO, "5m", 300)
-                        orb_stats["orb_coins"] = orb_stats.get("orb_coins", 0) + 1
+                        pxo_ = "orbx" if ":" in coinO else "orb"
+                        orb_stats[pxo_ + "_coins"] = orb_stats.get(pxo_ + "_coins", 0) + 1
                         for sg_ in _ORB.orb_signals(coinO, d5o_, orb_stats):
                             if sg_["key"] in seen:
                                 continue
@@ -954,7 +961,7 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
                     except Exception as e:
                         print(f"[orb] skip {coinO}: {e}", file=sys.stderr)
                     time.sleep(float(getattr(args, "hl_delay", 1.0)))
-                print(f"[orb] scanned in {time.time() - t0_:.0f}s, {len(orb_sigs)} new breakout(s)")
+                print(f"[orb] scanned {len(orb_coins_)} markets in {time.time() - t0_:.0f}s, {len(orb_sigs)} new retest entry(ies)")
             else:
                 print("[orb] outside 9:45-16:30 New York time - not scanned")
         except Exception as e:
@@ -1277,7 +1284,7 @@ def pro_step(st: dict, args, hl_ctx: dict, now: int) -> None:
     _signal_test_step(st, "t1", args, hl_ctx, now, PR.T1_NAME, PR.T1_BOOKS, PR.T1_SIGNAL_TEXT, "_t1_signals")
     _signal_test_step(st, "smc15", args, hl_ctx, now, PR.SMC_NAME, PR.SMC_BOOKS, PR.SMC_SIGNAL_TEXT, "_smc15_signals")
     _signal_test_step(st, "smc15b", args, hl_ctx, now, PR.SMC2_NAME, PR.SMC_BOOKS, PR.SMC2_SIGNAL_TEXT, "_smc15b_signals")
-    _signal_test_step(st, "nyorb", args, hl_ctx, now, PR.NYORB_NAME, PR.NYORB_BOOKS, PR.NYORB_SIGNAL_TEXT, "_nyorb_signals")
+    _signal_test_step(st, "nyorb", args, {**hl_ctx, **(getattr(args, "_xyz_ctx", None) or {})}, now, PR.NYORB_NAME, PR.NYORB_BOOKS, PR.NYORB_SIGNAL_TEXT, "_nyorb_signals")
     _signal_test_step(st, "pb", args, hl_ctx, now, PR.PB_NAME, PR.PB_BOOKS, PR.PB_SIGNAL_TEXT, "_pb_signals")
     _signal_test_step(st, "t5b", args, hl_ctx, now, PR.T5B_NAME, PR.T5B_BOOKS, PR.T5B_SIGNAL_TEXT, "_t5b_signals")
     _signal_test_step(st, "t5", args, hl_ctx, now, PR.T5_NAME, PR.T5_BOOKS, PR.T5_SIGNAL_TEXT, "_t5_signals")
@@ -1443,7 +1450,13 @@ def main():
             import paper3 as PR
             for k_ in ("pro", "proctc", "protp1", "t1", "t5", "t5b", "pb", "smc15", "smc15b", "nyorb", "ptp", "ptp2", "ptp3", "ema", "emarsi"):
                 if st.get(k_):
-                    msg += "\n\n" + PR.report(st[k_], ctx, final=st[k_]["finalized"])
+                    ctx_k = ctx
+                    if k_ == "nyorb" and ctx:
+                        try:
+                            ctx_k = {**ctx, **hl.load_dex_universe("xyz")}
+                        except Exception:
+                            pass
+                    msg += "\n\n" + PR.report(st[k_], ctx_k, final=st[k_]["finalized"])
         print(msg)
         telegram(msg)
         sys.exit(0)

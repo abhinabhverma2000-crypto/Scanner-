@@ -81,6 +81,11 @@ def load_universe() -> dict[str, Coin]:
     return parse_universe(_post({"type": "metaAndAssetCtxs"}))
 
 
+def load_dex_universe(dex: str) -> dict[str, Coin]:
+    """Non-crypto HIP-3 markets (gold, silver, FX, indices, stocks) of one builder dex, e.g. "xyz"; names carry the prefix "xyz:"."""
+    return parse_universe(_post({"type": "metaAndAssetCtxs", "dex": dex}))
+
+
 def top_coins(universe: dict[str, Coin], n: int, min_volume_usd: float = 0.0) -> list[str]:
     ranked = sorted(universe.values(), key=lambda c: c.day_volume_usd, reverse=True)
     return [c.name for c in ranked if c.day_volume_usd >= min_volume_usd][:n]
