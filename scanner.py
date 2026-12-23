@@ -1041,6 +1041,12 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
         dist_ = max(abs(x["tps"][0] - x["close"]), x["close"] * PR3.T5B_MIN_PCT / 100)
         return x["close"] + d_ * dist_
     import paper3 as PR3
+    def _pb(x, book):
+        tp_, sl_ = PR3.PB_BOOKS_DEF[book]
+        d_ = 1 if x["side"] == "LONG" else -1
+        return dict(x, only=[book], tps=[x["close"] * (1 + d_ * tp_ / 100)],
+                    sl=(x["close"] * (1 - d_ * sl_ / 100) if sl_ else x["sl"]))
+    args._pb_signals = [_pb(x, b_) for x in pro_sigs for b_ in PR3.PB_BOOKS]       # PRO INDICATOR BIG TARGET test
     args._t5b_signals = [dict(x, only=["t5b_pro"], tps=[_t5b_tp(x)]) for x in (t5_sigs + [y for y in pro_sigs if y["tf"] == "5m"])]
     try:                                                   # TP1 ONLY test: same signals, whole trade closed at the small THH Pro TP1
         import ema21pro as _EM1
@@ -1187,6 +1193,7 @@ def pro_step(st: dict, args, hl_ctx: dict, now: int) -> None:
     _signal_test_step(st, "ptp3", args, hl_ctx, now, PR.PTP3_NAME, PR.PTP3_BOOKS, PR.PTP3_SIGNAL_TEXT, "_ptp3_signals")
     _signal_test_step(st, "proctc", args, hl_ctx, now, PR.PROCTC_NAME, PR.PROCTC_BOOKS, PR.PROCTC_SIGNAL_TEXT, "_pro_signals")
     _signal_test_step(st, "t1", args, hl_ctx, now, PR.T1_NAME, PR.T1_BOOKS, PR.T1_SIGNAL_TEXT, "_t1_signals")
+    _signal_test_step(st, "pb", args, hl_ctx, now, PR.PB_NAME, PR.PB_BOOKS, PR.PB_SIGNAL_TEXT, "_pb_signals")
     _signal_test_step(st, "t5b", args, hl_ctx, now, PR.T5B_NAME, PR.T5B_BOOKS, PR.T5B_SIGNAL_TEXT, "_t5b_signals")
     _signal_test_step(st, "t5", args, hl_ctx, now, PR.T5_NAME, PR.T5_BOOKS, PR.T5_SIGNAL_TEXT, "_t5_signals")
     _signal_test_step(st, "protp1", args, hl_ctx, now, PR.PROTP1_NAME, PR.PROTP1_BOOKS, PR.PROTP1_SIGNAL_TEXT, "_pro_signals")
@@ -1349,7 +1356,7 @@ def main():
                 import paper2 as S
                 msg += "\n\n" + S.report(st["scale"], ctx, final=st["scale"]["finalized"])
             import paper3 as PR
-            for k_ in ("pro", "proctc", "protp1", "t1", "t5", "t5b", "ptp", "ptp2", "ptp3", "ema", "emarsi"):
+            for k_ in ("pro", "proctc", "protp1", "t1", "t5", "t5b", "pb", "ptp", "ptp2", "ptp3", "ema", "emarsi"):
                 if st.get(k_):
                     msg += "\n\n" + PR.report(st[k_], ctx, final=st[k_]["finalized"])
         print(msg)

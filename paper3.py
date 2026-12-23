@@ -59,6 +59,16 @@ T1_BOOKS = list(T1_SETUPS)
 CONF["t5_pro"] = {"text": "THH Pro signals on 3m and 5m only, whole trade closed at the small THH Pro TP1 (0.61 ATR); stop = 1 ATR (the script's stop)",
                   "sells": [1.0], "stops": {}}
 T5_BOOKS = ["t5_pro"]
+PB_BOOKS_DEF = {   # book: (target %, stop %) - stop % None = the indicator's own 1 ATR stop
+    "pb3": (3.0, 0.5), "pb4": (4.0, 0.5), "pb3a": (3.0, None), "pb4a": (4.0, None)}
+for _b, (_tp, _sl) in PB_BOOKS_DEF.items():
+    CONF[_b] = {"text": f"THH Pro signals, whole trade closed at +{_tp:g}% from the signal close; stop = " +
+                        (f"{_sl:g}% from the signal close" if _sl else "the indicator's own stop (1 ATR)"),
+                "sells": [1.0], "stops": {}}
+PB_BOOKS = list(PB_BOOKS_DEF)
+PB_NAME = "PRO INDICATOR BIG TARGET"
+PB_SIGNAL_TEXT = ("same THH Pro signals as PRO INDICATOR (no filter, all timeframes); the whole trade closes at a big fixed target "
+                  "(+3% or +4% from the signal close) like the best trendline books; stop is either 0.5% (like those books) or the indicator's own 1 ATR stop")
 T5B_MIN_PCT = 0.7
 CONF["t5b_pro"] = {"text": f"THH Pro signals on 3m and 5m only, whole trade closed at the target = max(THH Pro TP1, {T5B_MIN_PCT}% from the signal close); stop = 1 ATR",
                    "sells": [1.0], "stops": {}}
