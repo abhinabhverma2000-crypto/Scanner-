@@ -4,7 +4,7 @@ Same rules and the same 5 books as the live paper test:
   9:30 New York 15m range -> first 5m close outside = signal (NOT the entry) -> entry at the close of the first later 5m candle that retests
   the range level and closes beyond it again -> stop = the 15m candle's opposite end -> books: 1:1, 1:2, 1:3, and 50% at 1:1 + stop to entry
   with the rest at 1:2 / 1:3. Costs like the live test: taker fee 0.045% and slippage 0.03% on every fill; $50 per trade, no leverage.
-  Outcomes walk the 1-minute candles, stop first if stop and target are touched in the same minute.
+  Outcomes walk the 5-minute candles (Hyperliquid keeps only the newest 5000 candles per interval, so 1-minute data only reaches back 3.5 days); stop first if stop and target are touched in the same candle.
 Hold limit: a trade still open 24 h after entry (the live test's round length) is closed at market. A second variant closes at 16:00 New York.
 """
 import sys, time
@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 import hyperliquid as H
+import subprocess
 import nyorb as N
 
 COIN = "xyz:GOLD"
@@ -91,22 +92,39 @@ def summarize(name, trades):
             f"| PF {w / l if l > 0 else float('inf'):.2f} | max drawdown {dd:.2f}$")
 
 
-def main():
-    t0 = time.time()
-    df5, df1 = fetch("5m", DAYS), fetch("1m", DAYS)
-    print(f"GOLD data: 5m {len(df5)} candles {df5.ts.iloc[0]} -> {df5.ts.iloc[-1]} | 1m {len(df1)} candles {df1.ts.iloc[0]} -> {df1.ts.iloc[-1]} ({time.time() - t0:.0f}s)")
+def yahoo_df5(days: int) -> pd.DataFrame:
+    """COMEX gold futures (GC=F) 5-minute candles from Yahoo, up to the last 60 days: a second, longer source for the same idea."""
+    try:
+        import yfinance as yf
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "yfinance"], check=True)
+        import yfinance as yf
+    raw = yf.download("GC=F", interval="5m", period=f"{min(days, 59)}d", progress=False, auto_adjust=False)
+    if hasattr(raw.columns, "levels"):
+        raw.columns = [c[0] for c in raw.columns]
+    raw = raw.dropna()
+    idx = raw.index.tz_localize("UTC") if raw.index.tz is None else raw.index.tz_convert("UTC")
+    return pd.DataFrame({"ts": idx, "open": raw["Open"].to_numpy(float), "high": raw["High"].to_numpy(float),
+                         "low": raw["Low"].to_numpy(float), "close": raw["Close"].to_numpy(float)}).reset_index(drop=True)
+
+
+def arrays(df):
+    t = ((df["ts"] - pd.Timestamp("1970-01-01", tz="UTC")) // pd.Timedelta(milliseconds=1)).to_numpy("int64")
+    return t, df["high"].to_numpy(float), df["low"].to_numpy(float), df["close"].to_numpy(float)
+
+
+def run(label, df5, coin):
+    print(f"\n################ {label}")
+    t5, h5, l5, c5 = arrays(df5)
+    print(f"data: {len(df5)} five-minute candles {df5.ts.iloc[0]} -> {df5.ts.iloc[-1]}")
     st = {}
-    sigs = [s for s in N.orb_signals(COIN, df5, st)]
+    sigs = N.orb_signals(coin, df5, st)
     now_day = datetime.now(N.ET).date()
     cutoff = now_day - timedelta(days=30)
     sigs = [s for s in sigs if cutoff <= datetime.strptime(s["day"], "%Y-%m-%d").date() < now_day]
-    days_all = sorted({datetime.fromtimestamp(t / 1000, N.ET).date() for t in ((df5["ts"] - pd.Timestamp("1970-01-01", tz="UTC")) // pd.Timedelta(milliseconds=1))})
-    days_30 = [d for d in days_all if cutoff <= d < now_day]
-    print(f"period {cutoff} .. {now_day - timedelta(days=1)} (New York dates) | days with data {len(days_30)} | funnel (all fetched days): {st}")
-    print(f"days with a retest entry: {len(sigs)}")
-    m1t = ((df1["ts"] - pd.Timestamp('1970-01-01', tz='UTC')) // pd.Timedelta(milliseconds=1)).to_numpy("int64")
-    m1h, m1l, m1c = df1["high"].to_numpy(float), df1["low"].to_numpy(float), df1["close"].to_numpy(float)
-    for variant, hold in (("hold up to 24 h (same as the live test round)", 24 * 3_600_000), ("close at 16:00 New York if still open", 24 * 3_600_000)):
+    days_30 = sorted({d for d in (datetime.fromtimestamp(x / 1000, N.ET).date() for x in t5) if cutoff <= d < now_day})
+    print(f"period {days_30[0]} .. {days_30[-1]} (New York dates) | days with data {len(days_30)} | days with a retest entry (= trades per book) {len(sigs)} | funnel {st}")
+    for variant in ("hold up to 24 h (same as the live test round)", "close at 16:00 New York if still open"):
         print(f"\n=== {variant}")
         for bname, ks in BOOKS.items():
             tr = []
@@ -115,25 +133,22 @@ def main():
                 if variant.startswith("close"):
                     dd = datetime.strptime(s["day"], "%Y-%m-%d")
                     dend = int(datetime(dd.year, dd.month, dd.day, 16, 0, tzinfo=N.ET).timestamp() * 1000)
-                tr.append(simulate(s, ks, m1t, m1h, m1l, m1c, hold, dend) + (s,))
+                tr.append(simulate(s, ks, t5, h5, l5, c5, 24 * 3_600_000, dend) + (s,))
             print(summarize(bname, [(x[0], x[1]) for x in tr]))
             if bname == "1:1" and variant.startswith("hold"):
                 rows = tr
     print("\n=== every trade of the 1:1 book (hold 24h)")
     for pnl, rs, s in rows:
-        t = datetime.fromtimestamp(s["fill_ms"] / 1000, N.ET).strftime("%a %d %b %H:%M")
-        print(f"{t} NY | {s['side']:<5} entry {s['fill_price']:.2f} stop {s['sl']:.2f} (risk {s['risk_pct']:.2f}%) -> {rs:<4} {pnl:+.2f}$")
-    # reference: what if the breakout candle itself had been the entry (no retest)?
+        tt = datetime.fromtimestamp(s["fill_ms"] / 1000, N.ET).strftime("%a %d %b %H:%M")
+        print(f"{tt} NY | {s['side']:<5} entry {s['fill_price']:.2f} stop {s['sl']:.2f} (risk {s['risk_pct']:.2f}%) -> {rs:<4} {pnl:+.2f}$")
     print("\n=== reference: entry at the breakout candle close (no retest), hold 24h")
     sg2 = []
-    df5c = df5
-    t5 = ((df5c["ts"] - pd.Timestamp("1970-01-01", tz="UTC")) // pd.Timedelta(milliseconds=1)).to_numpy("int64")
-    h5, l5, c5 = df5c["high"].to_numpy(float), df5c["low"].to_numpy(float), df5c["close"].to_numpy(float)
     for day in days_30:
         a = int(datetime(day.year, day.month, day.day, 9, 30, tzinfo=N.ET).timestamp() * 1000); b = a + 900_000
         end = int(datetime(day.year, day.month, day.day, 16, 0, tzinfo=N.ET).timestamp() * 1000)
         sel = (t5 >= a) & (t5 < b)
-        if sel.sum() != 3: continue
+        if sel.sum() != 3:
+            continue
         hi, lo = h5[sel].max(), l5[sel].min()
         for i in np.where((t5 >= b) & (t5 + 300_000 <= end))[0]:
             if c5[i] > hi or c5[i] < lo:
@@ -141,8 +156,19 @@ def main():
                 sg2.append({"side": side, "fill_price": float(c5[i]), "sl": float(lo if side == "LONG" else hi), "fill_ms": int(t5[i]) + 300_000})
                 break
     for bname, ks in BOOKS.items():
-        print(summarize(bname, [simulate(s, ks, m1t, m1h, m1l, m1c, 24 * 3_600_000) for s in sg2]))
+        print(summarize(bname, [simulate(s, ks, t5, h5, l5, c5, 24 * 3_600_000) for s in sg2]))
     print(f"(no-retest entries: {len(sg2)})")
+
+
+def main():
+    try:
+        run("A) Hyperliquid xyz:GOLD (the market the live test uses) - only the newest 5000 five-minute candles exist", fetch("5m", DAYS), COIN)
+    except Exception as e:
+        print("Hyperliquid part failed:", repr(e))
+    try:
+        run("B) COMEX gold futures GC=F from Yahoo, last ~30 days", yahoo_df5(45), "GC=F")
+    except Exception as e:
+        print("Yahoo part failed:", repr(e))
 
 
 main()
