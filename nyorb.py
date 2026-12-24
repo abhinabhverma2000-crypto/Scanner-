@@ -47,10 +47,10 @@ def in_active_period(now_ms: int) -> bool:
     return (OPEN_H + (OPEN_M + RANGE_MIN) / 60) <= h < (LAST_H + 0.5)
 
 
-def orb_signals(coin: str, df5: pd.DataFrame, stats: dict | None = None) -> list[dict]:
+def orb_signals(coin: str, df5: pd.DataFrame, stats: dict | None = None, px: str | None = None) -> list[dict]:
     """All first-breakout + retest setups visible in the 5m data (closed candles only; the caller de-duplicates by key)."""
     st = stats if stats is not None else {}
-    px = "orbx" if ":" in coin else "orb"                    # separate counters for gold/stocks/FX (xyz:...) and crypto
+    px = px or ("orbx" if ":" in coin else "orb")                    # separate counters for gold/stocks/FX (xyz:...) and crypto
     out: list[dict] = []
     if len(df5) < 12:
         return out

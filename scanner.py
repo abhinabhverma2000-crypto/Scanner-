@@ -936,6 +936,8 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
             print(f"[smc] scan failed: {e}", file=sys.stderr)
     orb_sigs: list = []                                     # 15 MINUTES CANDLE NEW YORK TESTING: scanned only after 9:45 New York time
     orb_stats: dict = {}
+    orbg_sigs: list = []                                    # NEW YORK CANDLE GOLD ONLY: same rules, only xyz:GOLD, own de-duplication keys
+    orbg_stats: dict = {}
     if getattr(args, "paper", False) and hl_ctx and getattr(args, "hyperliquid", 0):
         try:
             import hyperliquid as _hlO
@@ -958,6 +960,14 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
                                 continue
                             seen[sg_["key"]] = time.time()
                             orb_sigs.append(sg_)
+                        if coinO == "xyz:GOLD":
+                            orbg_stats["orbg_coins"] = orbg_stats.get("orbg_coins", 0) + 1
+                            for sg_ in _ORB.orb_signals(coinO, d5o_, orbg_stats, px="orbg"):
+                                kg_ = sg_["key"].replace("NYORB|", "NYORBG|", 1)
+                                if kg_ in seen:
+                                    continue
+                                seen[kg_] = time.time()
+                                orbg_sigs.append(dict(sg_, key=kg_))
                     except Exception as e:
                         print(f"[orb] skip {coinO}: {e}", file=sys.stderr)
                     time.sleep(float(getattr(args, "hl_delay", 1.0)))
@@ -1131,6 +1141,8 @@ def scan_once(cfg, ex, args, seen: dict) -> list[Result]:
         return dict(x, only=[book], tps=[x["fill_price"] + d_ * abs(x["fill_price"] - x["sl"]) * k_ for k_ in PR3.NYORB_RR[book]])
     args._nyorb_signals = [_orb(x, b_) for x in orb_sigs for b_ in PR3.NYORB_BOOKS]
     args._nyorb_signals_stats = orb_stats
+    args._nyorbg_signals = [_orb(x, b_) for x in orbg_sigs for b_ in PR3.NYORB_BOOKS]
+    args._nyorbg_signals_stats = orbg_stats
     args._smc15b_signals = [_smc(x, b_) for x in smcb_sigs for b_ in PR3.SMC_BOOKS]
     args._smc15b_signals_stats = smcb_stats
     args._t5b_signals = [dict(x, only=["t5b_pro"], tps=[_t5b_tp(x)]) for x in (t5_sigs + [y for y in pro_sigs if y["tf"] == "5m"])]
@@ -1285,6 +1297,7 @@ def pro_step(st: dict, args, hl_ctx: dict, now: int) -> None:
     _signal_test_step(st, "smc15", args, hl_ctx, now, PR.SMC_NAME, PR.SMC_BOOKS, PR.SMC_SIGNAL_TEXT, "_smc15_signals")
     _signal_test_step(st, "smc15b", args, hl_ctx, now, PR.SMC2_NAME, PR.SMC_BOOKS, PR.SMC2_SIGNAL_TEXT, "_smc15b_signals")
     _signal_test_step(st, "nyorb", args, {**hl_ctx, **(getattr(args, "_xyz_ctx", None) or {})}, now, PR.NYORB_NAME, PR.NYORB_BOOKS, PR.NYORB_SIGNAL_TEXT, "_nyorb_signals")
+    _signal_test_step(st, "nyorbg", args, {**hl_ctx, **(getattr(args, "_xyz_ctx", None) or {})}, now, PR.NYORBG_NAME, PR.NYORB_BOOKS, PR.NYORBG_SIGNAL_TEXT, "_nyorbg_signals")
     _signal_test_step(st, "pb", args, hl_ctx, now, PR.PB_NAME, PR.PB_BOOKS, PR.PB_SIGNAL_TEXT, "_pb_signals")
     _signal_test_step(st, "t5b", args, hl_ctx, now, PR.T5B_NAME, PR.T5B_BOOKS, PR.T5B_SIGNAL_TEXT, "_t5b_signals")
     _signal_test_step(st, "t5", args, hl_ctx, now, PR.T5_NAME, PR.T5_BOOKS, PR.T5_SIGNAL_TEXT, "_t5_signals")
@@ -1448,10 +1461,10 @@ def main():
                 import paper2 as S
                 msg += "\n\n" + S.report(st["scale"], ctx, final=st["scale"]["finalized"])
             import paper3 as PR
-            for k_ in ("pro", "proctc", "protp1", "t1", "t5", "t5b", "pb", "smc15", "smc15b", "nyorb", "ptp", "ptp2", "ptp3", "ema", "emarsi"):
+            for k_ in ("pro", "proctc", "protp1", "t1", "t5", "t5b", "pb", "smc15", "smc15b", "nyorb", "nyorbg", "ptp", "ptp2", "ptp3", "ema", "emarsi"):
                 if st.get(k_):
                     ctx_k = ctx
-                    if k_ == "nyorb" and ctx:
+                    if k_ in ("nyorb", "nyorbg") and ctx:
                         try:
                             ctx_k = {**ctx, **hl.load_dex_universe("xyz")}
                         except Exception:
