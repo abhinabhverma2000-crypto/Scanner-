@@ -1,4 +1,4 @@
-book rr1, SL trades: 34   (MFE = best profit % reached before exit; TP% = target distance)
+book rr1, SL trades: 50   (MFE = best profit % reached before exit; TP% = target distance)
 coin side tf | opened IST | held | TP dist | MFE (best profit before exit) | % of way to TP | stop dist | exit
 ALGO     LONG  5m  | 23 Dec 10:04 |    0m | TP 0.33% | MFE +0.00% |    0% | SL 0.39% | SL
 XTEN     SHORT 5m  | 23 Dec 10:04 |    0m | TP 0.16% | MFE +0.00% |    0% | SL 0.22% | SL
@@ -18,6 +18,8 @@ XMR      LONG  15m | 23 Dec 10:30 |  182m | TP 0.79% | MFE +0.31% |   40% | SL 0
 ENA      LONG  1h  | 23 Dec 11:03 |   10m | TP 0.38% | MFE +0.21% |   56% | SL 0.44% | SL
 SUI      LONG  5m  | 23 Dec 11:03 |    0m | TP 0.12% | MFE +0.00% |    0% | SL 0.18% | SL
 RESOLV   LONG  5m  | 23 Dec 11:03 |   36m | TP 0.67% | MFE +0.66% |  100% | SL 0.73% | SL
+APE      SHORT 1h  | 23 Dec 11:03 |  776m | TP 2.20% | MFE +1.16% |   53% | SL 2.26% | SL
+2Z       SHORT 1h  | 23 Dec 11:03 |  871m | TP 2.10% | MFE +1.90% |   90% | SL 2.16% | SL
 XTEN     SHORT 5m  | 23 Dec 12:11 |   35m | TP 2.01% | MFE +0.18% |    9% | SL 2.07% | SL
 MON      SHORT 30m | 23 Dec 12:11 |  177m | TP 2.60% | MFE +1.03% |   40% | SL 2.66% | SL
 CELO     SHORT 30m | 23 Dec 13:44 |   36m | TP 0.47% | MFE +0.11% |   23% | SL 0.53% | SL
@@ -28,13 +30,27 @@ PONS     LONG  5m  | 23 Dec 14:44 |    9m | TP 0.28% | MFE +0.02% |    8% | SL 0
 PENDLE   LONG  15m | 23 Dec 14:44 |  245m | TP 0.91% | MFE +0.69% |   76% | SL 0.97% | SL
 ALGO     LONG  5m  | 23 Dec 15:22 |  131m | TP 0.90% | MFE +0.14% |   15% | SL 0.96% | SL
 FET      LONG  1h  | 23 Dec 15:22 |  238m | TP 2.12% | MFE +0.53% |   25% | SL 2.18% | SL
+HYPE     SHORT 4h  | 23 Dec 15:57 |  483m | TP 4.57% | MFE +1.68% |   37% | SL 4.63% | SL
 TRUMP    SHORT 1h  | 23 Dec 16:36 |   17m | TP 1.43% | MFE +0.00% |    0% | SL 1.49% | SL
 AAVE     LONG  5m  | 23 Dec 18:54 |    0m | TP 0.11% | MFE +0.00% |    0% | SL 0.17% | SL
 XLM      LONG  5m  | 23 Dec 19:40 |   24m | TP 0.39% | MFE +0.11% |   29% | SL 0.45% | SL
 kBONK    LONG  5m  | 23 Dec 19:40 |   11m | TP 0.11% | MFE +0.00% |    0% | SL 0.17% | SL
+OP       SHORT 4h  | 23 Dec 19:40 |  271m | TP 3.25% | MFE +1.24% |   38% | SL 3.31% | SL
 ZEC      LONG  5m  | 23 Dec 20:24 |    0m | TP 0.62% | MFE +0.00% |    0% | SL 0.68% | SL
 ALGO     SHORT 5m  | 23 Dec 20:24 |    5m | TP 0.29% | MFE +0.00% |    0% | SL 0.35% | SL
+COMP     SHORT 2h  | 23 Dec 21:09 |  489m | TP 2.77% | MFE +0.37% |   14% | SL 2.83% | SL
+INJ      LONG  5m  | 23 Dec 22:35 |   15m | TP 0.39% | MFE +0.25% |   63% | SL 0.45% | SL
+BNB      SHORT 5m  | 24 Dec 00:23 |    0m | TP 0.03% | MFE +0.00% |    0% | SL 0.09% | SL
+XPL      SHORT 5m  | 24 Dec 00:23 |    0m | TP 0.29% | MFE +0.00% |    0% | SL 0.35% | SL
+JTO      SHORT 15m | 24 Dec 00:23 |    0m | TP 0.39% | MFE +0.00% |    0% | SL 0.45% | SL
+SKY      SHORT 30m | 24 Dec 01:09 |    2m | TP 1.07% | MFE +0.00% |    0% | SL 1.13% | SL
+ICP      SHORT 5m  | 24 Dec 01:09 |    1m | TP 0.01% | MFE +0.00% |    0% | SL 0.07% | SL
+KAITO    LONG  5m  | 24 Dec 01:53 |   25m | TP 0.29% | MFE +0.02% |    8% | SL 0.35% | SL
+AERO     LONG  1h  | 24 Dec 03:25 |    0m | TP 0.02% | MFE +0.00% |    0% | SL 0.04% | SL
+HBAR     LONG  5m  | 24 Dec 04:02 |   13m | TP 0.25% | MFE +0.06% |   25% | SL 0.31% | SL
+ETH      SHORT 5m  | 24 Dec 04:36 |   24m | TP 0.33% | MFE +0.23% |   70% | SL 0.39% | SL
+TRUMP    LONG  5m  | 24 Dec 05:51 |    0m | TP 0.25% | MFE +0.00% |    0% | SL 0.31% | SL
 
 Median best-profit before exit: +0.00%   median share of way to TP: 0%
-Trades that never went into profit (MFE < 0.05%): 22 of 34
-Trades that got more than half way to TP before the stop: 3 of 34
+Trades that never went into profit (MFE < 0.05%): 30 of 50
+Trades that got more than half way to TP before the stop: 7 of 50
