@@ -1,0 +1,46 @@
+name: trade-charts
+
+# Makes one chart per paper trade of the "5 MIN TEST PHASE 0.7%" test (PDF + CSV) into paper_status/.
+# Read-only: public candles, no secrets, does not touch the scan loop or the saved state.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trade-charts
+  cancel-in-progress: false
+
+jobs:
+  charts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt matplotlib
+      - name: Get the latest saved paper-trading state (read only)
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            state.json
+            paper.json
+          key: scan-state-none
+          restore-keys: scan-state-
+      - name: Make the charts
+        run: |
+          mkdir -p paper_status
+          python chart_trades.py paper.json t5b t5b_pro paper_status/trades_5min_0.7 2>&1 | tee paper_status/trades_5min_0.7_log.txt
+      - name: Save the files into the repo
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add paper_status
+          git diff --cached --quiet || git commit -m "5 MIN 0.7% trade charts"
+          git pull --rebase origin main
+          git push origin HEAD:main
