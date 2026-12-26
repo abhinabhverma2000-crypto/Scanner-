@@ -1,4 +1,4 @@
 574 trades of book t5b_pro (state t5b), round 5
 sample trade keys: ['book', 'checked_ms', 'coin', 'entry', 'exit_ms', 'fees', 'first', 'hit', 'id', 'legs', 'opened_ms', 'pnl', 'reason', 'rem', 'side', 'signal_ms', 'size', 'sl', 'sl0', 'tf', 'tps']
 fetched candles for 78 coin/timeframe pairs
-wrote paper_status/trades_5min_0.7.pdf 3138 KB; paper_status/trades_5min_0.7.csv
+wrote paper_status/trades_5min_0.7.pdf 2479 KB; paper_status/trades_5min_0.7.csv
