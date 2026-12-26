@@ -36,12 +36,19 @@ def fetch(coin, tf, start_ms, end_ms):
     return sorted(raw, key=lambda r: int(r["t"]))
 
 
+def exit_px(tr):
+    if "exit" in tr:
+        return tr["exit"]
+    legs = tr.get("legs") or []
+    return legs[-1].get("fill") if legs and "exit_ms" in tr else None
+
+
 def draw(ax, tr, candles, now_ms):
     tf = tr["tf"]
     step = TF_MS[tf]
     t0 = tr["opened_ms"]
     t1 = tr.get("exit_ms", now_ms)
-    lo_ms, hi_ms = t0 - 45 * step, max(t1 + 15 * step, t0 + 40 * step)
+    lo_ms, hi_ms = t0 - 25 * step, max(t1 + 20 * step, t0 + 30 * step)
     cs = [c for c in candles if lo_ms <= int(c["t"]) <= hi_ms]
     long_ = tr["side"] == "LONG"
     entry, sl, tp = tr["entry"], tr["sl0"], tr["tps"][0]
@@ -52,15 +59,18 @@ def draw(ax, tr, candles, now_ms):
         ax.vlines(x + step / 120000.0, l, h, color=col, linewidth=0.6)
         ax.add_patch(Rectangle((x + step / 600000.0, min(o, cl)), step / 60000.0 * 0.7, max(abs(cl - o), entry * 1e-6), color=col, linewidth=0))
     xs, xe = t0 / 60000.0, t1 / 60000.0
+    xl, xr = lo_ms / 60000.0, hi_ms / 60000.0
+    for lvl, colr in ((tp, GREEN), (sl, RED), (entry, GREY)):
+        ax.hlines(lvl, xl, xr, colors=colr, linestyles=":", linewidth=0.5, alpha=0.6)
     ax.hlines(tp, xs, xe, colors=GREEN, linestyles="--", linewidth=1.0)
     ax.hlines(sl, xs, xe, colors=RED, linestyles="--", linewidth=1.0)
     ax.hlines(entry, xs, xe, colors=GREY, linestyles="-", linewidth=0.8)
     ax.text(xe, tp, " TP", color=GREEN, fontsize=6, va="center")
     ax.text(xe, sl, " SL", color=RED, fontsize=6, va="center")
     ax.plot([xs], [entry], marker="^" if long_ else "v", color="#2563eb", markersize=6, zorder=5)
-    if "exit" in tr:
+    if exit_px(tr) is not None:
         ok = tr.get("pnl", 0) > 0
-        ax.plot([xe], [tr["exit"]], marker="o", color=GREEN if ok else RED, markeredgecolor="black", markersize=5, zorder=5)
+        ax.plot([xe], [exit_px(tr)], marker="o", color=GREEN if ok else RED, markeredgecolor="black", markersize=5, zorder=5)
     ys = [tp, sl, entry] + [float(c["h"]) for c in cs] + [float(c["l"]) for c in cs]
     pad = (max(ys) - min(ys)) * 0.06 or entry * 0.001
     ax.set_ylim(min(ys) - pad, max(ys) + pad)
@@ -104,7 +114,7 @@ def main(path="paper.json", key="t5b", book="t5b_pro", out="paper_status/trades_
         w.writerow(["no", "opened_IST", "closed_IST", "coin", "side", "tf", "entry", "SL", "TP", "exit", "result", "pnl_usd", "held_min"])
         for i, t in enumerate(trades, 1):
             w.writerow([i, ist(t["opened_ms"]), ist(t["exit_ms"]) if "exit_ms" in t else "OPEN", t["coin"], t["side"], t["tf"],
-                        px(t["entry"]), px(t["sl0"]), px(t["tps"][0]), px(t["exit"]) if "exit" in t else "",
+                        px(t["entry"]), px(t["sl0"]), px(t["tps"][0]), px(exit_px(t)) if exit_px(t) is not None else "",
                         t.get("reason", "OPEN"), f"{t['pnl']:.2f}" if "pnl" in t else "", round((t.get("exit_ms", now_ms) - t["opened_ms"]) / 60000)])
 
     PER, COLS, ROWS = 6, 2, 3
