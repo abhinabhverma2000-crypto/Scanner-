@@ -34,8 +34,18 @@ BOOK_TEXT = {
 # --------------------------------------------------------------------------- #
 # state
 # --------------------------------------------------------------------------- #
+def invert_on() -> bool:
+    """A file named invert_signals.txt in the repo = every test round that STARTS from now on trades each signal the opposite way
+    (LONG signal -> SHORT trade and the other way round; stop and targets mirrored around the entry). Rounds already running are not touched."""
+    import os
+    return os.path.exists("invert_signals.txt")
+
+
+INVERT_NOTE = "INVERTED TEST: every signal is traded the opposite way (LONG signal -> SHORT trade, SHORT signal -> LONG trade; stop and targets mirrored around the entry)"
+
+
 def new_state(capital: float, size: float, hours: float, fee_pct: float, slip_pct: float, now_ms: int) -> dict:
-    return {"version": 2, "books": list(BOOKS), "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
+    return {"version": 2, "invert": invert_on(), "books": list(BOOKS), "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
             "capital": capital, "size": size, "fee_pct": fee_pct, "slip_pct": slip_pct,
             "open": [], "closed": [], "finalized": False, "next_id": 1}
 
@@ -92,26 +102,30 @@ def open_trades(st: dict, signals: list, hl_ctx: dict, now_ms: int) -> list[str]
         coin = r.symbol.split("/")[0]
         c = hl_ctx.get(coin)
         price = c.mark_price if c is not None else r.price      # current price, not the old candle close
+        side, r_stop, r_tp = r.side, r.stop, r.tp_mid
+        if st.get("invert"):                                      # trade the opposite way, levels mirrored around the price
+            side = "SHORT" if side == "LONG" else "LONG"
+            r_stop, r_tp = 2 * price - r_stop, 2 * price - r_tp
         opened = []
         for book in BOOKS:
             if any(t["book"] == book and t["coin"] == coin for t in st["open"]):
                 continue                                          # one open trade per coin per book
             if _book_free(st, book) < st["size"]:
                 continue                                          # this book's fake fund is fully used
-            sl, tp = levels(book, r.side, price, r.stop, r.tp_mid)
-            ok = (sl < price < tp) if r.side == "LONG" else (tp < price < sl)
+            sl, tp = levels(book, side, price, r_stop, r_tp)
+            ok = (sl < price < tp) if side == "LONG" else (tp < price < sl)
             if not ok:                                            # price already moved past a level
                 continue
-            d = _d(r.side)
+            d = _d(side)
             fill = price * (1 + d * st["slip_pct"] / 100)
             st["open"].append({"id": st["next_id"], "book": book, "coin": coin, "tf": r.timeframe,
-                               "side": r.side, "entry": fill, "sl": sl, "tp": tp, "size": st["size"],
+                               "side": side, "entry": fill, "sl": sl, "tp": tp, "size": st["size"],
                                "opened_ms": now_ms, "checked_ms": now_ms, "first": True,
                                "pattern": (r.patterns or "").split(" (")[0]})
             st["next_id"] += 1
             opened.append(book)
         if opened:
-            lines.append(f"OPEN  {r.side} {coin} {r.timeframe} @ {price:g}  [{', '.join(opened)}]")
+            lines.append(f"OPEN  {side} {coin} {r.timeframe} @ {price:g}  [{', '.join(opened)}]" + ("  (inverted signal)" if st.get("invert") else ""))
     return lines
 
 
@@ -220,9 +234,12 @@ def book_stats(st: dict, book: str, hl_ctx: Optional[dict] = None) -> dict:
 
 def report(st: dict, hl_ctx: Optional[dict] = None, final: bool = False) -> str:
     head = "PAPER TRADING - FINAL RESULT" if final else "PAPER TRADING - SO FAR"
+    if st.get("invert"):
+        head = head.replace("PAPER TRADING", "PAPER TRADING [INVERTED]", 1)
     out = [f"📒 {head}",
            f"Window: {_t(st['start_ms'])} → {_t(st['end_ms'])} IST | fund ${st['capital']:g} per book, ${st['size']:g} per trade",
-           ""]
+           INVERT_NOTE if st.get("invert") else ""]
+    out.append("")
     for b in BOOKS:
         s = book_stats(st, b, hl_ctx)
         wr = f"{s['wins'] / s['n'] * 100:.0f}%" if s["n"] else "-"

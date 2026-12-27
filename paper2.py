@@ -29,7 +29,7 @@ TEXT = ("TP1 0.6R sell 30% | TP2 1.1R sell 30% + stop to entry | TP3 2.0R stop t
 
 
 def new_state(capital: float, size: float, hours: float, fee_pct: float, slip_pct: float, now_ms: int) -> dict:
-    return {"version": 1, "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
+    return {"version": 1, "invert": P.invert_on(), "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
             "capital": capital, "size": size, "fee_pct": fee_pct, "slip_pct": slip_pct,
             "open": [], "closed": [], "finalized": False, "next_id": 1}
 
@@ -79,19 +79,23 @@ def open_trades(sc: dict, signals: list, hl_ctx: dict, now_ms: int) -> list[str]
             continue
         if _free(sc) < sc["size"]:
             continue
-        d = P._d(r.side)
-        risk = abs(price - r.stop)
-        ok = (r.stop < price) if r.side == "LONG" else (r.stop > price)
+        side, stop = r.side, r.stop
+        if sc.get("invert"):                                       # trade the opposite way, stop mirrored around the price
+            side = "SHORT" if side == "LONG" else "LONG"
+            stop = 2 * price - stop
+        d = P._d(side)
+        risk = abs(price - stop)
+        ok = (stop < price) if side == "LONG" else (stop > price)
         if not ok or risk <= 0:
             continue
         fill = price * (1 + d * sc["slip_pct"] / 100)
         tps = [price + d * m * risk for m in MULTS]
-        sc["open"].append({"id": sc["next_id"], "book": "scale", "coin": coin, "tf": r.timeframe, "side": r.side,
-                           "entry": fill, "sl0": r.stop, "sl": r.stop, "tps": tps, "hit": [0, 0, 0, 0], "rem": 1.0,
+        sc["open"].append({"id": sc["next_id"], "book": "scale", "coin": coin, "tf": r.timeframe, "side": side,
+                           "entry": fill, "sl0": stop, "sl": stop, "tps": tps, "hit": [0, 0, 0, 0], "rem": 1.0,
                            "legs": [], "size": sc["size"], "opened_ms": now_ms, "checked_ms": now_ms, "first": True,
                            "pattern": (r.patterns or "").split(" (")[0]})
         sc["next_id"] += 1
-        lines.append(f"OPEN  {r.side} {coin} {r.timeframe} @ {price:g}  SL {r.stop:g} ({risk / price * 100:.2f}%) "
+        lines.append(f"OPEN  {side} {coin} {r.timeframe} @ {price:g}  SL {stop:g} ({risk / price * 100:.2f}%) "
                      f"TP1 {tps[0]:g} TP4 {tps[3]:g}")
     return lines
 
@@ -194,6 +198,8 @@ def report(sc: dict, hl_ctx: Optional[dict] = None, final: bool = False) -> str:
     gl = -sum(t["pnl"] for t in cl if t["pnl"] <= 0)
     pf = f"{gw / gl:.2f}" if gl > 0 else "-"
     head = "SCALE-OUT PAPER TEST - FINAL RESULT" if final else "SCALE-OUT PAPER TEST - SO FAR"
+    if sc.get("invert"):
+        head = head.replace("SCALE-OUT", "SCALE-OUT [INVERTED]", 1)
     out = [f"📒 {head}",
            f"Window: {P._t(sc['start_ms'])} → {P._t(sc['end_ms'])} IST | fund ${sc['capital']:g}, ${sc['size']:g} per trade",
            TEXT, "",

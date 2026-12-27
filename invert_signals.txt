@@ -1,0 +1,1 @@
+Every test round that starts after this file was added trades each signal the opposite way (LONG signal -> SHORT trade and back). Delete this file to switch back for rounds that start later.
