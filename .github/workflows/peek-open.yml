@@ -22,4 +22,4 @@ jobs:
             paper.json
           key: scan-state-none
           restore-keys: scan-state-
-      - run: python peek_open.py paper.json smc15 smc15b
+      - run: python peek_open.py bigtime paper.json
