@@ -1,0 +1,1 @@
+Every test round that starts after this file was added closes the whole trade at a 1:1 target (target as far from the entry as the stop). Delete this file to switch back for rounds that start later.

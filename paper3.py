@@ -137,7 +137,7 @@ SIGNAL_TEXT = "RSI(4)>EMA13 + MACD(5,12,6) + UT-Bot(ATR7); SL 1 ATR, TP1-6 = 0.6
 
 
 def new_state(capital, size, hours, fee_pct, slip_pct, now_ms, books=None, name=None, signal_text=None) -> dict:
-    return {"version": 2, "invert": P.invert_on(), "books": list(books or BOOKS), "name": name or NAME, "signal_text": signal_text or SIGNAL_TEXT, "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
+    return {"version": 2, "invert": P.invert_on(), "rr11": P.rr11_on(), "books": list(books or BOOKS), "name": name or NAME, "signal_text": signal_text or SIGNAL_TEXT, "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
             "capital": capital, "size": size, "fee_pct": fee_pct, "slip_pct": slip_pct,
             "open": [], "closed": [], "finalized": False, "next_id": 1}
 
@@ -188,6 +188,8 @@ def open_trades(st, signals: list, hl_ctx: dict, now_ms: int) -> list[str]:
         if st.get("invert"):                             # trade the opposite way, stop and targets mirrored around the entry price
             s = dict(s, side=("SHORT" if s["side"] == "LONG" else "LONG"), sl=2 * price - s["sl"], tps=[2 * price - x for x in s["tps"]])
         d = P._d(s["side"])
+        if st.get("rr11"):                               # 1:1 target: as far from the entry price as the stop; whole trade closes there
+            s = dict(s, tps=[price + d * abs(price - s["sl"])])
         if not ((s["sl"] < price < s["tps"][0]) if d == 1 else (s["tps"][0] < price < s["sl"])):
             continue                                     # price already past the stop or TP1
         opened = []
@@ -198,8 +200,8 @@ def open_trades(st, signals: list, hl_ctx: dict, now_ms: int) -> list[str]:
                 continue
             if _free(st, book) < st["size"]:
                 continue
-            n = len(CONF[book]["sells"])
-            st["open"].append({"id": st["next_id"], "book": book, "coin": coin, "tf": s["tf"], "side": s["side"],
+            n = 1 if st.get("rr11") else len(CONF[book]["sells"])
+            st["open"].append({"rr11": bool(st.get("rr11")), "id": st["next_id"], "book": book, "coin": coin, "tf": s["tf"], "side": s["side"],
                                "entry": price * (1 + d * st["slip_pct"] / 100), "sl0": s["sl"], "sl": s["sl"],
                                "tps": s["tps"][:n], "hit": [0] * n, "rem": 1.0, "legs": [], "size": st["size"],
                                "opened_ms": open_ms, "checked_ms": open_ms, "first": True, "signal_ms": s["bar_ts"]})
@@ -224,12 +226,12 @@ def _on_tp(st, tr, k, ms, events):
     conf = CONF[tr["book"]]
     tr["hit"][k] = 1
     d = P._d(tr["side"])
-    frac = min(conf["sells"][k], tr["rem"])
+    frac = tr["rem"] if tr.get("rr11") else min(conf["sells"][k], tr["rem"])
     note = "stop trails"
     if frac > 0:
         _leg(st, tr, frac, tr["tps"][k], f"TP{k + 1}", ms)
         note = f"sold {frac * 100:.0f}% {tr['legs'][-1]['pnl']:+.2f}$"
-    rule = conf["stops"].get(k)
+    rule = None if tr.get("rr11") else conf["stops"].get(k)
     if rule:
         new = _new_stop(tr, rule)
         if (new - tr["sl"]) * d > 0:
@@ -309,10 +311,14 @@ def report(st, hl_ctx: Optional[dict] = None, final=False) -> str:
     head = f"{nm} PAPER TEST - FINAL RESULT" if final else f"{nm} PAPER TEST - SO FAR"
     if st.get("invert"):
         head = head.replace(" PAPER TEST", " [INVERTED] PAPER TEST", 1)
+    if st.get("rr11"):
+        head = head.replace(" PAPER TEST", " [1:1] PAPER TEST", 1)
     out = [f"📒 {head}", f"Window: {P._t(st['start_ms'])} → {P._t(st['end_ms'])} IST | fund ${st['capital']:g} per book, ${st['size']:g} per trade",
            f"Signal: {st.get('signal_text', SIGNAL_TEXT)}", ""]
     if st.get("invert"):
         out.insert(3, P.INVERT_NOTE)
+    if st.get("rr11"):
+        out.insert(3, P.RR11_NOTE)
     for b in st.get("books", BOOKS):
         cl = [t for t in st["closed"] if t["book"] == b]
         op = [t for t in st["open"] if t["book"] == b]
@@ -329,7 +335,7 @@ def report(st, hl_ctx: Optional[dict] = None, final=False) -> str:
                 if c is not None:
                     unreal += t["rem"] * t["size"] / t["entry"] * (c.mark_price - t["entry"]) * P._d(t["side"])
         allt = cl + op
-        n = len(CONF[b]["sells"])
+        n = 1 if st.get("rr11") else len(CONF[b]["sells"])
         hits = [sum(1 for t in allt if len(t["hit"]) > k and t["hit"][k]) for k in range(n)]
         reasons = defaultdict(int)
         for t in cl:

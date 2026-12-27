@@ -41,11 +41,19 @@ def invert_on() -> bool:
     return os.path.exists("invert_signals.txt")
 
 
+def rr11_on() -> bool:
+    """A file named one_to_one.txt in the repo = every test round that STARTS from now on closes the whole trade at a 1:1 target
+    (target as far from the entry as the stop). Rounds already running are not touched."""
+    import os
+    return os.path.exists("one_to_one.txt")
+
+
+RR11_NOTE = "1:1 TARGET: every book closes the whole trade at a target as far from the entry as its stop (books that only differed by target are now the same)"
 INVERT_NOTE = "INVERTED TEST: every signal is traded the opposite way (LONG signal -> SHORT trade, SHORT signal -> LONG trade; stop and targets mirrored around the entry)"
 
 
 def new_state(capital: float, size: float, hours: float, fee_pct: float, slip_pct: float, now_ms: int) -> dict:
-    return {"version": 2, "invert": invert_on(), "books": list(BOOKS), "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
+    return {"version": 2, "invert": invert_on(), "rr11": rr11_on(), "books": list(BOOKS), "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
             "capital": capital, "size": size, "fee_pct": fee_pct, "slip_pct": slip_pct,
             "open": [], "closed": [], "finalized": False, "next_id": 1}
 
@@ -113,6 +121,8 @@ def open_trades(st: dict, signals: list, hl_ctx: dict, now_ms: int) -> list[str]
             if _book_free(st, book) < st["size"]:
                 continue                                          # this book's fake fund is fully used
             sl, tp = levels(book, side, price, r_stop, r_tp)
+            if st.get("rr11"):
+                tp = price + _d(side) * abs(price - sl)               # 1:1 target
             ok = (sl < price < tp) if side == "LONG" else (tp < price < sl)
             if not ok:                                            # price already moved past a level
                 continue
@@ -236,9 +246,13 @@ def report(st: dict, hl_ctx: Optional[dict] = None, final: bool = False) -> str:
     head = "PAPER TRADING - FINAL RESULT" if final else "PAPER TRADING - SO FAR"
     if st.get("invert"):
         head = head.replace("PAPER TRADING", "PAPER TRADING [INVERTED]", 1)
+    if st.get("rr11"):
+        head = head.replace("PAPER TRADING", "PAPER TRADING [1:1]", 1)
     out = [f"📒 {head}",
            f"Window: {_t(st['start_ms'])} → {_t(st['end_ms'])} IST | fund ${st['capital']:g} per book, ${st['size']:g} per trade",
            INVERT_NOTE if st.get("invert") else ""]
+    if st.get("rr11"):
+        out.append(RR11_NOTE)
     out.append("")
     for b in BOOKS:
         s = book_stats(st, b, hl_ctx)

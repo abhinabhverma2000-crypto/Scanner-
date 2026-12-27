@@ -29,7 +29,7 @@ TEXT = ("TP1 0.6R sell 30% | TP2 1.1R sell 30% + stop to entry | TP3 2.0R stop t
 
 
 def new_state(capital: float, size: float, hours: float, fee_pct: float, slip_pct: float, now_ms: int) -> dict:
-    return {"version": 1, "invert": P.invert_on(), "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
+    return {"version": 1, "invert": P.invert_on(), "rr11": P.rr11_on(), "start_ms": now_ms, "end_ms": int(now_ms + hours * 3600_000),
             "capital": capital, "size": size, "fee_pct": fee_pct, "slip_pct": slip_pct,
             "open": [], "closed": [], "finalized": False, "next_id": 1}
 
@@ -90,19 +90,25 @@ def open_trades(sc: dict, signals: list, hl_ctx: dict, now_ms: int) -> list[str]
             continue
         fill = price * (1 + d * sc["slip_pct"] / 100)
         tps = [price + d * m * risk for m in MULTS]
+        if sc.get("rr11"):
+            tps = [price + d * risk]                                  # 1:1 target, whole trade closes there
         sc["open"].append({"id": sc["next_id"], "book": "scale", "coin": coin, "tf": r.timeframe, "side": side,
-                           "entry": fill, "sl0": stop, "sl": stop, "tps": tps, "hit": [0, 0, 0, 0], "rem": 1.0,
+                           "entry": fill, "sl0": stop, "sl": stop, "tps": tps, "hit": [0] * len(tps), "rr11": bool(sc.get("rr11")), "rem": 1.0,
                            "legs": [], "size": sc["size"], "opened_ms": now_ms, "checked_ms": now_ms, "first": True,
                            "pattern": (r.patterns or "").split(" (")[0]})
         sc["next_id"] += 1
         lines.append(f"OPEN  {side} {coin} {r.timeframe} @ {price:g}  SL {stop:g} ({risk / price * 100:.2f}%) "
-                     f"TP1 {tps[0]:g} TP4 {tps[3]:g}")
+                     f"TP1 {tps[0]:g} TP4 {tps[-1]:g}")
     return lines
 
 
 def _on_tp(sc: dict, tr: dict, k: int, ms: int, events: list) -> None:
     tr["hit"][k] = 1
     d = P._d(tr["side"])
+    if tr.get("rr11"):
+        _leg(sc, tr, tr["rem"], tr["tps"][0], "TP1", ms)
+        events.append(f"TP1 {tr['side']} {tr['coin']} {tr['tf']} [1:1 target, whole trade closed]")
+        return
     if SELL[k] > 0:
         _leg(sc, tr, min(SELL[k], tr["rem"]), tr["tps"][k], f"TP{k + 1}", ms)
     new_sl = {1: tr["entry"], 2: tr["tps"][0], 3: tr["tps"][1]}.get(k)
@@ -152,13 +158,19 @@ def update_open(sc: dict, now_ms: int, delay: float = 0.6) -> list[str]:
                     events.append(_fmt(_finish(sc, tr, why, t)))
                     done = True
                     break
-                for k in range(4):
+                for k in range(len(tr["tps"])):
                     if tr["hit"][k]:
                         continue
                     reached = (hi >= tr["tps"][k]) if long_ else (lo <= tr["tps"][k])
                     if not reached:
                         break
                     _on_tp(sc, tr, k, t, events)
+                    if tr.get("rr11"):
+                        events.append(_fmt(_finish(sc, tr, "TP1", t)))
+                        done = True
+                        break
+                if done:
+                    break
             if not done:
                 tr["checked_ms"] = now_ms
                 if seen_any:
@@ -190,7 +202,7 @@ def report(sc: dict, hl_ctx: Optional[dict] = None, final: bool = False) -> str:
                 d = P._d(t["side"])
                 unreal += t["rem"] * t["size"] / t["entry"] * (c.mark_price - t["entry"]) * d
     allt = cl + op
-    hits = [sum(1 for t in allt if t["hit"][k]) for k in range(4)]
+    hits = [sum(1 for t in allt if len(t["hit"]) > k and t["hit"][k]) for k in range(4)]
     reasons = defaultdict(int)
     for t in cl:
         reasons[t["reason"]] += 1
@@ -200,6 +212,8 @@ def report(sc: dict, hl_ctx: Optional[dict] = None, final: bool = False) -> str:
     head = "SCALE-OUT PAPER TEST - FINAL RESULT" if final else "SCALE-OUT PAPER TEST - SO FAR"
     if sc.get("invert"):
         head = head.replace("SCALE-OUT", "SCALE-OUT [INVERTED]", 1)
+    if sc.get("rr11"):
+        head = head.replace("SCALE-OUT", "SCALE-OUT [1:1]", 1)
     out = [f"📒 {head}",
            f"Window: {P._t(sc['start_ms'])} → {P._t(sc['end_ms'])} IST | fund ${sc['capital']:g}, ${sc['size']:g} per trade",
            TEXT, "",
