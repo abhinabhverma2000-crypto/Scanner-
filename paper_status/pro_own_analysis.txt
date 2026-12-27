@@ -1,96 +1,89 @@
-pro_own: 85 trades | reached TP1: 46 | still open and not yet at TP1: 13 | decided 72 -> TP1 rate 64% of decided trades
+pro_own: 75 trades | reached TP1: 39 | still open and not yet at TP1: 10 | decided 65 -> TP1 rate 60% of decided trades
 
 -- timeframe
-   30m                trades   8 | reached TP1   1 | decided   8 | TP1 rate  12%
-   1h                 trades  24 | reached TP1  13 | decided  17 | TP1 rate  76%
-   2h                 trades  42 | reached TP1  32 | decided  41 | TP1 rate  78%
-   4h                 trades  11 | reached TP1   0 | decided   6 | TP1 rate   0%
+   30m                trades  15 | reached TP1   8 | decided  14 | TP1 rate  57%
+   1h                 trades  36 | reached TP1  19 | decided  35 | TP1 rate  54%
+   2h                 trades  12 | reached TP1   6 | decided   8 | TP1 rate  75%
+   4h                 trades  12 | reached TP1   6 | decided   8 | TP1 rate  75%
 
 -- side
-   LONG               trades  51 | reached TP1  33 | decided  48 | TP1 rate  69%
-   SHORT              trades  34 | reached TP1  13 | decided  24 | TP1 rate  54%
+   LONG               trades  33 | reached TP1  13 | decided  31 | TP1 rate  42%
+   SHORT              trades  42 | reached TP1  26 | decided  34 | TP1 rate  76%
 
 -- stop distance (% of price)
-   <0.5%              trades   4 | reached TP1   1 | decided   4 | TP1 rate  25%
-   0.5-1%             trades   7 | reached TP1   3 | decided   7 | TP1 rate  43%
-   1-2%               trades  47 | reached TP1  28 | decided  41 | TP1 rate  68%
-   2-4%               trades  25 | reached TP1  13 | decided  18 | TP1 rate  72%
-   >4%                trades   2 | reached TP1   1 | decided   2 | TP1 rate  50%
+   <0.5%              trades  14 | reached TP1   5 | decided  14 | TP1 rate  36%
+   0.5-1%             trades  20 | reached TP1  12 | decided  19 | TP1 rate  63%
+   1-2%               trades  20 | reached TP1  12 | decided  19 | TP1 rate  63%
+   2-4%               trades  17 | reached TP1   9 | decided  11 | TP1 rate  82%
+   >4%                trades   4 | reached TP1   1 | decided   2 | TP1 rate  50%
 
 -- RSI(4) at signal
-   <30                trades  15 | reached TP1   4 | decided  10 | TP1 rate  40%
-   30-50              trades  20 | reached TP1  10 | decided  15 | TP1 rate  67%
-   50-70              trades  29 | reached TP1  16 | decided  26 | TP1 rate  62%
-   >70                trades  21 | reached TP1  16 | decided  21 | TP1 rate  76%
+   <30                trades   5 | reached TP1   4 | decided   5 | TP1 rate  80%
+   30-50              trades  36 | reached TP1  21 | decided  28 | TP1 rate  75%
+   50-70              trades  19 | reached TP1   8 | decided  18 | TP1 rate  44%
+   >70                trades  15 | reached TP1   6 | decided  14 | TP1 rate  43%
 
 -- with the EMA200 trend?
-   against trend      trades  38 | reached TP1  16 | decided  27 | TP1 rate  59%
-   with trend         trades  47 | reached TP1  30 | decided  45 | TP1 rate  67%
+   against trend      trades  30 | reached TP1  19 | decided  25 | TP1 rate  76%
+   with trend         trades  45 | reached TP1  20 | decided  40 | TP1 rate  50%
 
 -- volume vs last 20 candles
-   <0.7x              trades  42 | reached TP1  24 | decided  34 | TP1 rate  71%
-   0.7-1.3x           trades  22 | reached TP1  11 | decided  20 | TP1 rate  55%
-   1.3-2x             trades  13 | reached TP1   6 | decided  11 | TP1 rate  55%
-   >2x                trades   8 | reached TP1   5 | decided   7 | TP1 rate  71%
+   <0.7x              trades  42 | reached TP1  19 | decided  35 | TP1 rate  54%
+   0.7-1.3x           trades  18 | reached TP1  11 | decided  15 | TP1 rate  73%
+   1.3-2x             trades   9 | reached TP1   7 | decided   9 | TP1 rate  78%
+   >2x                trades   6 | reached TP1   2 | decided   6 | TP1 rate  33%
 
 -- script probability
-   <55%               trades   5 | reached TP1   3 | decided   3 | TP1 rate 100%
-   55-62%             trades  49 | reached TP1  28 | decided  42 | TP1 rate  67%
-   62-70%             trades  22 | reached TP1  10 | decided  19 | TP1 rate  53%
-   >=70%              trades   9 | reached TP1   5 | decided   8 | TP1 rate  62%
+   <55%               trades   5 | reached TP1   4 | decided   5 | TP1 rate  80%
+   55-62%             trades  51 | reached TP1  23 | decided  41 | TP1 rate  56%
+   62-70%             trades   9 | reached TP1   5 | decided   9 | TP1 rate  56%
+   >=70%              trades  10 | reached TP1   7 | decided  10 | TP1 rate  70%
 
 -- time of day IST
-   00-06              trades  10 | reached TP1   6 | decided   9 | TP1 rate  67%
-   06-12              trades  15 | reached TP1   2 | decided   6 | TP1 rate  33%
-   12-18              trades  35 | reached TP1  26 | decided  34 | TP1 rate  76%
-   18-24              trades  25 | reached TP1  12 | decided  23 | TP1 rate  52%
+   00-06              trades  12 | reached TP1   5 | decided   9 | TP1 rate  56%
+   06-12              trades   6 | reached TP1   2 | decided   2 | TP1 rate 100%
+   12-18              trades  46 | reached TP1  24 | decided  43 | TP1 rate  56%
+   18-24              trades  11 | reached TP1   8 | decided  11 | TP1 rate  73%
 
 -- the trades that reached TP1 (best first)
-   LONG  XMR      1h   reached TP4 | open | stop 1.52% | RSI4 70 | with trend | prob 55%
-   LONG  CC       2h   reached TP4 | open | stop 1.75% | RSI4 77 | with trend | prob 79%
-   LONG  BCH      2h   reached TP3 | closed | stop 1.29% | RSI4 68 | with trend | prob 61%
-   LONG  XRP      1h   reached TP3 | closed | stop 0.61% | RSI4 75 | with trend | prob 63%
-   LONG  AAVE     2h   reached TP3 | closed | stop 1.93% | RSI4 78 | with trend | prob 64%
-   LONG  ETH      2h   reached TP3 | closed | stop 1.45% | RSI4 66 | with trend | prob 63%
-   LONG  RUNE     2h   reached TP3 | closed | stop 1.24% | RSI4 73 | with trend | prob 58%
-   SHORT kPEPE    1h   reached TP3 | closed | stop 1.53% | RSI4 45 | against trend | prob 70%
-   SHORT CRV      30m  reached TP3 | closed | stop 0.94% | RSI4 40 | against trend | prob 55%
-   LONG  TAO      2h   reached TP3 | closed | stop 1.49% | RSI4 86 | with trend | prob 90%
-   SHORT ONDO     2h   reached TP3 | open | stop 2.05% | RSI4 36 | with trend | prob 61%
-   SHORT XRP      1h   reached TP3 | open | stop 1.41% | RSI4 37 | against trend | prob 56%
-   LONG  FARTCOIN 2h   reached TP2 | closed | stop 2.14% | RSI4 68 | with trend | prob 62%
-   LONG  kSHIB    2h   reached TP2 | closed | stop 1.11% | RSI4 69 | with trend | prob 62%
-   LONG  PYTH     2h   reached TP2 | closed | stop 1.32% | RSI4 60 | against trend | prob 58%
-   LONG  JUP      2h   reached TP2 | closed | stop 2.10% | RSI4 71 | with trend | prob 63%
-   LONG  DOGE     2h   reached TP2 | closed | stop 1.39% | RSI4 65 | with trend | prob 61%
-   LONG  SUI      2h   reached TP2 | closed | stop 1.42% | RSI4 71 | with trend | prob 63%
-   LONG  SEI      2h   reached TP2 | closed | stop 1.52% | RSI4 63 | with trend | prob 60%
-   SHORT HYPE     1h   reached TP2 | closed | stop 1.00% | RSI4 24 | against trend | prob 57%
-   SHORT ZEC      1h   reached TP2 | closed | stop 3.00% | RSI4 29 | against trend | prob 61%
-   SHORT ICP      1h   reached TP2 | closed | stop 1.42% | RSI4 31 | against trend | prob 58%
-   LONG  kFLOKI   2h   reached TP2 | closed | stop 1.49% | RSI4 62 | with trend | prob 60%
-   LONG  BTC      2h   reached TP2 | closed | stop 1.49% | RSI4 71 | with trend | prob 62%
-   LONG  BNB      2h   reached TP2 | closed | stop 1.23% | RSI4 74 | with trend | prob 61%
-   LONG  SKY      2h   reached TP2 | closed | stop 2.32% | RSI4 49 | against trend | prob 55%
-   LONG  FIL      2h   reached TP2 | closed | stop 1.42% | RSI4 59 | with trend | prob 60%
-   LONG  LIT      1h   reached TP2 | closed | stop 2.94% | RSI4 93 | with trend | prob 71%
-   SHORT ETHFI    2h   reached TP2 | open | stop 2.90% | RSI4 43 | with trend | prob 58%
-   SHORT STRK     1h   reached TP2 | open | stop 3.06% | RSI4 29 | against trend | prob 60%
-   LONG  INIT     1h   reached TP2 | open | stop 5.53% | RSI4 69 | with trend | prob 57%
-   SHORT SOL      2h   reached TP2 | open | stop 1.58% | RSI4 30 | against trend | prob 61%
-   LONG  PUMP     1h   reached TP2 | open | stop 1.60% | RSI4 67 | with trend | prob 58%
-   LONG  ADA      2h   reached TP1 | closed | stop 1.49% | RSI4 73 | with trend | prob 61%
-   LONG  ARB      2h   reached TP1 | closed | stop 2.77% | RSI4 75 | with trend | prob 62%
-   LONG  TAO      2h   reached TP1 | closed | stop 2.21% | RSI4 73 | with trend | prob 62%
-   LONG  LTC      2h   reached TP1 | closed | stop 1.28% | RSI4 59 | with trend | prob 62%
-   LONG  POL      2h   reached TP1 | closed | stop 1.28% | RSI4 59 | against trend | prob 62%
-   SHORT LIT      2h   reached TP1 | closed | stop 2.40% | RSI4 34 | against trend | prob 56%
-   SHORT FET      1h   reached TP1 | closed | stop 1.49% | RSI4 20 | with trend | prob 78%
-   LONG  FARTCOIN 2h   reached TP1 | closed | stop 2.83% | RSI4 69 | with trend | prob 60%
-   LONG  TIA      2h   reached TP1 | closed | stop 1.43% | RSI4 78 | with trend | prob 64%
-   LONG  PAXG     1h   reached TP1 | open | stop 0.06% | RSI4 90 | against trend | prob 66%
-   SHORT AAVE     2h   reached TP1 | open | stop 1.89% | RSI4 35 | against trend | prob 62%
-   LONG  RESOLV   2h   reached TP1 | open | stop 2.63% | RSI4 53 | against trend | prob 53%
-   LONG  NEAR     2h   reached TP1 | open | stop 1.65% | RSI4 66 | against trend | prob 59%
+   LONG  POLYX    1h   reached TP6 | closed | stop 0.80% | RSI4 51 | with trend | prob 50%
+   SHORT 0G       1h   reached TP5 | closed | stop 1.29% | RSI4 39 | against trend | prob 72%
+   LONG  TAO      2h   reached TP5 | closed | stop 2.03% | RSI4 71 | with trend | prob 64%
+   SHORT IMX      1h   reached TP5 | open | stop 1.25% | RSI4 32 | against trend | prob 59%
+   SHORT kPEPE    1h   reached TP5 | open | stop 0.48% | RSI4 32 | with trend | prob 63%
+   SHORT LIT      30m  reached TP4 | closed | stop 1.28% | RSI4 43 | against trend | prob 59%
+   SHORT kLUNC    1h   reached TP4 | closed | stop 0.72% | RSI4 25 | with trend | prob 76%
+   SHORT DOGE     1h   reached TP4 | open | stop 1.09% | RSI4 30 | against trend | prob 62%
+   SHORT HYPE     30m  reached TP4 | open | stop 0.48% | RSI4 38 | against trend | prob 54%
+   LONG  SUI      30m  reached TP4 | open | stop 0.65% | RSI4 71 | against trend | prob 56%
+   LONG  AVNT     1h   reached TP3 | closed | stop 0.20% | RSI4 57 | with trend | prob 59%
+   LONG  HYPE     30m  reached TP3 | closed | stop 0.75% | RSI4 80 | with trend | prob 78%
+   LONG  XPL      30m  reached TP3 | closed | stop 1.10% | RSI4 54 | against trend | prob 55%
+   LONG  PURR     1h   reached TP3 | closed | stop 0.77% | RSI4 59 | with trend | prob 61%
+   SHORT SUSHI    1h   reached TP3 | open | stop 1.38% | RSI4 51 | against trend | prob 56%
+   SHORT TNSR     1h   reached TP2 | closed | stop 0.86% | RSI4 18 | with trend | prob 79%
+   LONG  CRV      1h   reached TP2 | closed | stop 1.61% | RSI4 71 | with trend | prob 61%
+   LONG  ZEC      30m  reached TP2 | closed | stop 0.89% | RSI4 69 | with trend | prob 60%
+   LONG  BTC      30m  reached TP2 | closed | stop 0.34% | RSI4 73 | with trend | prob 77%
+   SHORT SYRUP    1h   reached TP2 | closed | stop 0.76% | RSI4 41 | against trend | prob 59%
+   SHORT TRB      1h   reached TP2 | closed | stop 0.74% | RSI4 39 | against trend | prob 60%
+   SHORT STRK     1h   reached TP2 | closed | stop 1.70% | RSI4 30 | against trend | prob 60%
+   SHORT XMR      2h   reached TP2 | open | stop 2.54% | RSI4 41 | against trend | prob 56%
+   LONG  ETH      1h   reached TP2 | open | stop 0.78% | RSI4 65 | with trend | prob 60%
+   SHORT FOGO     4h   reached TP2 | open | stop 6.00% | RSI4 44 | with trend | prob 55%
+   LONG  UNI      4h   reached TP2 | open | stop 1.90% | RSI4 67 | against trend | prob 58%
+   SHORT ADA      1h   reached TP2 | open | stop 1.00% | RSI4 40 | with trend | prob 59%
+   LONG  STRK     2h   reached TP2 | open | stop 2.02% | RSI4 85 | with trend | prob 88%
+   SHORT GMT      1h   reached TP1 | closed | stop 0.62% | RSI4 38 | against trend | prob 61%
+   SHORT HBAR     1h   reached TP1 | closed | stop 0.96% | RSI4 24 | with trend | prob 76%
+   SHORT CHIP     1h   reached TP1 | closed | stop 2.93% | RSI4 44 | against trend | prob 56%
+   SHORT LIT      30m  reached TP1 | closed | stop 1.05% | RSI4 48 | against trend | prob 54%
+   SHORT PUMP     2h   reached TP1 | open | stop 2.20% | RSI4 25 | against trend | prob 59%
+   SHORT NEAR     2h   reached TP1 | open | stop 1.76% | RSI4 40 | with trend | prob 61%
+   SHORT FARTCOIN 4h   reached TP1 | open | stop 3.02% | RSI4 39 | with trend | prob 58%
+   SHORT ATOM     4h   reached TP1 | open | stop 2.31% | RSI4 33 | with trend | prob 62%
+   SHORT AERO     4h   reached TP1 | open | stop 2.95% | RSI4 50 | against trend | prob 56%
+   SHORT FIL      4h   reached TP1 | open | stop 3.02% | RSI4 45 | with trend | prob 64%
+   SHORT XRP      2h   reached TP1 | open | stop 0.50% | RSI4 38 | against trend | prob 58%
 
 Note: a small sample - differences of a few trades are noise, not a rule.
