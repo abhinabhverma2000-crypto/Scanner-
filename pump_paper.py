@@ -32,7 +32,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 
 CAPITAL, SIZE = 1000.0, 10.0
 FEE_PCT, SLIP_PCT = 1.25, 1.0
-SL_PCT, TP_PCT, HOLD_MIN = 10.0, 30.0, 60
+SL_PCT, TP_PCT, HOLD_MIN = 10.0, 40.0, 60
 ROUND_HOURS = 24
 
 # mcap limits in SOL, volume in SOL (see the note above)
