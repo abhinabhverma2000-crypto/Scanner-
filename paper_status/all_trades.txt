@@ -1,509 +1,520 @@
 
 ===== CLOSED trades (times in IST) =====
 book  | side  coin tf | opened | held | entry -> SL (dist%) / TP (dist%) | exit | result | pnl$ | candle
-channel| LONG  TAO      5m  | 27 Dec 16:02 |    12m | 184.835 -> SL 184.078 (0.41%) / TP 185.482 (0.35%) | 185.426 TP | +0.32% | +0.11 | Hanging Man
-rr1    | LONG  TAO      5m  | 27 Dec 16:02 |    12m | 184.835 -> SL 184.078 (0.41%) / TP 185.482 (0.35%) | 185.426 TP | +0.32% | +0.11 | Hanging Man
-pct1   | LONG  TAO      5m  | 27 Dec 16:02 |    31m | 184.835 -> SL 183.856 (0.53%) / TP 185.704 (0.47%) | 185.648 TP | +0.44% | +0.17 | Hanging Man
-pct2   | LONG  TAO      5m  | 27 Dec 16:02 |    31m | 184.835 -> SL 183.856 (0.53%) / TP 185.704 (0.47%) | 185.648 TP | +0.44% | +0.17 | Hanging Man
-pct3   | LONG  TAO      5m  | 27 Dec 16:02 |    31m | 184.835 -> SL 183.856 (0.53%) / TP 185.704 (0.47%) | 185.648 TP | +0.44% | +0.17 | Hanging Man
-pct4   | LONG  TAO      5m  | 27 Dec 16:02 |    31m | 184.835 -> SL 183.856 (0.53%) / TP 185.704 (0.47%) | 185.648 TP | +0.44% | +0.17 | Hanging Man
-pct5   | LONG  TAO      5m  | 27 Dec 16:02 |    31m | 184.835 -> SL 183.856 (0.53%) / TP 185.704 (0.47%) | 185.648 TP | +0.44% | +0.17 | Hanging Man
-channel| SHORT STRK     5m  | 27 Dec 16:02 |    29m | 0.0636709 -> SL 0.0643744 (1.10%) / TP 0.0630056 (1.04%) | 0.0643937 SL | -1.14% | -0.61 | Hammer
-rr1    | SHORT STRK     5m  | 27 Dec 16:02 |    29m | 0.0636709 -> SL 0.0643744 (1.10%) / TP 0.0630056 (1.04%) | 0.0643937 SL | -1.14% | -0.61 | Hammer
-pct1   | SHORT STRK     5m  | 27 Dec 16:02 |     0m | 0.0636709 -> SL 0.0640084 (0.53%) / TP 0.0633715 (0.47%) | 0.0633906 TP | +0.44% | +0.18 | Hammer
-pct2   | SHORT STRK     5m  | 27 Dec 16:02 |     0m | 0.0636709 -> SL 0.0640084 (0.53%) / TP 0.0633715 (0.47%) | 0.0633906 TP | +0.44% | +0.18 | Hammer
-pct3   | SHORT STRK     5m  | 27 Dec 16:02 |     0m | 0.0636709 -> SL 0.0640084 (0.53%) / TP 0.0633715 (0.47%) | 0.0633906 TP | +0.44% | +0.18 | Hammer
-pct4   | SHORT STRK     5m  | 27 Dec 16:02 |     0m | 0.0636709 -> SL 0.0640084 (0.53%) / TP 0.0633715 (0.47%) | 0.0633906 TP | +0.44% | +0.18 | Hammer
-pct5   | SHORT STRK     5m  | 27 Dec 16:02 |     0m | 0.0636709 -> SL 0.0640084 (0.53%) / TP 0.0633715 (0.47%) | 0.0633906 TP | +0.44% | +0.18 | Hammer
-channel| LONG  PUMP     15m | 27 Dec 16:02 |     1m | 0.00314394 -> SL 0.00314079 (0.10%) / TP 0.00314521 (0.04%) | 0.00313985 SL | -0.13% | -0.11 | Hanging Man
-rr1    | LONG  PUMP     15m | 27 Dec 16:02 |     1m | 0.00314394 -> SL 0.00314079 (0.10%) / TP 0.00314521 (0.04%) | 0.00313985 SL | -0.13% | -0.11 | Hanging Man
-pct1   | LONG  PUMP     15m | 27 Dec 16:02 |    25m | 0.00314394 -> SL 0.00312729 (0.53%) / TP 0.00315871 (0.47%) | 0.00315777 TP | +0.44% | +0.17 | Hanging Man
-pct2   | LONG  PUMP     15m | 27 Dec 16:02 |    25m | 0.00314394 -> SL 0.00312729 (0.53%) / TP 0.00315871 (0.47%) | 0.00315777 TP | +0.44% | +0.17 | Hanging Man
-pct3   | LONG  PUMP     15m | 27 Dec 16:02 |    25m | 0.00314394 -> SL 0.00312729 (0.53%) / TP 0.00315871 (0.47%) | 0.00315777 TP | +0.44% | +0.17 | Hanging Man
-pct4   | LONG  PUMP     15m | 27 Dec 16:02 |    25m | 0.00314394 -> SL 0.00312729 (0.53%) / TP 0.00315871 (0.47%) | 0.00315777 TP | +0.44% | +0.17 | Hanging Man
-pct5   | LONG  PUMP     15m | 27 Dec 16:02 |    25m | 0.00314394 -> SL 0.00312729 (0.53%) / TP 0.00315871 (0.47%) | 0.00315777 TP | +0.44% | +0.17 | Hanging Man
-channel| LONG  ONDO     5m  | 27 Dec 16:02 |     0m | 0.154737 -> SL 0.154383 (0.23%) / TP 0.154999 (0.17%) | 0.154337 SL | -0.26% | -0.17 | Dark Cloud Cover
-rr1    | LONG  ONDO     5m  | 27 Dec 16:02 |     0m | 0.154737 -> SL 0.154383 (0.23%) / TP 0.154999 (0.17%) | 0.154337 SL | -0.26% | -0.17 | Dark Cloud Cover
-pct1   | LONG  ONDO     5m  | 27 Dec 16:02 |     0m | 0.154737 -> SL 0.153918 (0.53%) / TP 0.155464 (0.47%) | 0.153871 SL | -0.56% | -0.32 | Dark Cloud Cover
-pct2   | LONG  ONDO     5m  | 27 Dec 16:02 |     0m | 0.154737 -> SL 0.153918 (0.53%) / TP 0.155464 (0.47%) | 0.153871 SL | -0.56% | -0.32 | Dark Cloud Cover
-pct3   | LONG  ONDO     5m  | 27 Dec 16:02 |     0m | 0.154737 -> SL 0.153918 (0.53%) / TP 0.155464 (0.47%) | 0.153871 SL | -0.56% | -0.32 | Dark Cloud Cover
-pct4   | LONG  ONDO     5m  | 27 Dec 16:02 |     0m | 0.154737 -> SL 0.153918 (0.53%) / TP 0.155464 (0.47%) | 0.153871 SL | -0.56% | -0.32 | Dark Cloud Cover
-pct5   | LONG  ONDO     5m  | 27 Dec 16:02 |     0m | 0.154737 -> SL 0.153918 (0.53%) / TP 0.155464 (0.47%) | 0.153871 SL | -0.56% | -0.32 | Dark Cloud Cover
-channel| SHORT ME       5m  | 27 Dec 16:02 |    31m | 0.029911 -> SL 0.0300226 (0.37%) / TP 0.0298174 (0.31%) | 0.0298263 TP | +0.28% | +0.10 | Bullish Engulfing
-rr1    | SHORT ME       5m  | 27 Dec 16:02 |    31m | 0.029911 -> SL 0.0300226 (0.37%) / TP 0.0298174 (0.31%) | 0.0298263 TP | +0.28% | +0.10 | Bullish Engulfing
-pct1   | SHORT ME       5m  | 27 Dec 16:02 |    32m | 0.029911 -> SL 0.0300696 (0.53%) / TP 0.0297704 (0.47%) | 0.0297793 TP | +0.44% | +0.18 | Bullish Engulfing
-pct2   | SHORT ME       5m  | 27 Dec 16:02 |    32m | 0.029911 -> SL 0.0300696 (0.53%) / TP 0.0297704 (0.47%) | 0.0297793 TP | +0.44% | +0.18 | Bullish Engulfing
-pct3   | SHORT ME       5m  | 27 Dec 16:02 |    32m | 0.029911 -> SL 0.0300696 (0.53%) / TP 0.0297704 (0.47%) | 0.0297793 TP | +0.44% | +0.18 | Bullish Engulfing
-pct4   | SHORT ME       5m  | 27 Dec 16:02 |    32m | 0.029911 -> SL 0.0300696 (0.53%) / TP 0.0297704 (0.47%) | 0.0297793 TP | +0.44% | +0.18 | Bullish Engulfing
-pct5   | SHORT ME       5m  | 27 Dec 16:02 |    32m | 0.029911 -> SL 0.0300696 (0.53%) / TP 0.0297704 (0.47%) | 0.0297793 TP | +0.44% | +0.18 | Bullish Engulfing
-channel| LONG  ETHFI    5m  | 27 Dec 16:02 |     0m | 0.349075 -> SL 0.348864 (0.06%) / TP 0.349076 (0.00%) | 0.348759 SL | -0.09% | -0.09 | Bearish Engulfing
-rr1    | LONG  ETHFI    5m  | 27 Dec 16:02 |     0m | 0.349075 -> SL 0.348864 (0.06%) / TP 0.349076 (0.00%) | 0.348759 SL | -0.09% | -0.09 | Bearish Engulfing
-pct1   | LONG  ETHFI    5m  | 27 Dec 16:02 |    27m | 0.349075 -> SL 0.347225 (0.53%) / TP 0.350715 (0.47%) | 0.347121 SL | -0.56% | -0.32 | Bearish Engulfing
-pct2   | LONG  ETHFI    5m  | 27 Dec 16:02 |    27m | 0.349075 -> SL 0.347225 (0.53%) / TP 0.350715 (0.47%) | 0.347121 SL | -0.56% | -0.32 | Bearish Engulfing
-pct3   | LONG  ETHFI    5m  | 27 Dec 16:02 |    27m | 0.349075 -> SL 0.347225 (0.53%) / TP 0.350715 (0.47%) | 0.347121 SL | -0.56% | -0.32 | Bearish Engulfing
-pct4   | LONG  ETHFI    5m  | 27 Dec 16:02 |    27m | 0.349075 -> SL 0.347225 (0.53%) / TP 0.350715 (0.47%) | 0.347121 SL | -0.56% | -0.32 | Bearish Engulfing
-pct5   | LONG  ETHFI    5m  | 27 Dec 16:02 |    27m | 0.349075 -> SL 0.347225 (0.53%) / TP 0.350715 (0.47%) | 0.347121 SL | -0.56% | -0.32 | Bearish Engulfing
-channel| LONG  VIRTUAL  15m | 27 Dec 16:02 |     3m | 0.322537 -> SL 0.321575 (0.30%) / TP 0.323305 (0.24%) | 0.321479 SL | -0.33% | -0.21 | Evening Star
-rr1    | LONG  VIRTUAL  15m | 27 Dec 16:02 |     3m | 0.322537 -> SL 0.321575 (0.30%) / TP 0.323305 (0.24%) | 0.321479 SL | -0.33% | -0.21 | Evening Star
-pct1   | LONG  VIRTUAL  15m | 27 Dec 16:02 |    25m | 0.322537 -> SL 0.320828 (0.53%) / TP 0.324052 (0.47%) | 0.320732 SL | -0.56% | -0.32 | Evening Star
-pct2   | LONG  VIRTUAL  15m | 27 Dec 16:02 |    25m | 0.322537 -> SL 0.320828 (0.53%) / TP 0.324052 (0.47%) | 0.320732 SL | -0.56% | -0.32 | Evening Star
-pct3   | LONG  VIRTUAL  15m | 27 Dec 16:02 |    25m | 0.322537 -> SL 0.320828 (0.53%) / TP 0.324052 (0.47%) | 0.320732 SL | -0.56% | -0.32 | Evening Star
-pct4   | LONG  VIRTUAL  15m | 27 Dec 16:02 |    25m | 0.322537 -> SL 0.320828 (0.53%) / TP 0.324052 (0.47%) | 0.320732 SL | -0.56% | -0.32 | Evening Star
-pct5   | LONG  VIRTUAL  15m | 27 Dec 16:02 |    25m | 0.322537 -> SL 0.320828 (0.53%) / TP 0.324052 (0.47%) | 0.320732 SL | -0.56% | -0.32 | Evening Star
-pct1   | SHORT ANIME    30m | 27 Dec 16:02 |    28m | 0.00203939 -> SL 0.0020502 (0.53%) / TP 0.0020298 (0.47%) | 0.00205082 SL | -0.56% | -0.33 | Tweezer Bottom
-pct2   | SHORT ANIME    30m | 27 Dec 16:02 |    28m | 0.00203939 -> SL 0.0020502 (0.53%) / TP 0.0020298 (0.47%) | 0.00205082 SL | -0.56% | -0.33 | Tweezer Bottom
-pct3   | SHORT ANIME    30m | 27 Dec 16:02 |    28m | 0.00203939 -> SL 0.0020502 (0.53%) / TP 0.0020298 (0.47%) | 0.00205082 SL | -0.56% | -0.33 | Tweezer Bottom
-pct4   | SHORT ANIME    30m | 27 Dec 16:02 |    28m | 0.00203939 -> SL 0.0020502 (0.53%) / TP 0.0020298 (0.47%) | 0.00205082 SL | -0.56% | -0.33 | Tweezer Bottom
-pct5   | SHORT ANIME    30m | 27 Dec 16:02 |    28m | 0.00203939 -> SL 0.0020502 (0.53%) / TP 0.0020298 (0.47%) | 0.00205082 SL | -0.56% | -0.33 | Tweezer Bottom
-channel| LONG  SYRUP    5m  | 27 Dec 16:02 |     4m | 0.0707802 -> SL 0.0705402 (0.34%) / TP 0.0709778 (0.28%) | 0.0709565 TP | +0.25% | +0.08 | Bearish Engulfing
-rr1    | LONG  SYRUP    5m  | 27 Dec 16:02 |     4m | 0.0707802 -> SL 0.0705402 (0.34%) / TP 0.0709778 (0.28%) | 0.0709565 TP | +0.25% | +0.08 | Bearish Engulfing
-pct1   | LONG  SYRUP    5m  | 27 Dec 16:02 |     5m | 0.0707802 -> SL 0.0704052 (0.53%) / TP 0.0711128 (0.47%) | 0.0710915 TP | +0.44% | +0.17 | Bearish Engulfing
-pct2   | LONG  SYRUP    5m  | 27 Dec 16:02 |     5m | 0.0707802 -> SL 0.0704052 (0.53%) / TP 0.0711128 (0.47%) | 0.0710915 TP | +0.44% | +0.17 | Bearish Engulfing
-pct3   | LONG  SYRUP    5m  | 27 Dec 16:02 |     5m | 0.0707802 -> SL 0.0704052 (0.53%) / TP 0.0711128 (0.47%) | 0.0710915 TP | +0.44% | +0.17 | Bearish Engulfing
-pct4   | LONG  SYRUP    5m  | 27 Dec 16:02 |     5m | 0.0707802 -> SL 0.0704052 (0.53%) / TP 0.0711128 (0.47%) | 0.0710915 TP | +0.44% | +0.17 | Bearish Engulfing
-pct5   | LONG  SYRUP    5m  | 27 Dec 16:02 |     5m | 0.0707802 -> SL 0.0704052 (0.53%) / TP 0.0711128 (0.47%) | 0.0710915 TP | +0.44% | +0.17 | Bearish Engulfing
-pct1   | LONG  YGG      15m | 27 Dec 16:02 |    33m | 0.0181394 -> SL 0.0180433 (0.53%) / TP 0.0182247 (0.47%) | 0.0182192 TP | +0.44% | +0.17 | Hanging Man
-pct2   | LONG  YGG      15m | 27 Dec 16:02 |    33m | 0.0181394 -> SL 0.0180433 (0.53%) / TP 0.0182247 (0.47%) | 0.0182192 TP | +0.44% | +0.17 | Hanging Man
-pct3   | LONG  YGG      15m | 27 Dec 16:02 |    33m | 0.0181394 -> SL 0.0180433 (0.53%) / TP 0.0182247 (0.47%) | 0.0182192 TP | +0.44% | +0.17 | Hanging Man
-pct4   | LONG  YGG      15m | 27 Dec 16:02 |    33m | 0.0181394 -> SL 0.0180433 (0.53%) / TP 0.0182247 (0.47%) | 0.0182192 TP | +0.44% | +0.17 | Hanging Man
-pct5   | LONG  YGG      15m | 27 Dec 16:02 |    33m | 0.0181394 -> SL 0.0180433 (0.53%) / TP 0.0182247 (0.47%) | 0.0182192 TP | +0.44% | +0.17 | Hanging Man
-channel| LONG  YGG      15m | 27 Dec 16:02 |    93m | 0.0181394 -> SL 0.0180087 (0.72%) / TP 0.0182593 (0.66%) | 0.0180033 SL | -0.75% | -0.42 | Hanging Man
-rr1    | LONG  YGG      15m | 27 Dec 16:02 |    93m | 0.0181394 -> SL 0.0180087 (0.72%) / TP 0.0182593 (0.66%) | 0.0180033 SL | -0.75% | -0.42 | Hanging Man
-channel| SHORT GRAM     30m | 27 Dec 16:02 |   173m | 0.725572 -> SL 0.73133 (0.79%) / TP 0.72025 (0.73%) | 0.731549 SL | -0.82% | -0.46 | Bullish Engulfing
-rr1    | SHORT GRAM     30m | 27 Dec 16:02 |   173m | 0.725572 -> SL 0.73133 (0.79%) / TP 0.72025 (0.73%) | 0.731549 SL | -0.82% | -0.46 | Bullish Engulfing
-pct1   | SHORT GRAM     30m | 27 Dec 16:02 |   173m | 0.725572 -> SL 0.729419 (0.53%) / TP 0.722161 (0.47%) | 0.729638 SL | -0.56% | -0.33 | Bullish Engulfing
-pct2   | SHORT GRAM     30m | 27 Dec 16:02 |   173m | 0.725572 -> SL 0.729419 (0.53%) / TP 0.722161 (0.47%) | 0.729638 SL | -0.56% | -0.33 | Bullish Engulfing
-pct3   | SHORT GRAM     30m | 27 Dec 16:02 |   173m | 0.725572 -> SL 0.729419 (0.53%) / TP 0.722161 (0.47%) | 0.729638 SL | -0.56% | -0.33 | Bullish Engulfing
-pct4   | SHORT GRAM     30m | 27 Dec 16:02 |   173m | 0.725572 -> SL 0.729419 (0.53%) / TP 0.722161 (0.47%) | 0.729638 SL | -0.56% | -0.33 | Bullish Engulfing
-pct5   | SHORT GRAM     30m | 27 Dec 16:02 |   173m | 0.725572 -> SL 0.729419 (0.53%) / TP 0.722161 (0.47%) | 0.729638 SL | -0.56% | -0.33 | Bullish Engulfing
-pct1   | SHORT ANIME    15m | 27 Dec 16:36 |    16m | 0.00204539 -> SL 0.00205623 (0.53%) / TP 0.00203577 (0.47%) | 0.00205685 SL | -0.56% | -0.33 | Hammer
-pct2   | SHORT ANIME    15m | 27 Dec 16:36 |    16m | 0.00204539 -> SL 0.00205623 (0.53%) / TP 0.00203577 (0.47%) | 0.00205685 SL | -0.56% | -0.33 | Hammer
-pct3   | SHORT ANIME    15m | 27 Dec 16:36 |    16m | 0.00204539 -> SL 0.00205623 (0.53%) / TP 0.00203577 (0.47%) | 0.00205685 SL | -0.56% | -0.33 | Hammer
-pct4   | SHORT ANIME    15m | 27 Dec 16:36 |    16m | 0.00204539 -> SL 0.00205623 (0.53%) / TP 0.00203577 (0.47%) | 0.00205685 SL | -0.56% | -0.33 | Hammer
-pct5   | SHORT ANIME    15m | 27 Dec 16:36 |    16m | 0.00204539 -> SL 0.00205623 (0.53%) / TP 0.00203577 (0.47%) | 0.00205685 SL | -0.56% | -0.33 | Hammer
-channel| LONG  USELESS  5m  | 27 Dec 16:36 |     4m | 0.127072 -> SL 0.126304 (0.60%) / TP 0.127764 (0.54%) | 0.126266 SL | -0.63% | -0.36 | Bearish Harami
-rr1    | LONG  USELESS  5m  | 27 Dec 16:36 |     4m | 0.127072 -> SL 0.126304 (0.60%) / TP 0.127764 (0.54%) | 0.126266 SL | -0.63% | -0.36 | Bearish Harami
-pct1   | LONG  USELESS  5m  | 27 Dec 16:36 |     4m | 0.127072 -> SL 0.126399 (0.53%) / TP 0.127669 (0.47%) | 0.126361 SL | -0.56% | -0.32 | Bearish Harami
-pct2   | LONG  USELESS  5m  | 27 Dec 16:36 |     4m | 0.127072 -> SL 0.126399 (0.53%) / TP 0.127669 (0.47%) | 0.126361 SL | -0.56% | -0.32 | Bearish Harami
-pct3   | LONG  USELESS  5m  | 27 Dec 16:36 |     4m | 0.127072 -> SL 0.126399 (0.53%) / TP 0.127669 (0.47%) | 0.126361 SL | -0.56% | -0.32 | Bearish Harami
-pct4   | LONG  USELESS  5m  | 27 Dec 16:36 |     4m | 0.127072 -> SL 0.126399 (0.53%) / TP 0.127669 (0.47%) | 0.126361 SL | -0.56% | -0.32 | Bearish Harami
-pct5   | LONG  USELESS  5m  | 27 Dec 16:36 |     4m | 0.127072 -> SL 0.126399 (0.53%) / TP 0.127669 (0.47%) | 0.126361 SL | -0.56% | -0.32 | Bearish Harami
-channel| LONG  ICP      5m  | 27 Dec 16:36 |     1m | 1.44203 -> SL 1.43615 (0.41%) / TP 1.44705 (0.35%) | 1.43572 SL | -0.44% | -0.26 | Bearish Harami
-rr1    | LONG  ICP      5m  | 27 Dec 16:36 |     1m | 1.44203 -> SL 1.43615 (0.41%) / TP 1.44705 (0.35%) | 1.43572 SL | -0.44% | -0.26 | Bearish Harami
-pct1   | LONG  ICP      5m  | 27 Dec 16:36 |     1m | 1.44203 -> SL 1.43439 (0.53%) / TP 1.44881 (0.47%) | 1.43396 SL | -0.56% | -0.32 | Bearish Harami
-pct2   | LONG  ICP      5m  | 27 Dec 16:36 |     1m | 1.44203 -> SL 1.43439 (0.53%) / TP 1.44881 (0.47%) | 1.43396 SL | -0.56% | -0.32 | Bearish Harami
-pct3   | LONG  ICP      5m  | 27 Dec 16:36 |     1m | 1.44203 -> SL 1.43439 (0.53%) / TP 1.44881 (0.47%) | 1.43396 SL | -0.56% | -0.32 | Bearish Harami
-pct4   | LONG  ICP      5m  | 27 Dec 16:36 |     1m | 1.44203 -> SL 1.43439 (0.53%) / TP 1.44881 (0.47%) | 1.43396 SL | -0.56% | -0.32 | Bearish Harami
-pct5   | LONG  ICP      5m  | 27 Dec 16:36 |     1m | 1.44203 -> SL 1.43439 (0.53%) / TP 1.44881 (0.47%) | 1.43396 SL | -0.56% | -0.32 | Bearish Harami
-channel| SHORT ME       5m  | 27 Dec 16:36 |     1m | 0.029971 -> SL 0.0301398 (0.56%) / TP 0.0298202 (0.50%) | 0.0298291 TP | +0.47% | +0.19 | Bullish Engulfing
-rr1    | SHORT ME       5m  | 27 Dec 16:36 |     1m | 0.029971 -> SL 0.0301398 (0.56%) / TP 0.0298202 (0.50%) | 0.0298291 TP | +0.47% | +0.19 | Bullish Engulfing
-pct1   | SHORT ME       5m  | 27 Dec 16:36 |     1m | 0.029971 -> SL 0.0301299 (0.53%) / TP 0.0298301 (0.47%) | 0.029839 TP | +0.44% | +0.18 | Bullish Engulfing
-pct2   | SHORT ME       5m  | 27 Dec 16:36 |     1m | 0.029971 -> SL 0.0301299 (0.53%) / TP 0.0298301 (0.47%) | 0.029839 TP | +0.44% | +0.18 | Bullish Engulfing
-pct3   | SHORT ME       5m  | 27 Dec 16:36 |     1m | 0.029971 -> SL 0.0301299 (0.53%) / TP 0.0298301 (0.47%) | 0.029839 TP | +0.44% | +0.18 | Bullish Engulfing
-pct4   | SHORT ME       5m  | 27 Dec 16:36 |     1m | 0.029971 -> SL 0.0301299 (0.53%) / TP 0.0298301 (0.47%) | 0.029839 TP | +0.44% | +0.18 | Bullish Engulfing
-pct5   | SHORT ME       5m  | 27 Dec 16:36 |     1m | 0.029971 -> SL 0.0301299 (0.53%) / TP 0.0298301 (0.47%) | 0.029839 TP | +0.44% | +0.18 | Bullish Engulfing
-channel| LONG  ETHFI    5m  | 27 Dec 16:36 |     1m | 0.348785 -> SL 0.348372 (0.12%) / TP 0.348988 (0.06%) | 0.348267 SL | -0.15% | -0.12 | Bearish Harami
-rr1    | LONG  ETHFI    5m  | 27 Dec 16:36 |     1m | 0.348785 -> SL 0.348372 (0.12%) / TP 0.348988 (0.06%) | 0.348267 SL | -0.15% | -0.12 | Bearish Harami
-pct1   | LONG  ETHFI    5m  | 27 Dec 16:36 |     5m | 0.348785 -> SL 0.346937 (0.53%) / TP 0.350423 (0.47%) | 0.346833 SL | -0.56% | -0.32 | Bearish Harami
-pct2   | LONG  ETHFI    5m  | 27 Dec 16:36 |     5m | 0.348785 -> SL 0.346937 (0.53%) / TP 0.350423 (0.47%) | 0.346833 SL | -0.56% | -0.32 | Bearish Harami
-pct3   | LONG  ETHFI    5m  | 27 Dec 16:36 |     5m | 0.348785 -> SL 0.346937 (0.53%) / TP 0.350423 (0.47%) | 0.346833 SL | -0.56% | -0.32 | Bearish Harami
-pct4   | LONG  ETHFI    5m  | 27 Dec 16:36 |     5m | 0.348785 -> SL 0.346937 (0.53%) / TP 0.350423 (0.47%) | 0.346833 SL | -0.56% | -0.32 | Bearish Harami
-pct5   | LONG  ETHFI    5m  | 27 Dec 16:36 |     5m | 0.348785 -> SL 0.346937 (0.53%) / TP 0.350423 (0.47%) | 0.346833 SL | -0.56% | -0.32 | Bearish Harami
-channel| LONG  AERO     5m  | 27 Dec 16:36 |     1m | 0.412634 -> SL 0.411468 (0.28%) / TP 0.413552 (0.22%) | 0.413428 TP | +0.19% | +0.05 | Bearish Engulfing
-rr1    | LONG  AERO     5m  | 27 Dec 16:36 |     1m | 0.412634 -> SL 0.411468 (0.28%) / TP 0.413552 (0.22%) | 0.413428 TP | +0.19% | +0.05 | Bearish Engulfing
-pct1   | LONG  AERO     5m  | 27 Dec 16:36 |    13m | 0.412634 -> SL 0.410447 (0.53%) / TP 0.414573 (0.47%) | 0.410324 SL | -0.56% | -0.32 | Bearish Engulfing
-pct2   | LONG  AERO     5m  | 27 Dec 16:36 |    13m | 0.412634 -> SL 0.410447 (0.53%) / TP 0.414573 (0.47%) | 0.410324 SL | -0.56% | -0.32 | Bearish Engulfing
-pct3   | LONG  AERO     5m  | 27 Dec 16:36 |    13m | 0.412634 -> SL 0.410447 (0.53%) / TP 0.414573 (0.47%) | 0.410324 SL | -0.56% | -0.32 | Bearish Engulfing
-pct4   | LONG  AERO     5m  | 27 Dec 16:36 |    13m | 0.412634 -> SL 0.410447 (0.53%) / TP 0.414573 (0.47%) | 0.410324 SL | -0.56% | -0.32 | Bearish Engulfing
-pct5   | LONG  AERO     5m  | 27 Dec 16:36 |    13m | 0.412634 -> SL 0.410447 (0.53%) / TP 0.414573 (0.47%) | 0.410324 SL | -0.56% | -0.32 | Bearish Engulfing
-channel| LONG  MEME     15m | 27 Dec 16:36 |     1m | 0.000377113 -> SL 0.000376582 (0.14%) / TP 0.000377418 (0.08%) | 0.000376469 SL | -0.17% | -0.13 | Tweezer Top
-rr1    | LONG  MEME     15m | 27 Dec 16:36 |     1m | 0.000377113 -> SL 0.000376582 (0.14%) / TP 0.000377418 (0.08%) | 0.000376469 SL | -0.17% | -0.13 | Tweezer Top
-pct1   | LONG  MEME     15m | 27 Dec 16:36 |     4m | 0.000377113 -> SL 0.000375115 (0.53%) / TP 0.000378885 (0.47%) | 0.000375002 SL | -0.56% | -0.32 | Tweezer Top
-pct2   | LONG  MEME     15m | 27 Dec 16:36 |     4m | 0.000377113 -> SL 0.000375115 (0.53%) / TP 0.000378885 (0.47%) | 0.000375002 SL | -0.56% | -0.32 | Tweezer Top
-pct3   | LONG  MEME     15m | 27 Dec 16:36 |     4m | 0.000377113 -> SL 0.000375115 (0.53%) / TP 0.000378885 (0.47%) | 0.000375002 SL | -0.56% | -0.32 | Tweezer Top
-pct4   | LONG  MEME     15m | 27 Dec 16:36 |     4m | 0.000377113 -> SL 0.000375115 (0.53%) / TP 0.000378885 (0.47%) | 0.000375002 SL | -0.56% | -0.32 | Tweezer Top
-pct5   | LONG  MEME     15m | 27 Dec 16:36 |     4m | 0.000377113 -> SL 0.000375115 (0.53%) / TP 0.000378885 (0.47%) | 0.000375002 SL | -0.56% | -0.32 | Tweezer Top
-channel| LONG  EIGEN    1h  | 27 Dec 16:36 |    28m | 0.069921 -> SL 0.0694063 (0.74%) / TP 0.0703937 (0.68%) | 0.0693855 SL | -0.77% | -0.43 | Evening Star
-rr1    | LONG  EIGEN    1h  | 27 Dec 16:36 |    28m | 0.069921 -> SL 0.0694063 (0.74%) / TP 0.0703937 (0.68%) | 0.0693855 SL | -0.77% | -0.43 | Evening Star
-pct1   | LONG  EIGEN    1h  | 27 Dec 16:36 |     8m | 0.069921 -> SL 0.0695505 (0.53%) / TP 0.0702495 (0.47%) | 0.0695296 SL | -0.56% | -0.32 | Evening Star
-pct2   | LONG  EIGEN    1h  | 27 Dec 16:36 |     8m | 0.069921 -> SL 0.0695505 (0.53%) / TP 0.0702495 (0.47%) | 0.0695296 SL | -0.56% | -0.32 | Evening Star
-pct3   | LONG  EIGEN    1h  | 27 Dec 16:36 |     8m | 0.069921 -> SL 0.0695505 (0.53%) / TP 0.0702495 (0.47%) | 0.0695296 SL | -0.56% | -0.32 | Evening Star
-pct4   | LONG  EIGEN    1h  | 27 Dec 16:36 |     8m | 0.069921 -> SL 0.0695505 (0.53%) / TP 0.0702495 (0.47%) | 0.0695296 SL | -0.56% | -0.32 | Evening Star
-pct5   | LONG  EIGEN    1h  | 27 Dec 16:36 |     8m | 0.069921 -> SL 0.0695505 (0.53%) / TP 0.0702495 (0.47%) | 0.0695296 SL | -0.56% | -0.32 | Evening Star
-pct1   | LONG  AR       1h  | 27 Dec 16:36 |    27m | 2.07062 -> SL 2.05965 (0.53%) / TP 2.08035 (0.47%) | 2.07973 TP | +0.44% | +0.17 | Bearish Harami
-pct2   | LONG  AR       1h  | 27 Dec 16:36 |    27m | 2.07062 -> SL 2.05965 (0.53%) / TP 2.08035 (0.47%) | 2.07973 TP | +0.44% | +0.17 | Bearish Harami
-pct3   | LONG  AR       1h  | 27 Dec 16:36 |    27m | 2.07062 -> SL 2.05965 (0.53%) / TP 2.08035 (0.47%) | 2.07973 TP | +0.44% | +0.17 | Bearish Harami
-pct4   | LONG  AR       1h  | 27 Dec 16:36 |    27m | 2.07062 -> SL 2.05965 (0.53%) / TP 2.08035 (0.47%) | 2.07973 TP | +0.44% | +0.17 | Bearish Harami
-pct5   | LONG  AR       1h  | 27 Dec 16:36 |    27m | 2.07062 -> SL 2.05965 (0.53%) / TP 2.08035 (0.47%) | 2.07973 TP | +0.44% | +0.17 | Bearish Harami
-pct1   | LONG  UMA      1h  | 27 Dec 16:36 |    15m | 0.214004 -> SL 0.21287 (0.53%) / TP 0.21501 (0.47%) | 0.212806 SL | -0.56% | -0.32 | Bearish Harami Cross
-pct2   | LONG  UMA      1h  | 27 Dec 16:36 |    15m | 0.214004 -> SL 0.21287 (0.53%) / TP 0.21501 (0.47%) | 0.212806 SL | -0.56% | -0.32 | Bearish Harami Cross
-pct3   | LONG  UMA      1h  | 27 Dec 16:36 |    15m | 0.214004 -> SL 0.21287 (0.53%) / TP 0.21501 (0.47%) | 0.212806 SL | -0.56% | -0.32 | Bearish Harami Cross
-pct4   | LONG  UMA      1h  | 27 Dec 16:36 |    15m | 0.214004 -> SL 0.21287 (0.53%) / TP 0.21501 (0.47%) | 0.212806 SL | -0.56% | -0.32 | Bearish Harami Cross
-pct5   | LONG  UMA      1h  | 27 Dec 16:36 |    15m | 0.214004 -> SL 0.21287 (0.53%) / TP 0.21501 (0.47%) | 0.212806 SL | -0.56% | -0.32 | Bearish Harami Cross
-pct1   | SHORT AAVE     15m | 27 Dec 16:36 |    84m | 95.2394 -> SL 95.7443 (0.53%) / TP 94.7917 (0.47%) | 95.7731 SL | -0.56% | -0.33 | Morning Star
-pct2   | SHORT AAVE     15m | 27 Dec 16:36 |    84m | 95.2394 -> SL 95.7443 (0.53%) / TP 94.7917 (0.47%) | 95.7731 SL | -0.56% | -0.33 | Morning Star
-pct3   | SHORT AAVE     15m | 27 Dec 16:36 |    84m | 95.2394 -> SL 95.7443 (0.53%) / TP 94.7917 (0.47%) | 95.7731 SL | -0.56% | -0.33 | Morning Star
-pct4   | SHORT AAVE     15m | 27 Dec 16:36 |    84m | 95.2394 -> SL 95.7443 (0.53%) / TP 94.7917 (0.47%) | 95.7731 SL | -0.56% | -0.33 | Morning Star
-pct5   | SHORT AAVE     15m | 27 Dec 16:36 |    84m | 95.2394 -> SL 95.7443 (0.53%) / TP 94.7917 (0.47%) | 95.7731 SL | -0.56% | -0.33 | Morning Star
-channel| SHORT AAVE     15m | 27 Dec 16:36 |   126m | 95.2394 -> SL 95.8705 (0.66%) / TP 94.6655 (0.60%) | 95.8993 SL | -0.69% | -0.39 | Morning Star
-rr1    | SHORT AAVE     15m | 27 Dec 16:36 |   126m | 95.2394 -> SL 95.8705 (0.66%) / TP 94.6655 (0.60%) | 95.8993 SL | -0.69% | -0.39 | Morning Star
-channel| LONG  UMA      1h  | 27 Dec 16:36 |   147m | 0.214004 -> SL 0.211238 (1.29%) / TP 0.216642 (1.23%) | 0.211175 SL | -1.32% | -0.71 | Bearish Harami Cross
-rr1    | LONG  UMA      1h  | 27 Dec 16:36 |   147m | 0.214004 -> SL 0.211238 (1.29%) / TP 0.216642 (1.23%) | 0.211175 SL | -1.32% | -0.71 | Bearish Harami Cross
-pct1   | LONG  ZEC      2h  | 27 Dec 17:06 |    17m | 805.582 -> SL 801.313 (0.53%) / TP 809.367 (0.47%) | 809.124 TP | +0.44% | +0.17 | Dark Cloud Cover
-pct2   | LONG  ZEC      2h  | 27 Dec 17:06 |    17m | 805.582 -> SL 801.313 (0.53%) / TP 809.367 (0.47%) | 809.124 TP | +0.44% | +0.17 | Dark Cloud Cover
-pct3   | LONG  ZEC      2h  | 27 Dec 17:06 |    17m | 805.582 -> SL 801.313 (0.53%) / TP 809.367 (0.47%) | 809.124 TP | +0.44% | +0.17 | Dark Cloud Cover
-pct4   | LONG  ZEC      2h  | 27 Dec 17:06 |    17m | 805.582 -> SL 801.313 (0.53%) / TP 809.367 (0.47%) | 809.124 TP | +0.44% | +0.17 | Dark Cloud Cover
-pct5   | LONG  ZEC      2h  | 27 Dec 17:06 |    17m | 805.582 -> SL 801.313 (0.53%) / TP 809.367 (0.47%) | 809.124 TP | +0.44% | +0.17 | Dark Cloud Cover
-channel| SHORT STRK     5m  | 27 Dec 17:06 |     0m | 0.0641807 -> SL 0.0649718 (1.23%) / TP 0.0634282 (1.17%) | 0.0634472 TP | +1.14% | +0.53 | Bullish Harami
-rr1    | SHORT STRK     5m  | 27 Dec 17:06 |     0m | 0.0641807 -> SL 0.0649718 (1.23%) / TP 0.0634282 (1.17%) | 0.0634472 TP | +1.14% | +0.53 | Bullish Harami
-pct1   | SHORT STRK     5m  | 27 Dec 17:06 |     0m | 0.0641807 -> SL 0.064521 (0.53%) / TP 0.063879 (0.47%) | 0.0638982 TP | +0.44% | +0.18 | Bullish Harami
-pct2   | SHORT STRK     5m  | 27 Dec 17:06 |     0m | 0.0641807 -> SL 0.064521 (0.53%) / TP 0.063879 (0.47%) | 0.0638982 TP | +0.44% | +0.18 | Bullish Harami
-pct3   | SHORT STRK     5m  | 27 Dec 17:06 |     0m | 0.0641807 -> SL 0.064521 (0.53%) / TP 0.063879 (0.47%) | 0.0638982 TP | +0.44% | +0.18 | Bullish Harami
-pct4   | SHORT STRK     5m  | 27 Dec 17:06 |     0m | 0.0641807 -> SL 0.064521 (0.53%) / TP 0.063879 (0.47%) | 0.0638982 TP | +0.44% | +0.18 | Bullish Harami
-pct5   | SHORT STRK     5m  | 27 Dec 17:06 |     0m | 0.0641807 -> SL 0.064521 (0.53%) / TP 0.063879 (0.47%) | 0.0638982 TP | +0.44% | +0.18 | Bullish Harami
-channel| LONG  PONS     15m | 27 Dec 17:06 |    18m | 0.123937 -> SL 0.122605 (1.07%) / TP 0.125195 (1.01%) | 0.125157 TP | +0.98% | +0.45 | Shooting Star
-rr1    | LONG  PONS     15m | 27 Dec 17:06 |    18m | 0.123937 -> SL 0.122605 (1.07%) / TP 0.125195 (1.01%) | 0.125157 TP | +0.98% | +0.45 | Shooting Star
-pct1   | LONG  PONS     15m | 27 Dec 17:06 |     7m | 0.123937 -> SL 0.123281 (0.53%) / TP 0.124519 (0.47%) | 0.124482 TP | +0.44% | +0.17 | Shooting Star
-pct2   | LONG  PONS     15m | 27 Dec 17:06 |     7m | 0.123937 -> SL 0.123281 (0.53%) / TP 0.124519 (0.47%) | 0.124482 TP | +0.44% | +0.17 | Shooting Star
-pct3   | LONG  PONS     15m | 27 Dec 17:06 |     7m | 0.123937 -> SL 0.123281 (0.53%) / TP 0.124519 (0.47%) | 0.124482 TP | +0.44% | +0.17 | Shooting Star
-pct4   | LONG  PONS     15m | 27 Dec 17:06 |     7m | 0.123937 -> SL 0.123281 (0.53%) / TP 0.124519 (0.47%) | 0.124482 TP | +0.44% | +0.17 | Shooting Star
-pct5   | LONG  PONS     15m | 27 Dec 17:06 |     7m | 0.123937 -> SL 0.123281 (0.53%) / TP 0.124519 (0.47%) | 0.124482 TP | +0.44% | +0.17 | Shooting Star
-channel| SHORT CC       15m | 27 Dec 17:06 |     0m | 0.0908567 -> SL 0.0909687 (0.12%) / TP 0.0907993 (0.06%) | 0.0908265 TP | +0.03% | -0.03 | Inverted Hammer
-rr1    | SHORT CC       15m | 27 Dec 17:06 |     0m | 0.0908567 -> SL 0.0909687 (0.12%) / TP 0.0907993 (0.06%) | 0.0908265 TP | +0.03% | -0.03 | Inverted Hammer
-pct1   | SHORT CC       15m | 27 Dec 17:06 |    22m | 0.0908567 -> SL 0.0913384 (0.53%) / TP 0.0904296 (0.47%) | 0.0913658 SL | -0.56% | -0.33 | Inverted Hammer
-pct2   | SHORT CC       15m | 27 Dec 17:06 |    22m | 0.0908567 -> SL 0.0913384 (0.53%) / TP 0.0904296 (0.47%) | 0.0913658 SL | -0.56% | -0.33 | Inverted Hammer
-pct3   | SHORT CC       15m | 27 Dec 17:06 |    22m | 0.0908567 -> SL 0.0913384 (0.53%) / TP 0.0904296 (0.47%) | 0.0913658 SL | -0.56% | -0.33 | Inverted Hammer
-pct4   | SHORT CC       15m | 27 Dec 17:06 |    22m | 0.0908567 -> SL 0.0913384 (0.53%) / TP 0.0904296 (0.47%) | 0.0913658 SL | -0.56% | -0.33 | Inverted Hammer
-pct5   | SHORT CC       15m | 27 Dec 17:06 |    22m | 0.0908567 -> SL 0.0913384 (0.53%) / TP 0.0904296 (0.47%) | 0.0913658 SL | -0.56% | -0.33 | Inverted Hammer
-channel| SHORT 2Z       15m | 27 Dec 17:06 |    25m | 0.0128861 -> SL 0.012956 (0.54%) / TP 0.012824 (0.48%) | 0.0129599 SL | -0.57% | -0.33 | Inverted Hammer
-rr1    | SHORT 2Z       15m | 27 Dec 17:06 |    25m | 0.0128861 -> SL 0.012956 (0.54%) / TP 0.012824 (0.48%) | 0.0129599 SL | -0.57% | -0.33 | Inverted Hammer
-pct1   | SHORT 2Z       15m | 27 Dec 17:06 |    25m | 0.0128861 -> SL 0.0129544 (0.53%) / TP 0.0128256 (0.47%) | 0.0129583 SL | -0.56% | -0.33 | Inverted Hammer
-pct2   | SHORT 2Z       15m | 27 Dec 17:06 |    25m | 0.0128861 -> SL 0.0129544 (0.53%) / TP 0.0128256 (0.47%) | 0.0129583 SL | -0.56% | -0.33 | Inverted Hammer
-pct3   | SHORT 2Z       15m | 27 Dec 17:06 |    25m | 0.0128861 -> SL 0.0129544 (0.53%) / TP 0.0128256 (0.47%) | 0.0129583 SL | -0.56% | -0.33 | Inverted Hammer
-pct4   | SHORT 2Z       15m | 27 Dec 17:06 |    25m | 0.0128861 -> SL 0.0129544 (0.53%) / TP 0.0128256 (0.47%) | 0.0129583 SL | -0.56% | -0.33 | Inverted Hammer
-pct5   | SHORT 2Z       15m | 27 Dec 17:06 |    25m | 0.0128861 -> SL 0.0129544 (0.53%) / TP 0.0128256 (0.47%) | 0.0129583 SL | -0.56% | -0.33 | Inverted Hammer
-pct1   | SHORT MNT      30m | 27 Dec 17:06 |     0m | 0.195061 -> SL 0.196096 (0.53%) / TP 0.194144 (0.47%) | 0.194203 TP | +0.44% | +0.18 | Inverted Hammer
-pct2   | SHORT MNT      30m | 27 Dec 17:06 |     0m | 0.195061 -> SL 0.196096 (0.53%) / TP 0.194144 (0.47%) | 0.194203 TP | +0.44% | +0.18 | Inverted Hammer
-pct3   | SHORT MNT      30m | 27 Dec 17:06 |     0m | 0.195061 -> SL 0.196096 (0.53%) / TP 0.194144 (0.47%) | 0.194203 TP | +0.44% | +0.18 | Inverted Hammer
-pct4   | SHORT MNT      30m | 27 Dec 17:06 |     0m | 0.195061 -> SL 0.196096 (0.53%) / TP 0.194144 (0.47%) | 0.194203 TP | +0.44% | +0.18 | Inverted Hammer
-pct5   | SHORT MNT      30m | 27 Dec 17:06 |     0m | 0.195061 -> SL 0.196096 (0.53%) / TP 0.194144 (0.47%) | 0.194203 TP | +0.44% | +0.18 | Inverted Hammer
-channel| LONG  RENDER   15m | 27 Dec 17:06 |    15m | 1.02078 -> SL 1.01701 (0.37%) / TP 1.02393 (0.31%) | 1.02362 TP | +0.28% | +0.09 | Three Black Crows
-rr1    | LONG  RENDER   15m | 27 Dec 17:06 |    15m | 1.02078 -> SL 1.01701 (0.37%) / TP 1.02393 (0.31%) | 1.02362 TP | +0.28% | +0.09 | Three Black Crows
-pct1   | LONG  RENDER   15m | 27 Dec 17:06 |    17m | 1.02078 -> SL 1.01537 (0.53%) / TP 1.02557 (0.47%) | 1.02526 TP | +0.44% | +0.17 | Three Black Crows
-pct2   | LONG  RENDER   15m | 27 Dec 17:06 |    17m | 1.02078 -> SL 1.01537 (0.53%) / TP 1.02557 (0.47%) | 1.02526 TP | +0.44% | +0.17 | Three Black Crows
-pct3   | LONG  RENDER   15m | 27 Dec 17:06 |    17m | 1.02078 -> SL 1.01537 (0.53%) / TP 1.02557 (0.47%) | 1.02526 TP | +0.44% | +0.17 | Three Black Crows
-pct4   | LONG  RENDER   15m | 27 Dec 17:06 |    17m | 1.02078 -> SL 1.01537 (0.53%) / TP 1.02557 (0.47%) | 1.02526 TP | +0.44% | +0.17 | Three Black Crows
-pct5   | LONG  RENDER   15m | 27 Dec 17:06 |    17m | 1.02078 -> SL 1.01537 (0.53%) / TP 1.02557 (0.47%) | 1.02526 TP | +0.44% | +0.17 | Three Black Crows
-pct1   | SHORT ZETA     15m | 27 Dec 17:06 |     3m | 0.0224133 -> SL 0.0225321 (0.53%) / TP 0.0223079 (0.47%) | 0.0225389 SL | -0.56% | -0.33 | Bullish Harami
-pct2   | SHORT ZETA     15m | 27 Dec 17:06 |     3m | 0.0224133 -> SL 0.0225321 (0.53%) / TP 0.0223079 (0.47%) | 0.0225389 SL | -0.56% | -0.33 | Bullish Harami
-pct3   | SHORT ZETA     15m | 27 Dec 17:06 |     3m | 0.0224133 -> SL 0.0225321 (0.53%) / TP 0.0223079 (0.47%) | 0.0225389 SL | -0.56% | -0.33 | Bullish Harami
-pct4   | SHORT ZETA     15m | 27 Dec 17:06 |     3m | 0.0224133 -> SL 0.0225321 (0.53%) / TP 0.0223079 (0.47%) | 0.0225389 SL | -0.56% | -0.33 | Bullish Harami
-pct5   | SHORT ZETA     15m | 27 Dec 17:06 |     3m | 0.0224133 -> SL 0.0225321 (0.53%) / TP 0.0223079 (0.47%) | 0.0225389 SL | -0.56% | -0.33 | Bullish Harami
-pct1   | LONG  ALT      2h  | 27 Dec 17:06 |     0m | 0.0040142 -> SL 0.00399294 (0.53%) / TP 0.00403306 (0.47%) | 0.00399174 SL | -0.56% | -0.32 | Gravestone Doji
-pct2   | LONG  ALT      2h  | 27 Dec 17:06 |     0m | 0.0040142 -> SL 0.00399294 (0.53%) / TP 0.00403306 (0.47%) | 0.00399174 SL | -0.56% | -0.32 | Gravestone Doji
-pct3   | LONG  ALT      2h  | 27 Dec 17:06 |     0m | 0.0040142 -> SL 0.00399294 (0.53%) / TP 0.00403306 (0.47%) | 0.00399174 SL | -0.56% | -0.32 | Gravestone Doji
-pct4   | LONG  ALT      2h  | 27 Dec 17:06 |     0m | 0.0040142 -> SL 0.00399294 (0.53%) / TP 0.00403306 (0.47%) | 0.00399174 SL | -0.56% | -0.32 | Gravestone Doji
-pct5   | LONG  ALT      2h  | 27 Dec 17:06 |     0m | 0.0040142 -> SL 0.00399294 (0.53%) / TP 0.00403306 (0.47%) | 0.00399174 SL | -0.56% | -0.32 | Gravestone Doji
-pct1   | LONG  BSV      15m | 27 Dec 17:06 |    17m | 14.0653 -> SL 13.9908 (0.53%) / TP 14.1314 (0.47%) | 14.1272 TP | +0.44% | +0.17 | Shooting Star
-pct2   | LONG  BSV      15m | 27 Dec 17:06 |    17m | 14.0653 -> SL 13.9908 (0.53%) / TP 14.1314 (0.47%) | 14.1272 TP | +0.44% | +0.17 | Shooting Star
-pct3   | LONG  BSV      15m | 27 Dec 17:06 |    17m | 14.0653 -> SL 13.9908 (0.53%) / TP 14.1314 (0.47%) | 14.1272 TP | +0.44% | +0.17 | Shooting Star
-pct4   | LONG  BSV      15m | 27 Dec 17:06 |    17m | 14.0653 -> SL 13.9908 (0.53%) / TP 14.1314 (0.47%) | 14.1272 TP | +0.44% | +0.17 | Shooting Star
-pct5   | LONG  BSV      15m | 27 Dec 17:06 |    17m | 14.0653 -> SL 13.9908 (0.53%) / TP 14.1314 (0.47%) | 14.1272 TP | +0.44% | +0.17 | Shooting Star
-pct1   | LONG  XPL      15m | 27 Dec 17:06 |    36m | 0.0244213 -> SL 0.0242919 (0.53%) / TP 0.0245361 (0.47%) | 0.0242846 SL | -0.56% | -0.32 | Shooting Star
-pct2   | LONG  XPL      15m | 27 Dec 17:06 |    36m | 0.0244213 -> SL 0.0242919 (0.53%) / TP 0.0245361 (0.47%) | 0.0242846 SL | -0.56% | -0.32 | Shooting Star
-pct3   | LONG  XPL      15m | 27 Dec 17:06 |    36m | 0.0244213 -> SL 0.0242919 (0.53%) / TP 0.0245361 (0.47%) | 0.0242846 SL | -0.56% | -0.32 | Shooting Star
-pct4   | LONG  XPL      15m | 27 Dec 17:06 |    36m | 0.0244213 -> SL 0.0242919 (0.53%) / TP 0.0245361 (0.47%) | 0.0242846 SL | -0.56% | -0.32 | Shooting Star
-pct5   | LONG  XPL      15m | 27 Dec 17:06 |    36m | 0.0244213 -> SL 0.0242919 (0.53%) / TP 0.0245361 (0.47%) | 0.0242846 SL | -0.56% | -0.32 | Shooting Star
-channel| SHORT ZETA     15m | 27 Dec 17:06 |    30m | 0.0224133 -> SL 0.0226365 (1.00%) / TP 0.0222035 (0.94%) | 0.0226433 SL | -1.03% | -0.56 | Bullish Harami
-rr1    | SHORT ZETA     15m | 27 Dec 17:06 |    30m | 0.0224133 -> SL 0.0226365 (1.00%) / TP 0.0222035 (0.94%) | 0.0226433 SL | -1.03% | -0.56 | Bullish Harami
-pct1   | LONG  0G       2h  | 27 Dec 17:06 |    33m | 0.0694108 -> SL 0.069043 (0.53%) / TP 0.0697369 (0.47%) | 0.069716 TP | +0.44% | +0.17 | Bearish Engulfing
-pct2   | LONG  0G       2h  | 27 Dec 17:06 |    33m | 0.0694108 -> SL 0.069043 (0.53%) / TP 0.0697369 (0.47%) | 0.069716 TP | +0.44% | +0.17 | Bearish Engulfing
-pct3   | LONG  0G       2h  | 27 Dec 17:06 |    33m | 0.0694108 -> SL 0.069043 (0.53%) / TP 0.0697369 (0.47%) | 0.069716 TP | +0.44% | +0.17 | Bearish Engulfing
-pct4   | LONG  0G       2h  | 27 Dec 17:06 |    33m | 0.0694108 -> SL 0.069043 (0.53%) / TP 0.0697369 (0.47%) | 0.069716 TP | +0.44% | +0.17 | Bearish Engulfing
-pct5   | LONG  0G       2h  | 27 Dec 17:06 |    33m | 0.0694108 -> SL 0.069043 (0.53%) / TP 0.0697369 (0.47%) | 0.069716 TP | +0.44% | +0.17 | Bearish Engulfing
-pct1   | LONG  VIRTUAL  2h  | 27 Dec 17:06 |    87m | 0.320176 -> SL 0.31848 (0.53%) / TP 0.32168 (0.47%) | 0.321584 TP | +0.44% | +0.17 | Bearish Engulfing
-pct2   | LONG  VIRTUAL  2h  | 27 Dec 17:06 |    87m | 0.320176 -> SL 0.31848 (0.53%) / TP 0.32168 (0.47%) | 0.321584 TP | +0.44% | +0.17 | Bearish Engulfing
-pct3   | LONG  VIRTUAL  2h  | 27 Dec 17:06 |    87m | 0.320176 -> SL 0.31848 (0.53%) / TP 0.32168 (0.47%) | 0.321584 TP | +0.44% | +0.17 | Bearish Engulfing
-pct4   | LONG  VIRTUAL  2h  | 27 Dec 17:06 |    87m | 0.320176 -> SL 0.31848 (0.53%) / TP 0.32168 (0.47%) | 0.321584 TP | +0.44% | +0.17 | Bearish Engulfing
-pct5   | LONG  VIRTUAL  2h  | 27 Dec 17:06 |    87m | 0.320176 -> SL 0.31848 (0.53%) / TP 0.32168 (0.47%) | 0.321584 TP | +0.44% | +0.17 | Bearish Engulfing
-channel| LONG  NEAR     2h  | 27 Dec 17:06 |   116m | 2.22977 -> SL 2.1807 (2.20%) / TP 2.2775 (2.14%) | 2.18005 SL | -2.23% | -1.16 | Tweezer Top
-rr1    | LONG  NEAR     2h  | 27 Dec 17:06 |   116m | 2.22977 -> SL 2.1807 (2.20%) / TP 2.2775 (2.14%) | 2.18005 SL | -2.23% | -1.16 | Tweezer Top
-pct1   | LONG  NEAR     2h  | 27 Dec 17:06 |   115m | 2.22977 -> SL 2.21795 (0.53%) / TP 2.24025 (0.47%) | 2.21729 SL | -0.56% | -0.32 | Tweezer Top
-pct2   | LONG  NEAR     2h  | 27 Dec 17:06 |   115m | 2.22977 -> SL 2.21795 (0.53%) / TP 2.24025 (0.47%) | 2.21729 SL | -0.56% | -0.32 | Tweezer Top
-pct3   | LONG  NEAR     2h  | 27 Dec 17:06 |   115m | 2.22977 -> SL 2.21795 (0.53%) / TP 2.24025 (0.47%) | 2.21729 SL | -0.56% | -0.32 | Tweezer Top
-pct4   | LONG  NEAR     2h  | 27 Dec 17:06 |   115m | 2.22977 -> SL 2.21795 (0.53%) / TP 2.24025 (0.47%) | 2.21729 SL | -0.56% | -0.32 | Tweezer Top
-pct5   | LONG  NEAR     2h  | 27 Dec 17:06 |   115m | 2.22977 -> SL 2.21795 (0.53%) / TP 2.24025 (0.47%) | 2.21729 SL | -0.56% | -0.32 | Tweezer Top
-channel| SHORT CRV      15m | 27 Dec 17:06 |   115m | 0.137769 -> SL 0.138592 (0.60%) / TP 0.137028 (0.54%) | 0.137069 TP | +0.51% | +0.21 | Inverted Hammer
-rr1    | SHORT CRV      15m | 27 Dec 17:06 |   115m | 0.137769 -> SL 0.138592 (0.60%) / TP 0.137028 (0.54%) | 0.137069 TP | +0.51% | +0.21 | Inverted Hammer
-pct1   | SHORT CRV      15m | 27 Dec 17:06 |   115m | 0.137769 -> SL 0.138499 (0.53%) / TP 0.137121 (0.47%) | 0.137162 TP | +0.44% | +0.18 | Inverted Hammer
-pct2   | SHORT CRV      15m | 27 Dec 17:06 |   115m | 0.137769 -> SL 0.138499 (0.53%) / TP 0.137121 (0.47%) | 0.137162 TP | +0.44% | +0.18 | Inverted Hammer
-pct3   | SHORT CRV      15m | 27 Dec 17:06 |   115m | 0.137769 -> SL 0.138499 (0.53%) / TP 0.137121 (0.47%) | 0.137162 TP | +0.44% | +0.18 | Inverted Hammer
-pct4   | SHORT CRV      15m | 27 Dec 17:06 |   115m | 0.137769 -> SL 0.138499 (0.53%) / TP 0.137121 (0.47%) | 0.137162 TP | +0.44% | +0.18 | Inverted Hammer
-pct5   | SHORT CRV      15m | 27 Dec 17:06 |   115m | 0.137769 -> SL 0.138499 (0.53%) / TP 0.137121 (0.47%) | 0.137162 TP | +0.44% | +0.18 | Inverted Hammer
-channel| SHORT kBONK    2h  | 27 Dec 17:06 |   116m | 0.00193642 -> SL 0.00196337 (1.39%) / TP 0.00191063 (1.33%) | 0.0019112 TP | +1.30% | +0.61 | Inverted Hammer
-rr1    | SHORT kBONK    2h  | 27 Dec 17:06 |   116m | 0.00193642 -> SL 0.00196337 (1.39%) / TP 0.00191063 (1.33%) | 0.0019112 TP | +1.30% | +0.61 | Inverted Hammer
-pct1   | SHORT kBONK    2h  | 27 Dec 17:06 |   116m | 0.00193642 -> SL 0.00194668 (0.53%) / TP 0.00192732 (0.47%) | 0.00192789 TP | +0.44% | +0.18 | Inverted Hammer
-pct2   | SHORT kBONK    2h  | 27 Dec 17:06 |   116m | 0.00193642 -> SL 0.00194668 (0.53%) / TP 0.00192732 (0.47%) | 0.00192789 TP | +0.44% | +0.18 | Inverted Hammer
-pct3   | SHORT kBONK    2h  | 27 Dec 17:06 |   116m | 0.00193642 -> SL 0.00194668 (0.53%) / TP 0.00192732 (0.47%) | 0.00192789 TP | +0.44% | +0.18 | Inverted Hammer
-pct4   | SHORT kBONK    2h  | 27 Dec 17:06 |   116m | 0.00193642 -> SL 0.00194668 (0.53%) / TP 0.00192732 (0.47%) | 0.00192789 TP | +0.44% | +0.18 | Inverted Hammer
-pct5   | SHORT kBONK    2h  | 27 Dec 17:06 |   116m | 0.00193642 -> SL 0.00194668 (0.53%) / TP 0.00192732 (0.47%) | 0.00192789 TP | +0.44% | +0.18 | Inverted Hammer
-channel| SHORT MNT      30m | 27 Dec 17:06 |   116m | 0.195061 -> SL 0.196945 (0.97%) / TP 0.193295 (0.91%) | 0.193353 TP | +0.88% | +0.39 | Inverted Hammer
-rr1    | SHORT MNT      30m | 27 Dec 17:06 |   116m | 0.195061 -> SL 0.196945 (0.97%) / TP 0.193295 (0.91%) | 0.193353 TP | +0.88% | +0.39 | Inverted Hammer
-channel| LONG  EIGEN    30m | 27 Dec 17:06 |    99m | 0.0696209 -> SL 0.0689362 (0.98%) / TP 0.0702638 (0.92%) | 0.0702427 TP | +0.89% | +0.40 | Three Black Crows
-rr1    | LONG  EIGEN    30m | 27 Dec 17:06 |    99m | 0.0696209 -> SL 0.0689362 (0.98%) / TP 0.0702638 (0.92%) | 0.0702427 TP | +0.89% | +0.40 | Three Black Crows
-pct1   | LONG  EIGEN    30m | 27 Dec 17:06 |    98m | 0.0696209 -> SL 0.069252 (0.53%) / TP 0.069948 (0.47%) | 0.069927 TP | +0.44% | +0.17 | Three Black Crows
-pct2   | LONG  EIGEN    30m | 27 Dec 17:06 |    98m | 0.0696209 -> SL 0.069252 (0.53%) / TP 0.069948 (0.47%) | 0.069927 TP | +0.44% | +0.17 | Three Black Crows
-pct3   | LONG  EIGEN    30m | 27 Dec 17:06 |    98m | 0.0696209 -> SL 0.069252 (0.53%) / TP 0.069948 (0.47%) | 0.069927 TP | +0.44% | +0.17 | Three Black Crows
-pct4   | LONG  EIGEN    30m | 27 Dec 17:06 |    98m | 0.0696209 -> SL 0.069252 (0.53%) / TP 0.069948 (0.47%) | 0.069927 TP | +0.44% | +0.17 | Three Black Crows
-pct5   | LONG  EIGEN    30m | 27 Dec 17:06 |    98m | 0.0696209 -> SL 0.069252 (0.53%) / TP 0.069948 (0.47%) | 0.069927 TP | +0.44% | +0.17 | Three Black Crows
-pct1   | SHORT MNT      5m  | 27 Dec 17:36 |     4m | 0.193972 -> SL 0.195 (0.53%) / TP 0.19306 (0.47%) | 0.195059 SL | -0.56% | -0.33 | Three White Soldiers
-pct2   | SHORT MNT      5m  | 27 Dec 17:36 |     4m | 0.193972 -> SL 0.195 (0.53%) / TP 0.19306 (0.47%) | 0.195059 SL | -0.56% | -0.33 | Three White Soldiers
-pct3   | SHORT MNT      5m  | 27 Dec 17:36 |     4m | 0.193972 -> SL 0.195 (0.53%) / TP 0.19306 (0.47%) | 0.195059 SL | -0.56% | -0.33 | Three White Soldiers
-pct4   | SHORT MNT      5m  | 27 Dec 17:36 |     4m | 0.193972 -> SL 0.195 (0.53%) / TP 0.19306 (0.47%) | 0.195059 SL | -0.56% | -0.33 | Three White Soldiers
-pct5   | SHORT MNT      5m  | 27 Dec 17:36 |     4m | 0.193972 -> SL 0.195 (0.53%) / TP 0.19306 (0.47%) | 0.195059 SL | -0.56% | -0.33 | Three White Soldiers
-channel| SHORT STRK     1h  | 27 Dec 17:36 |    14m | 0.063301 -> SL 0.0645143 (1.92%) / TP 0.0621257 (1.86%) | 0.0621443 TP | +1.83% | +0.87 | Inverted Hammer
-rr1    | SHORT STRK     1h  | 27 Dec 17:36 |    14m | 0.063301 -> SL 0.0645143 (1.92%) / TP 0.0621257 (1.86%) | 0.0621443 TP | +1.83% | +0.87 | Inverted Hammer
-pct1   | SHORT STRK     1h  | 27 Dec 17:36 |     6m | 0.063301 -> SL 0.0636366 (0.53%) / TP 0.0630034 (0.47%) | 0.0630223 TP | +0.44% | +0.18 | Inverted Hammer
-pct2   | SHORT STRK     1h  | 27 Dec 17:36 |     6m | 0.063301 -> SL 0.0636366 (0.53%) / TP 0.0630034 (0.47%) | 0.0630223 TP | +0.44% | +0.18 | Inverted Hammer
-pct3   | SHORT STRK     1h  | 27 Dec 17:36 |     6m | 0.063301 -> SL 0.0636366 (0.53%) / TP 0.0630034 (0.47%) | 0.0630223 TP | +0.44% | +0.18 | Inverted Hammer
-pct4   | SHORT STRK     1h  | 27 Dec 17:36 |     6m | 0.063301 -> SL 0.0636366 (0.53%) / TP 0.0630034 (0.47%) | 0.0630223 TP | +0.44% | +0.18 | Inverted Hammer
-pct5   | SHORT STRK     1h  | 27 Dec 17:36 |     6m | 0.063301 -> SL 0.0636366 (0.53%) / TP 0.0630034 (0.47%) | 0.0630223 TP | +0.44% | +0.18 | Inverted Hammer
-pct1   | SHORT DOT      1h  | 27 Dec 17:36 |     7m | 0.538368 -> SL 0.541223 (0.53%) / TP 0.535837 (0.47%) | 0.541385 SL | -0.56% | -0.33 | Hammer
-pct2   | SHORT DOT      1h  | 27 Dec 17:36 |     7m | 0.538368 -> SL 0.541223 (0.53%) / TP 0.535837 (0.47%) | 0.541385 SL | -0.56% | -0.33 | Hammer
-pct3   | SHORT DOT      1h  | 27 Dec 17:36 |     7m | 0.538368 -> SL 0.541223 (0.53%) / TP 0.535837 (0.47%) | 0.541385 SL | -0.56% | -0.33 | Hammer
-pct4   | SHORT DOT      1h  | 27 Dec 17:36 |     7m | 0.538368 -> SL 0.541223 (0.53%) / TP 0.535837 (0.47%) | 0.541385 SL | -0.56% | -0.33 | Hammer
-pct5   | SHORT DOT      1h  | 27 Dec 17:36 |     7m | 0.538368 -> SL 0.541223 (0.53%) / TP 0.535837 (0.47%) | 0.541385 SL | -0.56% | -0.33 | Hammer
-channel| LONG  MELANIA  1h  | 27 Dec 17:36 |     1m | 0.0429629 -> SL 0.0429368 (0.06%) / TP 0.0429632 (0.00%) | 0.0429503 TP | -0.03% | -0.06 | Bearish Harami
-rr1    | LONG  MELANIA  1h  | 27 Dec 17:36 |     1m | 0.0429629 -> SL 0.0429368 (0.06%) / TP 0.0429632 (0.00%) | 0.0429503 TP | -0.03% | -0.06 | Bearish Harami
-pct1   | LONG  UMA      1h  | 27 Dec 17:36 |    87m | 0.212444 -> SL 0.211318 (0.53%) / TP 0.213442 (0.47%) | 0.211255 SL | -0.56% | -0.32 | Evening Star
-pct2   | LONG  UMA      1h  | 27 Dec 17:36 |    87m | 0.212444 -> SL 0.211318 (0.53%) / TP 0.213442 (0.47%) | 0.211255 SL | -0.56% | -0.32 | Evening Star
-pct3   | LONG  UMA      1h  | 27 Dec 17:36 |    87m | 0.212444 -> SL 0.211318 (0.53%) / TP 0.213442 (0.47%) | 0.211255 SL | -0.56% | -0.32 | Evening Star
-pct4   | LONG  UMA      1h  | 27 Dec 17:36 |    87m | 0.212444 -> SL 0.211318 (0.53%) / TP 0.213442 (0.47%) | 0.211255 SL | -0.56% | -0.32 | Evening Star
-pct5   | LONG  UMA      1h  | 27 Dec 17:36 |    87m | 0.212444 -> SL 0.211318 (0.53%) / TP 0.213442 (0.47%) | 0.211255 SL | -0.56% | -0.32 | Evening Star
-pct1   | SHORT ZEC      15m | 27 Dec 17:36 |    87m | 805.088 -> SL 809.357 (0.53%) / TP 801.303 (0.47%) | 801.544 TP | +0.44% | +0.18 | Bullish Engulfing
-pct2   | SHORT ZEC      15m | 27 Dec 17:36 |    87m | 805.088 -> SL 809.357 (0.53%) / TP 801.303 (0.47%) | 801.544 TP | +0.44% | +0.18 | Bullish Engulfing
-pct3   | SHORT ZEC      15m | 27 Dec 17:36 |    87m | 805.088 -> SL 809.357 (0.53%) / TP 801.303 (0.47%) | 801.544 TP | +0.44% | +0.18 | Bullish Engulfing
-pct4   | SHORT ZEC      15m | 27 Dec 17:36 |    87m | 805.088 -> SL 809.357 (0.53%) / TP 801.303 (0.47%) | 801.544 TP | +0.44% | +0.18 | Bullish Engulfing
-pct5   | SHORT ZEC      15m | 27 Dec 17:36 |    87m | 805.088 -> SL 809.357 (0.53%) / TP 801.303 (0.47%) | 801.544 TP | +0.44% | +0.18 | Bullish Engulfing
-channel| SHORT DOT      1h  | 27 Dec 17:36 |    87m | 0.538368 -> SL 0.546932 (1.59%) / TP 0.530128 (1.53%) | 0.530287 TP | +1.50% | +0.71 | Hammer
-rr1    | SHORT DOT      1h  | 27 Dec 17:36 |    87m | 0.538368 -> SL 0.546932 (1.59%) / TP 0.530128 (1.53%) | 0.530287 TP | +1.50% | +0.71 | Hammer
-channel| SHORT TIA      15m | 27 Dec 17:36 |    87m | 0.242647 -> SL 0.244189 (0.64%) / TP 0.241251 (0.58%) | 0.241323 TP | +0.55% | +0.23 | Tweezer Bottom
-rr1    | SHORT TIA      15m | 27 Dec 17:36 |    87m | 0.242647 -> SL 0.244189 (0.64%) / TP 0.241251 (0.58%) | 0.241323 TP | +0.55% | +0.23 | Tweezer Bottom
-pct1   | SHORT TIA      15m | 27 Dec 17:36 |    87m | 0.242647 -> SL 0.243934 (0.53%) / TP 0.241506 (0.47%) | 0.241579 TP | +0.44% | +0.18 | Tweezer Bottom
-pct2   | SHORT TIA      15m | 27 Dec 17:36 |    87m | 0.242647 -> SL 0.243934 (0.53%) / TP 0.241506 (0.47%) | 0.241579 TP | +0.44% | +0.18 | Tweezer Bottom
-pct3   | SHORT TIA      15m | 27 Dec 17:36 |    87m | 0.242647 -> SL 0.243934 (0.53%) / TP 0.241506 (0.47%) | 0.241579 TP | +0.44% | +0.18 | Tweezer Bottom
-pct4   | SHORT TIA      15m | 27 Dec 17:36 |    87m | 0.242647 -> SL 0.243934 (0.53%) / TP 0.241506 (0.47%) | 0.241579 TP | +0.44% | +0.18 | Tweezer Bottom
-pct5   | SHORT TIA      15m | 27 Dec 17:36 |    87m | 0.242647 -> SL 0.243934 (0.53%) / TP 0.241506 (0.47%) | 0.241579 TP | +0.44% | +0.18 | Tweezer Bottom
-pct1   | LONG  MELANIA  1h  | 27 Dec 17:36 |    87m | 0.0429629 -> SL 0.0427353 (0.53%) / TP 0.0431648 (0.47%) | 0.0427224 SL | -0.56% | -0.32 | Bearish Harami
-pct2   | LONG  MELANIA  1h  | 27 Dec 17:36 |    87m | 0.0429629 -> SL 0.0427353 (0.53%) / TP 0.0431648 (0.47%) | 0.0427224 SL | -0.56% | -0.32 | Bearish Harami
-pct3   | LONG  MELANIA  1h  | 27 Dec 17:36 |    87m | 0.0429629 -> SL 0.0427353 (0.53%) / TP 0.0431648 (0.47%) | 0.0427224 SL | -0.56% | -0.32 | Bearish Harami
-pct4   | LONG  MELANIA  1h  | 27 Dec 17:36 |    87m | 0.0429629 -> SL 0.0427353 (0.53%) / TP 0.0431648 (0.47%) | 0.0427224 SL | -0.56% | -0.32 | Bearish Harami
-pct5   | LONG  MELANIA  1h  | 27 Dec 17:36 |    87m | 0.0429629 -> SL 0.0427353 (0.53%) / TP 0.0431648 (0.47%) | 0.0427224 SL | -0.56% | -0.32 | Bearish Harami
-channel| LONG  ACE      1h  | 27 Dec 17:36 |    87m | 0.0608182 -> SL 0.0598721 (1.56%) / TP 0.0617279 (1.50%) | 0.0598541 SL | -1.59% | -0.84 | Evening Star
-rr1    | LONG  ACE      1h  | 27 Dec 17:36 |    87m | 0.0608182 -> SL 0.0598721 (1.56%) / TP 0.0617279 (1.50%) | 0.0598541 SL | -1.59% | -0.84 | Evening Star
-pct1   | LONG  ACE      1h  | 27 Dec 17:36 |    87m | 0.0608182 -> SL 0.060496 (0.53%) / TP 0.061104 (0.47%) | 0.0604779 SL | -0.56% | -0.32 | Evening Star
-pct2   | LONG  ACE      1h  | 27 Dec 17:36 |    87m | 0.0608182 -> SL 0.060496 (0.53%) / TP 0.061104 (0.47%) | 0.0604779 SL | -0.56% | -0.32 | Evening Star
-pct3   | LONG  ACE      1h  | 27 Dec 17:36 |    87m | 0.0608182 -> SL 0.060496 (0.53%) / TP 0.061104 (0.47%) | 0.0604779 SL | -0.56% | -0.32 | Evening Star
-pct4   | LONG  ACE      1h  | 27 Dec 17:36 |    87m | 0.0608182 -> SL 0.060496 (0.53%) / TP 0.061104 (0.47%) | 0.0604779 SL | -0.56% | -0.32 | Evening Star
-pct5   | LONG  ACE      1h  | 27 Dec 17:36 |    87m | 0.0608182 -> SL 0.060496 (0.53%) / TP 0.061104 (0.47%) | 0.0604779 SL | -0.56% | -0.32 | Evening Star
-pct1   | SHORT USUAL    30m | 27 Dec 17:36 |    76m | 0.010057 -> SL 0.0101103 (0.53%) / TP 0.0100097 (0.47%) | 0.0101133 SL | -0.56% | -0.33 | Dragonfly Doji
-pct2   | SHORT USUAL    30m | 27 Dec 17:36 |    76m | 0.010057 -> SL 0.0101103 (0.53%) / TP 0.0100097 (0.47%) | 0.0101133 SL | -0.56% | -0.33 | Dragonfly Doji
-pct3   | SHORT USUAL    30m | 27 Dec 17:36 |    76m | 0.010057 -> SL 0.0101103 (0.53%) / TP 0.0100097 (0.47%) | 0.0101133 SL | -0.56% | -0.33 | Dragonfly Doji
-pct4   | SHORT USUAL    30m | 27 Dec 17:36 |    76m | 0.010057 -> SL 0.0101103 (0.53%) / TP 0.0100097 (0.47%) | 0.0101133 SL | -0.56% | -0.33 | Dragonfly Doji
-pct5   | SHORT USUAL    30m | 27 Dec 17:36 |    76m | 0.010057 -> SL 0.0101103 (0.53%) / TP 0.0100097 (0.47%) | 0.0101133 SL | -0.56% | -0.33 | Dragonfly Doji
-pct1   | SHORT NEO      30m | 27 Dec 17:36 |    87m | 1.39668 -> SL 1.40409 (0.53%) / TP 1.39011 (0.47%) | 1.39053 TP | +0.44% | +0.18 | Bullish Engulfing
-pct2   | SHORT NEO      30m | 27 Dec 17:36 |    87m | 1.39668 -> SL 1.40409 (0.53%) / TP 1.39011 (0.47%) | 1.39053 TP | +0.44% | +0.18 | Bullish Engulfing
-pct3   | SHORT NEO      30m | 27 Dec 17:36 |    87m | 1.39668 -> SL 1.40409 (0.53%) / TP 1.39011 (0.47%) | 1.39053 TP | +0.44% | +0.18 | Bullish Engulfing
-pct4   | SHORT NEO      30m | 27 Dec 17:36 |    87m | 1.39668 -> SL 1.40409 (0.53%) / TP 1.39011 (0.47%) | 1.39053 TP | +0.44% | +0.18 | Bullish Engulfing
-pct5   | SHORT NEO      30m | 27 Dec 17:36 |    87m | 1.39668 -> SL 1.40409 (0.53%) / TP 1.39011 (0.47%) | 1.39053 TP | +0.44% | +0.18 | Bullish Engulfing
-pct1   | SHORT MNT      30m | 27 Dec 18:02 |    20m | 0.194662 -> SL 0.195694 (0.53%) / TP 0.193746 (0.47%) | 0.193805 TP | +0.44% | +0.18 | Tweezer Bottom
-pct2   | SHORT MNT      30m | 27 Dec 18:02 |    20m | 0.194662 -> SL 0.195694 (0.53%) / TP 0.193746 (0.47%) | 0.193805 TP | +0.44% | +0.18 | Tweezer Bottom
-pct3   | SHORT MNT      30m | 27 Dec 18:02 |    20m | 0.194662 -> SL 0.195694 (0.53%) / TP 0.193746 (0.47%) | 0.193805 TP | +0.44% | +0.18 | Tweezer Bottom
-pct4   | SHORT MNT      30m | 27 Dec 18:02 |    20m | 0.194662 -> SL 0.195694 (0.53%) / TP 0.193746 (0.47%) | 0.193805 TP | +0.44% | +0.18 | Tweezer Bottom
-pct5   | SHORT MNT      30m | 27 Dec 18:02 |    20m | 0.194662 -> SL 0.195694 (0.53%) / TP 0.193746 (0.47%) | 0.193805 TP | +0.44% | +0.18 | Tweezer Bottom
-channel| LONG  BTC      5m  | 27 Dec 18:02 |     1m | 49908 -> SL 49757.9 (0.30%) / TP 50028.1 (0.24%) | 49743 SL | -0.33% | -0.21 | Bearish Engulfing
-rr1    | LONG  BTC      5m  | 27 Dec 18:02 |     1m | 49908 -> SL 49757.9 (0.30%) / TP 50028.1 (0.24%) | 49743 SL | -0.33% | -0.21 | Bearish Engulfing
-channel| LONG  HYPE     5m  | 27 Dec 18:02 |     1m | 69.1107 -> SL 68.9974 (0.16%) / TP 69.1826 (0.10%) | 68.9767 SL | -0.19% | -0.14 | Bearish Engulfing
-rr1    | LONG  HYPE     5m  | 27 Dec 18:02 |     1m | 69.1107 -> SL 68.9974 (0.16%) / TP 69.1826 (0.10%) | 68.9767 SL | -0.19% | -0.14 | Bearish Engulfing
-pct1   | SHORT ME       5m  | 27 Dec 18:02 |    10m | 0.0297811 -> SL 0.0299389 (0.53%) / TP 0.0296411 (0.47%) | 0.0296499 TP | +0.44% | +0.18 | Hammer
-pct2   | SHORT ME       5m  | 27 Dec 18:02 |    10m | 0.0297811 -> SL 0.0299389 (0.53%) / TP 0.0296411 (0.47%) | 0.0296499 TP | +0.44% | +0.18 | Hammer
-pct3   | SHORT ME       5m  | 27 Dec 18:02 |    10m | 0.0297811 -> SL 0.0299389 (0.53%) / TP 0.0296411 (0.47%) | 0.0296499 TP | +0.44% | +0.18 | Hammer
-pct4   | SHORT ME       5m  | 27 Dec 18:02 |    10m | 0.0297811 -> SL 0.0299389 (0.53%) / TP 0.0296411 (0.47%) | 0.0296499 TP | +0.44% | +0.18 | Hammer
-pct5   | SHORT ME       5m  | 27 Dec 18:02 |    10m | 0.0297811 -> SL 0.0299389 (0.53%) / TP 0.0296411 (0.47%) | 0.0296499 TP | +0.44% | +0.18 | Hammer
-pct1   | SHORT AAVE     5m  | 27 Dec 18:02 |    61m | 95.6973 -> SL 96.2046 (0.53%) / TP 95.2474 (0.47%) | 95.2759 TP | +0.44% | +0.18 | Inverted Hammer
-pct2   | SHORT AAVE     5m  | 27 Dec 18:02 |    61m | 95.6973 -> SL 96.2046 (0.53%) / TP 95.2474 (0.47%) | 95.2759 TP | +0.44% | +0.18 | Inverted Hammer
-pct3   | SHORT AAVE     5m  | 27 Dec 18:02 |    61m | 95.6973 -> SL 96.2046 (0.53%) / TP 95.2474 (0.47%) | 95.2759 TP | +0.44% | +0.18 | Inverted Hammer
-pct4   | SHORT AAVE     5m  | 27 Dec 18:02 |    61m | 95.6973 -> SL 96.2046 (0.53%) / TP 95.2474 (0.47%) | 95.2759 TP | +0.44% | +0.18 | Inverted Hammer
-pct5   | SHORT AAVE     5m  | 27 Dec 18:02 |    61m | 95.6973 -> SL 96.2046 (0.53%) / TP 95.2474 (0.47%) | 95.2759 TP | +0.44% | +0.18 | Inverted Hammer
-pct1   | LONG  BTC      5m  | 27 Dec 18:02 |    61m | 49908 -> SL 49643.5 (0.53%) / TP 50142.5 (0.47%) | 49628.6 SL | -0.56% | -0.32 | Bearish Engulfing
-pct2   | LONG  BTC      5m  | 27 Dec 18:02 |    61m | 49908 -> SL 49643.5 (0.53%) / TP 50142.5 (0.47%) | 49628.6 SL | -0.56% | -0.32 | Bearish Engulfing
-pct3   | LONG  BTC      5m  | 27 Dec 18:02 |    61m | 49908 -> SL 49643.5 (0.53%) / TP 50142.5 (0.47%) | 49628.6 SL | -0.56% | -0.32 | Bearish Engulfing
-pct4   | LONG  BTC      5m  | 27 Dec 18:02 |    61m | 49908 -> SL 49643.5 (0.53%) / TP 50142.5 (0.47%) | 49628.6 SL | -0.56% | -0.32 | Bearish Engulfing
-pct5   | LONG  BTC      5m  | 27 Dec 18:02 |    61m | 49908 -> SL 49643.5 (0.53%) / TP 50142.5 (0.47%) | 49628.6 SL | -0.56% | -0.32 | Bearish Engulfing
-channel| SHORT ETH      30m | 27 Dec 18:02 |    61m | 1596.52 -> SL 1608.39 (0.74%) / TP 1585.61 (0.68%) | 1586.09 TP | +0.65% | +0.28 | Bullish Engulfing
-rr1    | SHORT ETH      30m | 27 Dec 18:02 |    61m | 1596.52 -> SL 1608.39 (0.74%) / TP 1585.61 (0.68%) | 1586.09 TP | +0.65% | +0.28 | Bullish Engulfing
-pct1   | SHORT ETH      30m | 27 Dec 18:02 |    61m | 1596.52 -> SL 1604.98 (0.53%) / TP 1589.02 (0.47%) | 1589.49 TP | +0.44% | +0.18 | Bullish Engulfing
-pct2   | SHORT ETH      30m | 27 Dec 18:02 |    61m | 1596.52 -> SL 1604.98 (0.53%) / TP 1589.02 (0.47%) | 1589.49 TP | +0.44% | +0.18 | Bullish Engulfing
-pct3   | SHORT ETH      30m | 27 Dec 18:02 |    61m | 1596.52 -> SL 1604.98 (0.53%) / TP 1589.02 (0.47%) | 1589.49 TP | +0.44% | +0.18 | Bullish Engulfing
-pct4   | SHORT ETH      30m | 27 Dec 18:02 |    61m | 1596.52 -> SL 1604.98 (0.53%) / TP 1589.02 (0.47%) | 1589.49 TP | +0.44% | +0.18 | Bullish Engulfing
-pct5   | SHORT ETH      30m | 27 Dec 18:02 |    61m | 1596.52 -> SL 1604.98 (0.53%) / TP 1589.02 (0.47%) | 1589.49 TP | +0.44% | +0.18 | Bullish Engulfing
-pct1   | LONG  HYPE     5m  | 27 Dec 18:02 |    61m | 69.1107 -> SL 68.7446 (0.53%) / TP 69.4355 (0.47%) | 68.7239 SL | -0.56% | -0.32 | Bearish Engulfing
-pct2   | LONG  HYPE     5m  | 27 Dec 18:02 |    61m | 69.1107 -> SL 68.7446 (0.53%) / TP 69.4355 (0.47%) | 68.7239 SL | -0.56% | -0.32 | Bearish Engulfing
-pct3   | LONG  HYPE     5m  | 27 Dec 18:02 |    61m | 69.1107 -> SL 68.7446 (0.53%) / TP 69.4355 (0.47%) | 68.7239 SL | -0.56% | -0.32 | Bearish Engulfing
-pct4   | LONG  HYPE     5m  | 27 Dec 18:02 |    61m | 69.1107 -> SL 68.7446 (0.53%) / TP 69.4355 (0.47%) | 68.7239 SL | -0.56% | -0.32 | Bearish Engulfing
-pct5   | LONG  HYPE     5m  | 27 Dec 18:02 |    61m | 69.1107 -> SL 68.7446 (0.53%) / TP 69.4355 (0.47%) | 68.7239 SL | -0.56% | -0.32 | Bearish Engulfing
-channel| SHORT STRK     1h  | 27 Dec 18:36 |     6m | 0.0624513 -> SL 0.0627518 (0.48%) / TP 0.0621882 (0.42%) | 0.0622069 TP | +0.39% | +0.15 | Hammer
-rr1    | SHORT STRK     1h  | 27 Dec 18:36 |     6m | 0.0624513 -> SL 0.0627518 (0.48%) / TP 0.0621882 (0.42%) | 0.0622069 TP | +0.39% | +0.15 | Hammer
-pct1   | SHORT STRK     1h  | 27 Dec 18:36 |    10m | 0.0624513 -> SL 0.0627823 (0.53%) / TP 0.0621577 (0.47%) | 0.0621763 TP | +0.44% | +0.18 | Hammer
-pct2   | SHORT STRK     1h  | 27 Dec 18:36 |    10m | 0.0624513 -> SL 0.0627823 (0.53%) / TP 0.0621577 (0.47%) | 0.0621763 TP | +0.44% | +0.18 | Hammer
-pct3   | SHORT STRK     1h  | 27 Dec 18:36 |    10m | 0.0624513 -> SL 0.0627823 (0.53%) / TP 0.0621577 (0.47%) | 0.0621763 TP | +0.44% | +0.18 | Hammer
-pct4   | SHORT STRK     1h  | 27 Dec 18:36 |    10m | 0.0624513 -> SL 0.0627823 (0.53%) / TP 0.0621577 (0.47%) | 0.0621763 TP | +0.44% | +0.18 | Hammer
-pct5   | SHORT STRK     1h  | 27 Dec 18:36 |    10m | 0.0624513 -> SL 0.0627823 (0.53%) / TP 0.0621577 (0.47%) | 0.0621763 TP | +0.44% | +0.18 | Hammer
-channel| SHORT XPL      30m | 27 Dec 18:36 |    26m | 0.0243107 -> SL 0.0246599 (1.44%) / TP 0.0239761 (1.38%) | 0.0239833 TP | +1.35% | +0.63 | Bullish Harami
-rr1    | SHORT XPL      30m | 27 Dec 18:36 |    26m | 0.0243107 -> SL 0.0246599 (1.44%) / TP 0.0239761 (1.38%) | 0.0239833 TP | +1.35% | +0.63 | Bullish Harami
-pct1   | SHORT XPL      30m | 27 Dec 18:36 |    25m | 0.0243107 -> SL 0.0244396 (0.53%) / TP 0.0241964 (0.47%) | 0.0242037 TP | +0.44% | +0.18 | Bullish Harami
-pct2   | SHORT XPL      30m | 27 Dec 18:36 |    25m | 0.0243107 -> SL 0.0244396 (0.53%) / TP 0.0241964 (0.47%) | 0.0242037 TP | +0.44% | +0.18 | Bullish Harami
-pct3   | SHORT XPL      30m | 27 Dec 18:36 |    25m | 0.0243107 -> SL 0.0244396 (0.53%) / TP 0.0241964 (0.47%) | 0.0242037 TP | +0.44% | +0.18 | Bullish Harami
-pct4   | SHORT XPL      30m | 27 Dec 18:36 |    25m | 0.0243107 -> SL 0.0244396 (0.53%) / TP 0.0241964 (0.47%) | 0.0242037 TP | +0.44% | +0.18 | Bullish Harami
-pct5   | SHORT XPL      30m | 27 Dec 18:36 |    25m | 0.0243107 -> SL 0.0244396 (0.53%) / TP 0.0241964 (0.47%) | 0.0242037 TP | +0.44% | +0.18 | Bullish Harami
-pct1   | SHORT TRUMP    30m | 27 Dec 18:36 |    25m | 0.759792 -> SL 0.76382 (0.53%) / TP 0.75622 (0.47%) | 0.756447 TP | +0.44% | +0.18 | Bullish Engulfing
-pct2   | SHORT TRUMP    30m | 27 Dec 18:36 |    25m | 0.759792 -> SL 0.76382 (0.53%) / TP 0.75622 (0.47%) | 0.756447 TP | +0.44% | +0.18 | Bullish Engulfing
-pct3   | SHORT TRUMP    30m | 27 Dec 18:36 |    25m | 0.759792 -> SL 0.76382 (0.53%) / TP 0.75622 (0.47%) | 0.756447 TP | +0.44% | +0.18 | Bullish Engulfing
-pct4   | SHORT TRUMP    30m | 27 Dec 18:36 |    25m | 0.759792 -> SL 0.76382 (0.53%) / TP 0.75622 (0.47%) | 0.756447 TP | +0.44% | +0.18 | Bullish Engulfing
-pct5   | SHORT TRUMP    30m | 27 Dec 18:36 |    25m | 0.759792 -> SL 0.76382 (0.53%) / TP 0.75622 (0.47%) | 0.756447 TP | +0.44% | +0.18 | Bullish Engulfing
+pct1   | SHORT MON      5m  | 28 Dec 17:06 |     1m | 0.00882935 -> SL 0.00887616 (0.53%) / TP 0.00878784 (0.47%) | 0.00879048 TP | +0.44% | +0.18 | Bullish Engulfing
+pct2   | SHORT MON      5m  | 28 Dec 17:06 |     1m | 0.00882935 -> SL 0.00887616 (0.53%) / TP 0.00878784 (0.47%) | 0.00879048 TP | +0.44% | +0.18 | Bullish Engulfing
+pct3   | SHORT MON      5m  | 28 Dec 17:06 |     1m | 0.00882935 -> SL 0.00887616 (0.53%) / TP 0.00878784 (0.47%) | 0.00879048 TP | +0.44% | +0.18 | Bullish Engulfing
+pct4   | SHORT MON      5m  | 28 Dec 17:06 |     1m | 0.00882935 -> SL 0.00887616 (0.53%) / TP 0.00878784 (0.47%) | 0.00879048 TP | +0.44% | +0.18 | Bullish Engulfing
+pct5   | SHORT MON      5m  | 28 Dec 17:06 |     1m | 0.00882935 -> SL 0.00887616 (0.53%) / TP 0.00878784 (0.47%) | 0.00879048 TP | +0.44% | +0.18 | Bullish Engulfing
+pct1   | SHORT KAS      30m | 28 Dec 17:06 |    18m | 0.0225492 -> SL 0.0226688 (0.53%) / TP 0.0224432 (0.47%) | 0.02245 TP | +0.44% | +0.18 | Hammer
+pct2   | SHORT KAS      30m | 28 Dec 17:06 |    18m | 0.0225492 -> SL 0.0226688 (0.53%) / TP 0.0224432 (0.47%) | 0.02245 TP | +0.44% | +0.18 | Hammer
+pct3   | SHORT KAS      30m | 28 Dec 17:06 |    18m | 0.0225492 -> SL 0.0226688 (0.53%) / TP 0.0224432 (0.47%) | 0.02245 TP | +0.44% | +0.18 | Hammer
+pct4   | SHORT KAS      30m | 28 Dec 17:06 |    18m | 0.0225492 -> SL 0.0226688 (0.53%) / TP 0.0224432 (0.47%) | 0.02245 TP | +0.44% | +0.18 | Hammer
+pct5   | SHORT KAS      30m | 28 Dec 17:06 |    18m | 0.0225492 -> SL 0.0226688 (0.53%) / TP 0.0224432 (0.47%) | 0.02245 TP | +0.44% | +0.18 | Hammer
+channel| SHORT GRASS    1h  | 28 Dec 17:06 |    21m | 0.29958 -> SL 0.308289 (2.91%) / TP 0.291051 (2.85%) | 0.291138 TP | +2.82% | +1.36 | Inverted Hammer
+rr1    | SHORT GRASS    1h  | 28 Dec 17:06 |    21m | 0.29958 -> SL 0.308289 (2.91%) / TP 0.291051 (2.85%) | 0.291138 TP | +2.82% | +1.36 | Inverted Hammer
+pct1   | SHORT GRASS    1h  | 28 Dec 17:06 |    13m | 0.29958 -> SL 0.301168 (0.53%) / TP 0.298172 (0.47%) | 0.298261 TP | +0.44% | +0.18 | Inverted Hammer
+pct2   | SHORT GRASS    1h  | 28 Dec 17:06 |    13m | 0.29958 -> SL 0.301168 (0.53%) / TP 0.298172 (0.47%) | 0.298261 TP | +0.44% | +0.18 | Inverted Hammer
+pct3   | SHORT GRASS    1h  | 28 Dec 17:06 |    13m | 0.29958 -> SL 0.301168 (0.53%) / TP 0.298172 (0.47%) | 0.298261 TP | +0.44% | +0.18 | Inverted Hammer
+pct4   | SHORT GRASS    1h  | 28 Dec 17:06 |    13m | 0.29958 -> SL 0.301168 (0.53%) / TP 0.298172 (0.47%) | 0.298261 TP | +0.44% | +0.18 | Inverted Hammer
+pct5   | SHORT GRASS    1h  | 28 Dec 17:06 |    13m | 0.29958 -> SL 0.301168 (0.53%) / TP 0.298172 (0.47%) | 0.298261 TP | +0.44% | +0.18 | Inverted Hammer
+channel| SHORT XLM      15m | 28 Dec 17:06 |     5m | 0.110447 -> SL 0.110791 (0.31%) / TP 0.110169 (0.25%) | 0.110202 TP | +0.22% | +0.07 | Morning Star
+rr1    | SHORT XLM      15m | 28 Dec 17:06 |     5m | 0.110447 -> SL 0.110791 (0.31%) / TP 0.110169 (0.25%) | 0.110202 TP | +0.22% | +0.07 | Morning Star
+pct1   | SHORT XLM      15m | 28 Dec 17:06 |    12m | 0.110447 -> SL 0.111032 (0.53%) / TP 0.109928 (0.47%) | 0.109961 TP | +0.44% | +0.18 | Morning Star
+pct2   | SHORT XLM      15m | 28 Dec 17:06 |    12m | 0.110447 -> SL 0.111032 (0.53%) / TP 0.109928 (0.47%) | 0.109961 TP | +0.44% | +0.18 | Morning Star
+pct3   | SHORT XLM      15m | 28 Dec 17:06 |    12m | 0.110447 -> SL 0.111032 (0.53%) / TP 0.109928 (0.47%) | 0.109961 TP | +0.44% | +0.18 | Morning Star
+pct4   | SHORT XLM      15m | 28 Dec 17:06 |    12m | 0.110447 -> SL 0.111032 (0.53%) / TP 0.109928 (0.47%) | 0.109961 TP | +0.44% | +0.18 | Morning Star
+pct5   | SHORT XLM      15m | 28 Dec 17:06 |    12m | 0.110447 -> SL 0.111032 (0.53%) / TP 0.109928 (0.47%) | 0.109961 TP | +0.44% | +0.18 | Morning Star
+pct1   | SHORT BABY     30m | 28 Dec 17:06 |    26m | 0.00463561 -> SL 0.00466018 (0.53%) / TP 0.00461382 (0.47%) | 0.0046152 TP | +0.44% | +0.18 | Bullish Engulfing
+pct2   | SHORT BABY     30m | 28 Dec 17:06 |    26m | 0.00463561 -> SL 0.00466018 (0.53%) / TP 0.00461382 (0.47%) | 0.0046152 TP | +0.44% | +0.18 | Bullish Engulfing
+pct3   | SHORT BABY     30m | 28 Dec 17:06 |    26m | 0.00463561 -> SL 0.00466018 (0.53%) / TP 0.00461382 (0.47%) | 0.0046152 TP | +0.44% | +0.18 | Bullish Engulfing
+pct4   | SHORT BABY     30m | 28 Dec 17:06 |    26m | 0.00463561 -> SL 0.00466018 (0.53%) / TP 0.00461382 (0.47%) | 0.0046152 TP | +0.44% | +0.18 | Bullish Engulfing
+pct5   | SHORT BABY     30m | 28 Dec 17:06 |    26m | 0.00463561 -> SL 0.00466018 (0.53%) / TP 0.00461382 (0.47%) | 0.0046152 TP | +0.44% | +0.18 | Bullish Engulfing
+channel| SHORT GRIFFAIN 15m | 28 Dec 17:06 |    10m | 0.00846046 -> SL 0.00850836 (0.57%) / TP 0.00841764 (0.51%) | 0.00842017 TP | +0.48% | +0.19 | Morning Star
+rr1    | SHORT GRIFFAIN 15m | 28 Dec 17:06 |    10m | 0.00846046 -> SL 0.00850836 (0.57%) / TP 0.00841764 (0.51%) | 0.00842017 TP | +0.48% | +0.19 | Morning Star
+pct1   | SHORT GRIFFAIN 15m | 28 Dec 17:06 |     9m | 0.00846046 -> SL 0.00850531 (0.53%) / TP 0.00842069 (0.47%) | 0.00842321 TP | +0.44% | +0.18 | Morning Star
+pct2   | SHORT GRIFFAIN 15m | 28 Dec 17:06 |     9m | 0.00846046 -> SL 0.00850531 (0.53%) / TP 0.00842069 (0.47%) | 0.00842321 TP | +0.44% | +0.18 | Morning Star
+pct3   | SHORT GRIFFAIN 15m | 28 Dec 17:06 |     9m | 0.00846046 -> SL 0.00850531 (0.53%) / TP 0.00842069 (0.47%) | 0.00842321 TP | +0.44% | +0.18 | Morning Star
+pct4   | SHORT GRIFFAIN 15m | 28 Dec 17:06 |     9m | 0.00846046 -> SL 0.00850531 (0.53%) / TP 0.00842069 (0.47%) | 0.00842321 TP | +0.44% | +0.18 | Morning Star
+pct5   | SHORT GRIFFAIN 15m | 28 Dec 17:06 |     9m | 0.00846046 -> SL 0.00850531 (0.53%) / TP 0.00842069 (0.47%) | 0.00842321 TP | +0.44% | +0.18 | Morning Star
+channel| SHORT SAGA     30m | 28 Dec 17:06 |     1m | 0.00974708 -> SL 0.00982251 (0.77%) / TP 0.00967749 (0.71%) | 0.00982546 SL | -0.80% | -0.45 | Tweezer Bottom
+rr1    | SHORT SAGA     30m | 28 Dec 17:06 |     1m | 0.00974708 -> SL 0.00982251 (0.77%) / TP 0.00967749 (0.71%) | 0.00982546 SL | -0.80% | -0.45 | Tweezer Bottom
+pct1   | SHORT SAGA     30m | 28 Dec 17:06 |     1m | 0.00974708 -> SL 0.00979875 (0.53%) / TP 0.00970125 (0.47%) | 0.00980169 SL | -0.56% | -0.33 | Tweezer Bottom
+pct2   | SHORT SAGA     30m | 28 Dec 17:06 |     1m | 0.00974708 -> SL 0.00979875 (0.53%) / TP 0.00970125 (0.47%) | 0.00980169 SL | -0.56% | -0.33 | Tweezer Bottom
+pct3   | SHORT SAGA     30m | 28 Dec 17:06 |     1m | 0.00974708 -> SL 0.00979875 (0.53%) / TP 0.00970125 (0.47%) | 0.00980169 SL | -0.56% | -0.33 | Tweezer Bottom
+pct4   | SHORT SAGA     30m | 28 Dec 17:06 |     1m | 0.00974708 -> SL 0.00979875 (0.53%) / TP 0.00970125 (0.47%) | 0.00980169 SL | -0.56% | -0.33 | Tweezer Bottom
+pct5   | SHORT SAGA     30m | 28 Dec 17:06 |     1m | 0.00974708 -> SL 0.00979875 (0.53%) / TP 0.00970125 (0.47%) | 0.00980169 SL | -0.56% | -0.33 | Tweezer Bottom
+pct1   | SHORT ADA      30m | 28 Dec 17:06 |    53m | 0.123233 -> SL 0.123886 (0.53%) / TP 0.122654 (0.47%) | 0.12269 TP | +0.44% | +0.18 | Bullish Engulfing
+pct2   | SHORT ADA      30m | 28 Dec 17:06 |    53m | 0.123233 -> SL 0.123886 (0.53%) / TP 0.122654 (0.47%) | 0.12269 TP | +0.44% | +0.18 | Bullish Engulfing
+pct3   | SHORT ADA      30m | 28 Dec 17:06 |    53m | 0.123233 -> SL 0.123886 (0.53%) / TP 0.122654 (0.47%) | 0.12269 TP | +0.44% | +0.18 | Bullish Engulfing
+pct4   | SHORT ADA      30m | 28 Dec 17:06 |    53m | 0.123233 -> SL 0.123886 (0.53%) / TP 0.122654 (0.47%) | 0.12269 TP | +0.44% | +0.18 | Bullish Engulfing
+pct5   | SHORT ADA      30m | 28 Dec 17:06 |    53m | 0.123233 -> SL 0.123886 (0.53%) / TP 0.122654 (0.47%) | 0.12269 TP | +0.44% | +0.18 | Bullish Engulfing
+pct1   | LONG  SKY      30m | 28 Dec 17:06 |    34m | 0.0450735 -> SL 0.0448347 (0.53%) / TP 0.0452853 (0.47%) | 0.0452717 TP | +0.44% | +0.17 | Hanging Man
+pct2   | LONG  SKY      30m | 28 Dec 17:06 |    34m | 0.0450735 -> SL 0.0448347 (0.53%) / TP 0.0452853 (0.47%) | 0.0452717 TP | +0.44% | +0.17 | Hanging Man
+pct3   | LONG  SKY      30m | 28 Dec 17:06 |    34m | 0.0450735 -> SL 0.0448347 (0.53%) / TP 0.0452853 (0.47%) | 0.0452717 TP | +0.44% | +0.17 | Hanging Man
+pct4   | LONG  SKY      30m | 28 Dec 17:06 |    34m | 0.0450735 -> SL 0.0448347 (0.53%) / TP 0.0452853 (0.47%) | 0.0452717 TP | +0.44% | +0.17 | Hanging Man
+pct5   | LONG  SKY      30m | 28 Dec 17:06 |    34m | 0.0450735 -> SL 0.0448347 (0.53%) / TP 0.0452853 (0.47%) | 0.0452717 TP | +0.44% | +0.17 | Hanging Man
+channel| SHORT BABY     30m | 28 Dec 17:06 |    41m | 0.00463561 -> SL 0.00468751 (1.12%) / TP 0.00458649 (1.06%) | 0.00458787 TP | +1.03% | +0.47 | Bullish Engulfing
+rr1    | SHORT BABY     30m | 28 Dec 17:06 |    41m | 0.00463561 -> SL 0.00468751 (1.12%) / TP 0.00458649 (1.06%) | 0.00458787 TP | +1.03% | +0.47 | Bullish Engulfing
+pct1   | LONG  STBL     1h  | 28 Dec 17:06 |    35m | 0.013438 -> SL 0.0133668 (0.53%) / TP 0.0135012 (0.47%) | 0.0133628 SL | -0.56% | -0.32 | Shooting Star
+pct2   | LONG  STBL     1h  | 28 Dec 17:06 |    35m | 0.013438 -> SL 0.0133668 (0.53%) / TP 0.0135012 (0.47%) | 0.0133628 SL | -0.56% | -0.32 | Shooting Star
+pct3   | LONG  STBL     1h  | 28 Dec 17:06 |    35m | 0.013438 -> SL 0.0133668 (0.53%) / TP 0.0135012 (0.47%) | 0.0133628 SL | -0.56% | -0.32 | Shooting Star
+pct4   | LONG  STBL     1h  | 28 Dec 17:06 |    35m | 0.013438 -> SL 0.0133668 (0.53%) / TP 0.0135012 (0.47%) | 0.0133628 SL | -0.56% | -0.32 | Shooting Star
+pct5   | LONG  STBL     1h  | 28 Dec 17:06 |    35m | 0.013438 -> SL 0.0133668 (0.53%) / TP 0.0135012 (0.47%) | 0.0133628 SL | -0.56% | -0.32 | Shooting Star
+channel| SHORT NEO      1h  | 28 Dec 17:06 |    86m | 1.3465 -> SL 1.35235 (0.43%) / TP 1.34145 (0.37%) | 1.35276 SL | -0.46% | -0.28 | Inverted Hammer
+rr1    | SHORT NEO      1h  | 28 Dec 17:06 |    86m | 1.3465 -> SL 1.35235 (0.43%) / TP 1.34145 (0.37%) | 1.35276 SL | -0.46% | -0.28 | Inverted Hammer
+pct1   | SHORT NEO      1h  | 28 Dec 17:06 |    86m | 1.3465 -> SL 1.35363 (0.53%) / TP 1.34017 (0.47%) | 1.35404 SL | -0.56% | -0.33 | Inverted Hammer
+pct2   | SHORT NEO      1h  | 28 Dec 17:06 |    86m | 1.3465 -> SL 1.35363 (0.53%) / TP 1.34017 (0.47%) | 1.35404 SL | -0.56% | -0.33 | Inverted Hammer
+pct3   | SHORT NEO      1h  | 28 Dec 17:06 |    86m | 1.3465 -> SL 1.35363 (0.53%) / TP 1.34017 (0.47%) | 1.35404 SL | -0.56% | -0.33 | Inverted Hammer
+pct4   | SHORT NEO      1h  | 28 Dec 17:06 |    86m | 1.3465 -> SL 1.35363 (0.53%) / TP 1.34017 (0.47%) | 1.35404 SL | -0.56% | -0.33 | Inverted Hammer
+pct5   | SHORT NEO      1h  | 28 Dec 17:06 |    86m | 1.3465 -> SL 1.35363 (0.53%) / TP 1.34017 (0.47%) | 1.35404 SL | -0.56% | -0.33 | Inverted Hammer
+channel| SHORT TURBO    5m  | 28 Dec 17:06 |   105m | 0.000437869 -> SL 0.000439945 (0.47%) / TP 0.000436055 (0.41%) | 0.000440077 SL | -0.50% | -0.30 | Tweezer Bottom
+rr1    | SHORT TURBO    5m  | 28 Dec 17:06 |   105m | 0.000437869 -> SL 0.000439945 (0.47%) / TP 0.000436055 (0.41%) | 0.000440077 SL | -0.50% | -0.30 | Tweezer Bottom
+channel| SHORT MON      5m  | 28 Dec 17:06 |   155m | 0.00882935 -> SL 0.00902731 (2.24%) / TP 0.00863669 (2.18%) | 0.00903002 SL | -2.27% | -1.18 | Bullish Engulfing
+rr1    | SHORT MON      5m  | 28 Dec 17:06 |   155m | 0.00882935 -> SL 0.00902731 (2.24%) / TP 0.00863669 (2.18%) | 0.00903002 SL | -2.27% | -1.18 | Bullish Engulfing
+pct1   | SHORT BABY     30m | 28 Dec 17:33 |    10m | 0.00462161 -> SL 0.00464612 (0.53%) / TP 0.00459989 (0.47%) | 0.00460126 TP | +0.44% | +0.18 | Bullish Engulfing
+pct2   | SHORT BABY     30m | 28 Dec 17:33 |    10m | 0.00462161 -> SL 0.00464612 (0.53%) / TP 0.00459989 (0.47%) | 0.00460126 TP | +0.44% | +0.18 | Bullish Engulfing
+pct3   | SHORT BABY     30m | 28 Dec 17:33 |    10m | 0.00462161 -> SL 0.00464612 (0.53%) / TP 0.00459989 (0.47%) | 0.00460126 TP | +0.44% | +0.18 | Bullish Engulfing
+pct4   | SHORT BABY     30m | 28 Dec 17:33 |    10m | 0.00462161 -> SL 0.00464612 (0.53%) / TP 0.00459989 (0.47%) | 0.00460126 TP | +0.44% | +0.18 | Bullish Engulfing
+pct5   | SHORT BABY     30m | 28 Dec 17:33 |    10m | 0.00462161 -> SL 0.00464612 (0.53%) / TP 0.00459989 (0.47%) | 0.00460126 TP | +0.44% | +0.18 | Bullish Engulfing
+channel| SHORT XTEN     15m | 28 Dec 17:33 |    27m | 0.168529 -> SL 0.171416 (1.71%) / TP 0.165744 (1.65%) | 0.171467 SL | -1.74% | -0.92 | Morning Star
+rr1    | SHORT XTEN     15m | 28 Dec 17:33 |    27m | 0.168529 -> SL 0.171416 (1.71%) / TP 0.165744 (1.65%) | 0.171467 SL | -1.74% | -0.92 | Morning Star
+pct1   | SHORT XTEN     15m | 28 Dec 17:33 |     0m | 0.168529 -> SL 0.169423 (0.53%) / TP 0.167737 (0.47%) | 0.169474 SL | -0.56% | -0.33 | Morning Star
+pct2   | SHORT XTEN     15m | 28 Dec 17:33 |     0m | 0.168529 -> SL 0.169423 (0.53%) / TP 0.167737 (0.47%) | 0.169474 SL | -0.56% | -0.33 | Morning Star
+pct3   | SHORT XTEN     15m | 28 Dec 17:33 |     0m | 0.168529 -> SL 0.169423 (0.53%) / TP 0.167737 (0.47%) | 0.169474 SL | -0.56% | -0.33 | Morning Star
+pct4   | SHORT XTEN     15m | 28 Dec 17:33 |     0m | 0.168529 -> SL 0.169423 (0.53%) / TP 0.167737 (0.47%) | 0.169474 SL | -0.56% | -0.33 | Morning Star
+pct5   | SHORT XTEN     15m | 28 Dec 17:33 |     0m | 0.168529 -> SL 0.169423 (0.53%) / TP 0.167737 (0.47%) | 0.169474 SL | -0.56% | -0.33 | Morning Star
+channel| LONG  WIF      5m  | 28 Dec 17:33 |     0m | 0.108953 -> SL 0.108883 (0.06%) / TP 0.108957 (0.00%) | 0.10885 SL | -0.09% | -0.09 | Bearish Engulfing
+rr1    | LONG  WIF      5m  | 28 Dec 17:33 |     0m | 0.108953 -> SL 0.108883 (0.06%) / TP 0.108957 (0.00%) | 0.10885 SL | -0.09% | -0.09 | Bearish Engulfing
+pct1   | LONG  WIF      5m  | 28 Dec 17:33 |     7m | 0.108953 -> SL 0.108375 (0.53%) / TP 0.109465 (0.47%) | 0.108343 SL | -0.56% | -0.32 | Bearish Engulfing
+pct2   | LONG  WIF      5m  | 28 Dec 17:33 |     7m | 0.108953 -> SL 0.108375 (0.53%) / TP 0.109465 (0.47%) | 0.108343 SL | -0.56% | -0.32 | Bearish Engulfing
+pct3   | LONG  WIF      5m  | 28 Dec 17:33 |     7m | 0.108953 -> SL 0.108375 (0.53%) / TP 0.109465 (0.47%) | 0.108343 SL | -0.56% | -0.32 | Bearish Engulfing
+pct4   | LONG  WIF      5m  | 28 Dec 17:33 |     7m | 0.108953 -> SL 0.108375 (0.53%) / TP 0.109465 (0.47%) | 0.108343 SL | -0.56% | -0.32 | Bearish Engulfing
+pct5   | LONG  WIF      5m  | 28 Dec 17:33 |     7m | 0.108953 -> SL 0.108375 (0.53%) / TP 0.109465 (0.47%) | 0.108343 SL | -0.56% | -0.32 | Bearish Engulfing
+channel| SHORT ZK       30m | 28 Dec 17:33 |     7m | 0.00592122 -> SL 0.00596945 (0.81%) / TP 0.00587655 (0.75%) | 0.00587831 TP | +0.72% | +0.32 | Morning Star
+rr1    | SHORT ZK       30m | 28 Dec 17:33 |     7m | 0.00592122 -> SL 0.00596945 (0.81%) / TP 0.00587655 (0.75%) | 0.00587831 TP | +0.72% | +0.32 | Morning Star
+pct1   | SHORT ZK       30m | 28 Dec 17:33 |     7m | 0.00592122 -> SL 0.00595261 (0.53%) / TP 0.00589339 (0.47%) | 0.00589515 TP | +0.44% | +0.18 | Morning Star
+pct2   | SHORT ZK       30m | 28 Dec 17:33 |     7m | 0.00592122 -> SL 0.00595261 (0.53%) / TP 0.00589339 (0.47%) | 0.00589515 TP | +0.44% | +0.18 | Morning Star
+pct3   | SHORT ZK       30m | 28 Dec 17:33 |     7m | 0.00592122 -> SL 0.00595261 (0.53%) / TP 0.00589339 (0.47%) | 0.00589515 TP | +0.44% | +0.18 | Morning Star
+pct4   | SHORT ZK       30m | 28 Dec 17:33 |     7m | 0.00592122 -> SL 0.00595261 (0.53%) / TP 0.00589339 (0.47%) | 0.00589515 TP | +0.44% | +0.18 | Morning Star
+pct5   | SHORT ZK       30m | 28 Dec 17:33 |     7m | 0.00592122 -> SL 0.00595261 (0.53%) / TP 0.00589339 (0.47%) | 0.00589515 TP | +0.44% | +0.18 | Morning Star
+channel| LONG  2Z       5m  | 28 Dec 17:33 |     7m | 0.0121576 -> SL 0.0121101 (0.39%) / TP 0.0121979 (0.33%) | 0.0121065 SL | -0.42% | -0.26 | Evening Star
+rr1    | LONG  2Z       5m  | 28 Dec 17:33 |     7m | 0.0121576 -> SL 0.0121101 (0.39%) / TP 0.0121979 (0.33%) | 0.0121065 SL | -0.42% | -0.26 | Evening Star
+pct1   | SHORT WLD      30m | 28 Dec 17:33 |    62m | 0.240878 -> SL 0.242155 (0.53%) / TP 0.239745 (0.47%) | 0.239817 TP | +0.44% | +0.18 | Tweezer Bottom
+pct2   | SHORT WLD      30m | 28 Dec 17:33 |    62m | 0.240878 -> SL 0.242155 (0.53%) / TP 0.239745 (0.47%) | 0.239817 TP | +0.44% | +0.18 | Tweezer Bottom
+pct3   | SHORT WLD      30m | 28 Dec 17:33 |    62m | 0.240878 -> SL 0.242155 (0.53%) / TP 0.239745 (0.47%) | 0.239817 TP | +0.44% | +0.18 | Tweezer Bottom
+pct4   | SHORT WLD      30m | 28 Dec 17:33 |    62m | 0.240878 -> SL 0.242155 (0.53%) / TP 0.239745 (0.47%) | 0.239817 TP | +0.44% | +0.18 | Tweezer Bottom
+pct5   | SHORT WLD      30m | 28 Dec 17:33 |    62m | 0.240878 -> SL 0.242155 (0.53%) / TP 0.239745 (0.47%) | 0.239817 TP | +0.44% | +0.18 | Tweezer Bottom
+channel| SHORT ETHFI    15m | 28 Dec 17:33 |    40m | 0.33214 -> SL 0.333807 (0.50%) / TP 0.330673 (0.44%) | 0.330772 TP | +0.41% | +0.16 | Hammer
+rr1    | SHORT ETHFI    15m | 28 Dec 17:33 |    40m | 0.33214 -> SL 0.333807 (0.50%) / TP 0.330673 (0.44%) | 0.330772 TP | +0.41% | +0.16 | Hammer
+pct1   | SHORT ETHFI    15m | 28 Dec 17:33 |    53m | 0.33214 -> SL 0.333901 (0.53%) / TP 0.330579 (0.47%) | 0.330678 TP | +0.44% | +0.18 | Hammer
+pct2   | SHORT ETHFI    15m | 28 Dec 17:33 |    53m | 0.33214 -> SL 0.333901 (0.53%) / TP 0.330579 (0.47%) | 0.330678 TP | +0.44% | +0.18 | Hammer
+pct3   | SHORT ETHFI    15m | 28 Dec 17:33 |    53m | 0.33214 -> SL 0.333901 (0.53%) / TP 0.330579 (0.47%) | 0.330678 TP | +0.44% | +0.18 | Hammer
+pct4   | SHORT ETHFI    15m | 28 Dec 17:33 |    53m | 0.33214 -> SL 0.333901 (0.53%) / TP 0.330579 (0.47%) | 0.330678 TP | +0.44% | +0.18 | Hammer
+pct5   | SHORT ETHFI    15m | 28 Dec 17:33 |    53m | 0.33214 -> SL 0.333901 (0.53%) / TP 0.330579 (0.47%) | 0.330678 TP | +0.44% | +0.18 | Hammer
+pct1   | LONG  2Z       5m  | 28 Dec 17:33 |    64m | 0.0121576 -> SL 0.0120932 (0.53%) / TP 0.0122148 (0.47%) | 0.0122111 TP | +0.44% | +0.17 | Evening Star
+pct2   | LONG  2Z       5m  | 28 Dec 17:33 |    64m | 0.0121576 -> SL 0.0120932 (0.53%) / TP 0.0122148 (0.47%) | 0.0122111 TP | +0.44% | +0.17 | Evening Star
+pct3   | LONG  2Z       5m  | 28 Dec 17:33 |    64m | 0.0121576 -> SL 0.0120932 (0.53%) / TP 0.0122148 (0.47%) | 0.0122111 TP | +0.44% | +0.17 | Evening Star
+pct4   | LONG  2Z       5m  | 28 Dec 17:33 |    64m | 0.0121576 -> SL 0.0120932 (0.53%) / TP 0.0122148 (0.47%) | 0.0122111 TP | +0.44% | +0.17 | Evening Star
+pct5   | LONG  2Z       5m  | 28 Dec 17:33 |    64m | 0.0121576 -> SL 0.0120932 (0.53%) / TP 0.0122148 (0.47%) | 0.0122111 TP | +0.44% | +0.17 | Evening Star
+channel| SHORT WLD      30m | 28 Dec 17:33 |   160m | 0.240878 -> SL 0.243387 (1.04%) / TP 0.238513 (0.98%) | 0.24346 SL | -1.07% | -0.58 | Tweezer Bottom
+rr1    | SHORT WLD      30m | 28 Dec 17:33 |   160m | 0.240878 -> SL 0.243387 (1.04%) / TP 0.238513 (0.98%) | 0.24346 SL | -1.07% | -0.58 | Tweezer Bottom
+channel| SHORT SOL      5m  | 28 Dec 18:12 |     0m | 58.5014 -> SL 58.5318 (0.05%) / TP 58.5062 (0.01%) | 58.5494 SL | -0.08% | -0.09 | Hammer
+rr1    | SHORT SOL      5m  | 28 Dec 18:12 |     0m | 58.5014 -> SL 58.5318 (0.05%) / TP 58.5062 (0.01%) | 58.5494 SL | -0.08% | -0.09 | Hammer
+pct1   | SHORT SOL      5m  | 28 Dec 18:12 |     0m | 58.5014 -> SL 58.8116 (0.53%) / TP 58.2264 (0.47%) | 58.8292 SL | -0.56% | -0.33 | Hammer
+pct2   | SHORT SOL      5m  | 28 Dec 18:12 |     0m | 58.5014 -> SL 58.8116 (0.53%) / TP 58.2264 (0.47%) | 58.8292 SL | -0.56% | -0.33 | Hammer
+pct3   | SHORT SOL      5m  | 28 Dec 18:12 |     0m | 58.5014 -> SL 58.8116 (0.53%) / TP 58.2264 (0.47%) | 58.8292 SL | -0.56% | -0.33 | Hammer
+pct4   | SHORT SOL      5m  | 28 Dec 18:12 |     0m | 58.5014 -> SL 58.8116 (0.53%) / TP 58.2264 (0.47%) | 58.8292 SL | -0.56% | -0.33 | Hammer
+pct5   | SHORT SOL      5m  | 28 Dec 18:12 |     0m | 58.5014 -> SL 58.8116 (0.53%) / TP 58.2264 (0.47%) | 58.8292 SL | -0.56% | -0.33 | Hammer
+channel| LONG  CRV      5m  | 28 Dec 18:12 |     2m | 0.128549 -> SL 0.128301 (0.19%) / TP 0.128719 (0.13%) | 0.128263 SL | -0.22% | -0.16 | Shooting Star
+rr1    | LONG  CRV      5m  | 28 Dec 18:12 |     2m | 0.128549 -> SL 0.128301 (0.19%) / TP 0.128719 (0.13%) | 0.128263 SL | -0.22% | -0.16 | Shooting Star
+pct1   | LONG  CRV      5m  | 28 Dec 18:12 |    29m | 0.128549 -> SL 0.127867 (0.53%) / TP 0.129153 (0.47%) | 0.127829 SL | -0.56% | -0.32 | Shooting Star
+pct2   | LONG  CRV      5m  | 28 Dec 18:12 |    29m | 0.128549 -> SL 0.127867 (0.53%) / TP 0.129153 (0.47%) | 0.127829 SL | -0.56% | -0.32 | Shooting Star
+pct3   | LONG  CRV      5m  | 28 Dec 18:12 |    29m | 0.128549 -> SL 0.127867 (0.53%) / TP 0.129153 (0.47%) | 0.127829 SL | -0.56% | -0.32 | Shooting Star
+pct4   | LONG  CRV      5m  | 28 Dec 18:12 |    29m | 0.128549 -> SL 0.127867 (0.53%) / TP 0.129153 (0.47%) | 0.127829 SL | -0.56% | -0.32 | Shooting Star
+pct5   | LONG  CRV      5m  | 28 Dec 18:12 |    29m | 0.128549 -> SL 0.127867 (0.53%) / TP 0.129153 (0.47%) | 0.127829 SL | -0.56% | -0.32 | Shooting Star
+channel| LONG  ALGO     5m  | 28 Dec 18:12 |     0m | 0.105382 -> SL 0.104934 (0.42%) / TP 0.105766 (0.36%) | 0.104903 SL | -0.45% | -0.27 | Evening Star
+rr1    | LONG  ALGO     5m  | 28 Dec 18:12 |     0m | 0.105382 -> SL 0.104934 (0.42%) / TP 0.105766 (0.36%) | 0.104903 SL | -0.45% | -0.27 | Evening Star
+pct1   | LONG  ALGO     5m  | 28 Dec 18:12 |     0m | 0.105382 -> SL 0.104823 (0.53%) / TP 0.105877 (0.47%) | 0.104792 SL | -0.56% | -0.32 | Evening Star
+pct2   | LONG  ALGO     5m  | 28 Dec 18:12 |     0m | 0.105382 -> SL 0.104823 (0.53%) / TP 0.105877 (0.47%) | 0.104792 SL | -0.56% | -0.32 | Evening Star
+pct3   | LONG  ALGO     5m  | 28 Dec 18:12 |     0m | 0.105382 -> SL 0.104823 (0.53%) / TP 0.105877 (0.47%) | 0.104792 SL | -0.56% | -0.32 | Evening Star
+pct4   | LONG  ALGO     5m  | 28 Dec 18:12 |     0m | 0.105382 -> SL 0.104823 (0.53%) / TP 0.105877 (0.47%) | 0.104792 SL | -0.56% | -0.32 | Evening Star
+pct5   | LONG  ALGO     5m  | 28 Dec 18:12 |     0m | 0.105382 -> SL 0.104823 (0.53%) / TP 0.105877 (0.47%) | 0.104792 SL | -0.56% | -0.32 | Evening Star
+pct1   | SHORT CASHCAT  2h  | 28 Dec 18:12 |     2m | 0.0469939 -> SL 0.047243 (0.53%) / TP 0.046773 (0.47%) | 0.0472572 SL | -0.56% | -0.33 | Inverted Hammer
+pct2   | SHORT CASHCAT  2h  | 28 Dec 18:12 |     2m | 0.0469939 -> SL 0.047243 (0.53%) / TP 0.046773 (0.47%) | 0.0472572 SL | -0.56% | -0.33 | Inverted Hammer
+pct3   | SHORT CASHCAT  2h  | 28 Dec 18:12 |     2m | 0.0469939 -> SL 0.047243 (0.53%) / TP 0.046773 (0.47%) | 0.0472572 SL | -0.56% | -0.33 | Inverted Hammer
+pct4   | SHORT CASHCAT  2h  | 28 Dec 18:12 |     2m | 0.0469939 -> SL 0.047243 (0.53%) / TP 0.046773 (0.47%) | 0.0472572 SL | -0.56% | -0.33 | Inverted Hammer
+pct5   | SHORT CASHCAT  2h  | 28 Dec 18:12 |     2m | 0.0469939 -> SL 0.047243 (0.53%) / TP 0.046773 (0.47%) | 0.0472572 SL | -0.56% | -0.33 | Inverted Hammer
+pct1   | SHORT CC       2h  | 28 Dec 18:12 |     3m | 0.0859162 -> SL 0.0863717 (0.53%) / TP 0.0855123 (0.47%) | 0.0855379 TP | +0.44% | +0.18 | Bullish Harami
+pct2   | SHORT CC       2h  | 28 Dec 18:12 |     3m | 0.0859162 -> SL 0.0863717 (0.53%) / TP 0.0855123 (0.47%) | 0.0855379 TP | +0.44% | +0.18 | Bullish Harami
+pct3   | SHORT CC       2h  | 28 Dec 18:12 |     3m | 0.0859162 -> SL 0.0863717 (0.53%) / TP 0.0855123 (0.47%) | 0.0855379 TP | +0.44% | +0.18 | Bullish Harami
+pct4   | SHORT CC       2h  | 28 Dec 18:12 |     3m | 0.0859162 -> SL 0.0863717 (0.53%) / TP 0.0855123 (0.47%) | 0.0855379 TP | +0.44% | +0.18 | Bullish Harami
+pct5   | SHORT CC       2h  | 28 Dec 18:12 |     3m | 0.0859162 -> SL 0.0863717 (0.53%) / TP 0.0855123 (0.47%) | 0.0855379 TP | +0.44% | +0.18 | Bullish Harami
+channel| LONG  WIF      5m  | 28 Dec 18:12 |     0m | 0.108623 -> SL 0.10838 (0.22%) / TP 0.1088 (0.16%) | 0.108767 TP | +0.13% | +0.02 | Shooting Star
+rr1    | LONG  WIF      5m  | 28 Dec 18:12 |     0m | 0.108623 -> SL 0.10838 (0.22%) / TP 0.1088 (0.16%) | 0.108767 TP | +0.13% | +0.02 | Shooting Star
+channel| SHORT EIGEN    5m  | 28 Dec 18:12 |     0m | 0.0660802 -> SL 0.0663772 (0.45%) / TP 0.0658228 (0.39%) | 0.0663971 SL | -0.48% | -0.28 | Bullish Harami Cross
+rr1    | SHORT EIGEN    5m  | 28 Dec 18:12 |     0m | 0.0660802 -> SL 0.0663772 (0.45%) / TP 0.0658228 (0.39%) | 0.0663971 SL | -0.48% | -0.28 | Bullish Harami Cross
+pct1   | SHORT EIGEN    5m  | 28 Dec 18:12 |     0m | 0.0660802 -> SL 0.0664305 (0.53%) / TP 0.0657695 (0.47%) | 0.0664504 SL | -0.56% | -0.33 | Bullish Harami Cross
+pct2   | SHORT EIGEN    5m  | 28 Dec 18:12 |     0m | 0.0660802 -> SL 0.0664305 (0.53%) / TP 0.0657695 (0.47%) | 0.0664504 SL | -0.56% | -0.33 | Bullish Harami Cross
+pct3   | SHORT EIGEN    5m  | 28 Dec 18:12 |     0m | 0.0660802 -> SL 0.0664305 (0.53%) / TP 0.0657695 (0.47%) | 0.0664504 SL | -0.56% | -0.33 | Bullish Harami Cross
+pct4   | SHORT EIGEN    5m  | 28 Dec 18:12 |     0m | 0.0660802 -> SL 0.0664305 (0.53%) / TP 0.0657695 (0.47%) | 0.0664504 SL | -0.56% | -0.33 | Bullish Harami Cross
+pct5   | SHORT EIGEN    5m  | 28 Dec 18:12 |     0m | 0.0660802 -> SL 0.0664305 (0.53%) / TP 0.0657695 (0.47%) | 0.0664504 SL | -0.56% | -0.33 | Bullish Harami Cross
+channel| SHORT MNT      15m | 28 Dec 18:12 |     2m | 0.180136 -> SL 0.181053 (0.51%) / TP 0.179327 (0.45%) | 0.179381 TP | +0.42% | +0.16 | Bullish Harami Cross
+rr1    | SHORT MNT      15m | 28 Dec 18:12 |     2m | 0.180136 -> SL 0.181053 (0.51%) / TP 0.179327 (0.45%) | 0.179381 TP | +0.42% | +0.16 | Bullish Harami Cross
+pct1   | SHORT MNT      15m | 28 Dec 18:12 |     2m | 0.180136 -> SL 0.181091 (0.53%) / TP 0.179289 (0.47%) | 0.179343 TP | +0.44% | +0.18 | Bullish Harami Cross
+pct2   | SHORT MNT      15m | 28 Dec 18:12 |     2m | 0.180136 -> SL 0.181091 (0.53%) / TP 0.179289 (0.47%) | 0.179343 TP | +0.44% | +0.18 | Bullish Harami Cross
+pct3   | SHORT MNT      15m | 28 Dec 18:12 |     2m | 0.180136 -> SL 0.181091 (0.53%) / TP 0.179289 (0.47%) | 0.179343 TP | +0.44% | +0.18 | Bullish Harami Cross
+pct4   | SHORT MNT      15m | 28 Dec 18:12 |     2m | 0.180136 -> SL 0.181091 (0.53%) / TP 0.179289 (0.47%) | 0.179343 TP | +0.44% | +0.18 | Bullish Harami Cross
+pct5   | SHORT MNT      15m | 28 Dec 18:12 |     2m | 0.180136 -> SL 0.181091 (0.53%) / TP 0.179289 (0.47%) | 0.179343 TP | +0.44% | +0.18 | Bullish Harami Cross
+channel| LONG  APE      15m | 28 Dec 18:12 |    13m | 0.0483045 -> SL 0.0479628 (0.71%) / TP 0.0486172 (0.65%) | 0.0479484 SL | -0.74% | -0.41 | Evening Star
+rr1    | LONG  APE      15m | 28 Dec 18:12 |    13m | 0.0483045 -> SL 0.0479628 (0.71%) / TP 0.0486172 (0.65%) | 0.0479484 SL | -0.74% | -0.41 | Evening Star
+pct1   | LONG  APE      15m | 28 Dec 18:12 |     2m | 0.0483045 -> SL 0.0480486 (0.53%) / TP 0.0485314 (0.47%) | 0.0480341 SL | -0.56% | -0.32 | Evening Star
+pct2   | LONG  APE      15m | 28 Dec 18:12 |     2m | 0.0483045 -> SL 0.0480486 (0.53%) / TP 0.0485314 (0.47%) | 0.0480341 SL | -0.56% | -0.32 | Evening Star
+pct3   | LONG  APE      15m | 28 Dec 18:12 |     2m | 0.0483045 -> SL 0.0480486 (0.53%) / TP 0.0485314 (0.47%) | 0.0480341 SL | -0.56% | -0.32 | Evening Star
+pct4   | LONG  APE      15m | 28 Dec 18:12 |     2m | 0.0483045 -> SL 0.0480486 (0.53%) / TP 0.0485314 (0.47%) | 0.0480341 SL | -0.56% | -0.32 | Evening Star
+pct5   | LONG  APE      15m | 28 Dec 18:12 |     2m | 0.0483045 -> SL 0.0480486 (0.53%) / TP 0.0485314 (0.47%) | 0.0480341 SL | -0.56% | -0.32 | Evening Star
+pct1   | LONG  JTO      15m | 28 Dec 18:12 |    29m | 0.161729 -> SL 0.160872 (0.53%) / TP 0.162488 (0.47%) | 0.160823 SL | -0.56% | -0.32 | Shooting Star
+pct2   | LONG  JTO      15m | 28 Dec 18:12 |    29m | 0.161729 -> SL 0.160872 (0.53%) / TP 0.162488 (0.47%) | 0.160823 SL | -0.56% | -0.32 | Shooting Star
+pct3   | LONG  JTO      15m | 28 Dec 18:12 |    29m | 0.161729 -> SL 0.160872 (0.53%) / TP 0.162488 (0.47%) | 0.160823 SL | -0.56% | -0.32 | Shooting Star
+pct4   | LONG  JTO      15m | 28 Dec 18:12 |    29m | 0.161729 -> SL 0.160872 (0.53%) / TP 0.162488 (0.47%) | 0.160823 SL | -0.56% | -0.32 | Shooting Star
+pct5   | LONG  JTO      15m | 28 Dec 18:12 |    29m | 0.161729 -> SL 0.160872 (0.53%) / TP 0.162488 (0.47%) | 0.160823 SL | -0.56% | -0.32 | Shooting Star
+channel| SHORT BTC      1h  | 28 Dec 18:12 |    39m | 48121.6 -> SL 48744.7 (1.29%) / TP 47527.3 (1.23%) | 48759.3 SL | -1.33% | -0.71 | Inverted Hammer
+rr1    | SHORT BTC      1h  | 28 Dec 18:12 |    39m | 48121.6 -> SL 48744.7 (1.29%) / TP 47527.3 (1.23%) | 48759.3 SL | -1.33% | -0.71 | Inverted Hammer
+pct1   | SHORT BTC      1h  | 28 Dec 18:12 |    36m | 48121.6 -> SL 48376.7 (0.53%) / TP 47895.3 (0.47%) | 48391.2 SL | -0.56% | -0.33 | Inverted Hammer
+pct2   | SHORT BTC      1h  | 28 Dec 18:12 |    36m | 48121.6 -> SL 48376.7 (0.53%) / TP 47895.3 (0.47%) | 48391.2 SL | -0.56% | -0.33 | Inverted Hammer
+pct3   | SHORT BTC      1h  | 28 Dec 18:12 |    36m | 48121.6 -> SL 48376.7 (0.53%) / TP 47895.3 (0.47%) | 48391.2 SL | -0.56% | -0.33 | Inverted Hammer
+pct4   | SHORT BTC      1h  | 28 Dec 18:12 |    36m | 48121.6 -> SL 48376.7 (0.53%) / TP 47895.3 (0.47%) | 48391.2 SL | -0.56% | -0.33 | Inverted Hammer
+pct5   | SHORT BTC      1h  | 28 Dec 18:12 |    36m | 48121.6 -> SL 48376.7 (0.53%) / TP 47895.3 (0.47%) | 48391.2 SL | -0.56% | -0.33 | Inverted Hammer
+channel| SHORT LTC      5m  | 28 Dec 18:12 |    38m | 40.2399 -> SL 40.3426 (0.26%) / TP 40.1614 (0.20%) | 40.3547 SL | -0.29% | -0.19 | Inverted Hammer
+rr1    | SHORT LTC      5m  | 28 Dec 18:12 |    38m | 40.2399 -> SL 40.3426 (0.26%) / TP 40.1614 (0.20%) | 40.3547 SL | -0.29% | -0.19 | Inverted Hammer
+pct1   | SHORT LTC      5m  | 28 Dec 18:12 |    59m | 40.2399 -> SL 40.4533 (0.53%) / TP 40.0507 (0.47%) | 40.4654 SL | -0.56% | -0.33 | Inverted Hammer
+pct2   | SHORT LTC      5m  | 28 Dec 18:12 |    59m | 40.2399 -> SL 40.4533 (0.53%) / TP 40.0507 (0.47%) | 40.4654 SL | -0.56% | -0.33 | Inverted Hammer
+pct3   | SHORT LTC      5m  | 28 Dec 18:12 |    59m | 40.2399 -> SL 40.4533 (0.53%) / TP 40.0507 (0.47%) | 40.4654 SL | -0.56% | -0.33 | Inverted Hammer
+pct4   | SHORT LTC      5m  | 28 Dec 18:12 |    59m | 40.2399 -> SL 40.4533 (0.53%) / TP 40.0507 (0.47%) | 40.4654 SL | -0.56% | -0.33 | Inverted Hammer
+pct5   | SHORT LTC      5m  | 28 Dec 18:12 |    59m | 40.2399 -> SL 40.4533 (0.53%) / TP 40.0507 (0.47%) | 40.4654 SL | -0.56% | -0.33 | Inverted Hammer
+pct1   | SHORT XTEN     5m  | 28 Dec 18:12 |    41m | 0.168989 -> SL 0.169885 (0.53%) / TP 0.168195 (0.47%) | 0.169936 SL | -0.56% | -0.33 | Piercing Line
+pct2   | SHORT XTEN     5m  | 28 Dec 18:12 |    41m | 0.168989 -> SL 0.169885 (0.53%) / TP 0.168195 (0.47%) | 0.169936 SL | -0.56% | -0.33 | Piercing Line
+pct3   | SHORT XTEN     5m  | 28 Dec 18:12 |    41m | 0.168989 -> SL 0.169885 (0.53%) / TP 0.168195 (0.47%) | 0.169936 SL | -0.56% | -0.33 | Piercing Line
+pct4   | SHORT XTEN     5m  | 28 Dec 18:12 |    41m | 0.168989 -> SL 0.169885 (0.53%) / TP 0.168195 (0.47%) | 0.169936 SL | -0.56% | -0.33 | Piercing Line
+pct5   | SHORT XTEN     5m  | 28 Dec 18:12 |    41m | 0.168989 -> SL 0.169885 (0.53%) / TP 0.168195 (0.47%) | 0.169936 SL | -0.56% | -0.33 | Piercing Line
+pct1   | LONG  WIF      5m  | 28 Dec 18:12 |    45m | 0.108623 -> SL 0.108047 (0.53%) / TP 0.109133 (0.47%) | 0.108015 SL | -0.56% | -0.32 | Shooting Star
+pct2   | LONG  WIF      5m  | 28 Dec 18:12 |    45m | 0.108623 -> SL 0.108047 (0.53%) / TP 0.109133 (0.47%) | 0.108015 SL | -0.56% | -0.32 | Shooting Star
+pct3   | LONG  WIF      5m  | 28 Dec 18:12 |    45m | 0.108623 -> SL 0.108047 (0.53%) / TP 0.109133 (0.47%) | 0.108015 SL | -0.56% | -0.32 | Shooting Star
+pct4   | LONG  WIF      5m  | 28 Dec 18:12 |    45m | 0.108623 -> SL 0.108047 (0.53%) / TP 0.109133 (0.47%) | 0.108015 SL | -0.56% | -0.32 | Shooting Star
+pct5   | LONG  WIF      5m  | 28 Dec 18:12 |    45m | 0.108623 -> SL 0.108047 (0.53%) / TP 0.109133 (0.47%) | 0.108015 SL | -0.56% | -0.32 | Shooting Star
+pct1   | SHORT BABY     30m | 28 Dec 18:12 |    38m | 0.00459562 -> SL 0.00461999 (0.53%) / TP 0.00457402 (0.47%) | 0.00462137 SL | -0.56% | -0.33 | Hammer
+pct2   | SHORT BABY     30m | 28 Dec 18:12 |    38m | 0.00459562 -> SL 0.00461999 (0.53%) / TP 0.00457402 (0.47%) | 0.00462137 SL | -0.56% | -0.33 | Hammer
+pct3   | SHORT BABY     30m | 28 Dec 18:12 |    38m | 0.00459562 -> SL 0.00461999 (0.53%) / TP 0.00457402 (0.47%) | 0.00462137 SL | -0.56% | -0.33 | Hammer
+pct4   | SHORT BABY     30m | 28 Dec 18:12 |    38m | 0.00459562 -> SL 0.00461999 (0.53%) / TP 0.00457402 (0.47%) | 0.00462137 SL | -0.56% | -0.33 | Hammer
+pct5   | SHORT BABY     30m | 28 Dec 18:12 |    38m | 0.00459562 -> SL 0.00461999 (0.53%) / TP 0.00457402 (0.47%) | 0.00462137 SL | -0.56% | -0.33 | Hammer
+channel| SHORT XTEN     5m  | 28 Dec 18:12 |   101m | 0.168989 -> SL 0.170695 (1.01%) / TP 0.167385 (0.95%) | 0.170746 SL | -1.04% | -0.57 | Piercing Line
+rr1    | SHORT XTEN     5m  | 28 Dec 18:12 |   101m | 0.168989 -> SL 0.170695 (1.01%) / TP 0.167385 (0.95%) | 0.170746 SL | -1.04% | -0.57 | Piercing Line
+pct1   | SHORT ADA      30m | 28 Dec 18:47 |     3m | 0.123003 -> SL 0.123655 (0.53%) / TP 0.122425 (0.47%) | 0.123692 SL | -0.56% | -0.33 | Piercing Line
+pct2   | SHORT ADA      30m | 28 Dec 18:47 |     3m | 0.123003 -> SL 0.123655 (0.53%) / TP 0.122425 (0.47%) | 0.123692 SL | -0.56% | -0.33 | Piercing Line
+pct3   | SHORT ADA      30m | 28 Dec 18:47 |     3m | 0.123003 -> SL 0.123655 (0.53%) / TP 0.122425 (0.47%) | 0.123692 SL | -0.56% | -0.33 | Piercing Line
+pct4   | SHORT ADA      30m | 28 Dec 18:47 |     3m | 0.123003 -> SL 0.123655 (0.53%) / TP 0.122425 (0.47%) | 0.123692 SL | -0.56% | -0.33 | Piercing Line
+pct5   | SHORT ADA      30m | 28 Dec 18:47 |     3m | 0.123003 -> SL 0.123655 (0.53%) / TP 0.122425 (0.47%) | 0.123692 SL | -0.56% | -0.33 | Piercing Line
+pct1   | SHORT CASHCAT  30m | 28 Dec 18:47 |     3m | 0.0472398 -> SL 0.0474903 (0.53%) / TP 0.0470177 (0.47%) | 0.0475045 SL | -0.56% | -0.33 | Tweezer Bottom
+pct2   | SHORT CASHCAT  30m | 28 Dec 18:47 |     3m | 0.0472398 -> SL 0.0474903 (0.53%) / TP 0.0470177 (0.47%) | 0.0475045 SL | -0.56% | -0.33 | Tweezer Bottom
+pct3   | SHORT CASHCAT  30m | 28 Dec 18:47 |     3m | 0.0472398 -> SL 0.0474903 (0.53%) / TP 0.0470177 (0.47%) | 0.0475045 SL | -0.56% | -0.33 | Tweezer Bottom
+pct4   | SHORT CASHCAT  30m | 28 Dec 18:47 |     3m | 0.0472398 -> SL 0.0474903 (0.53%) / TP 0.0470177 (0.47%) | 0.0475045 SL | -0.56% | -0.33 | Tweezer Bottom
+pct5   | SHORT CASHCAT  30m | 28 Dec 18:47 |     3m | 0.0472398 -> SL 0.0474903 (0.53%) / TP 0.0470177 (0.47%) | 0.0475045 SL | -0.56% | -0.33 | Tweezer Bottom
+channel| LONG  USELESS  5m  | 28 Dec 18:47 |     0m | 0.110353 -> SL 0.109243 (1.01%) / TP 0.111397 (0.95%) | 0.111364 TP | +0.92% | +0.41 | Bearish Engulfing
+rr1    | LONG  USELESS  5m  | 28 Dec 18:47 |     0m | 0.110353 -> SL 0.109243 (1.01%) / TP 0.111397 (0.95%) | 0.111364 TP | +0.92% | +0.41 | Bearish Engulfing
+pct1   | LONG  USELESS  5m  | 28 Dec 18:47 |     0m | 0.110353 -> SL 0.109768 (0.53%) / TP 0.110872 (0.47%) | 0.110838 TP | +0.44% | +0.17 | Bearish Engulfing
+pct2   | LONG  USELESS  5m  | 28 Dec 18:47 |     0m | 0.110353 -> SL 0.109768 (0.53%) / TP 0.110872 (0.47%) | 0.110838 TP | +0.44% | +0.17 | Bearish Engulfing
+pct3   | LONG  USELESS  5m  | 28 Dec 18:47 |     0m | 0.110353 -> SL 0.109768 (0.53%) / TP 0.110872 (0.47%) | 0.110838 TP | +0.44% | +0.17 | Bearish Engulfing
+pct4   | LONG  USELESS  5m  | 28 Dec 18:47 |     0m | 0.110353 -> SL 0.109768 (0.53%) / TP 0.110872 (0.47%) | 0.110838 TP | +0.44% | +0.17 | Bearish Engulfing
+pct5   | LONG  USELESS  5m  | 28 Dec 18:47 |     0m | 0.110353 -> SL 0.109768 (0.53%) / TP 0.110872 (0.47%) | 0.110838 TP | +0.44% | +0.17 | Bearish Engulfing
+pct1   | SHORT RENDER   30m | 28 Dec 18:47 |    16m | 0.982715 -> SL 0.987925 (0.53%) / TP 0.978095 (0.47%) | 0.978388 TP | +0.44% | +0.18 | Bullish Engulfing
+pct2   | SHORT RENDER   30m | 28 Dec 18:47 |    16m | 0.982715 -> SL 0.987925 (0.53%) / TP 0.978095 (0.47%) | 0.978388 TP | +0.44% | +0.18 | Bullish Engulfing
+pct3   | SHORT RENDER   30m | 28 Dec 18:47 |    16m | 0.982715 -> SL 0.987925 (0.53%) / TP 0.978095 (0.47%) | 0.978388 TP | +0.44% | +0.18 | Bullish Engulfing
+pct4   | SHORT RENDER   30m | 28 Dec 18:47 |    16m | 0.982715 -> SL 0.987925 (0.53%) / TP 0.978095 (0.47%) | 0.978388 TP | +0.44% | +0.18 | Bullish Engulfing
+pct5   | SHORT RENDER   30m | 28 Dec 18:47 |    16m | 0.982715 -> SL 0.987925 (0.53%) / TP 0.978095 (0.47%) | 0.978388 TP | +0.44% | +0.18 | Bullish Engulfing
+channel| LONG  RESOLV   5m  | 28 Dec 18:47 |     0m | 0.00693308 -> SL 0.0069092 (0.34%) / TP 0.0069528 (0.28%) | 0.00690713 SL | -0.37% | -0.23 | Shooting Star
+rr1    | LONG  RESOLV   5m  | 28 Dec 18:47 |     0m | 0.00693308 -> SL 0.0069092 (0.34%) / TP 0.0069528 (0.28%) | 0.00690713 SL | -0.37% | -0.23 | Shooting Star
+pct1   | LONG  RESOLV   5m  | 28 Dec 18:47 |     0m | 0.00693308 -> SL 0.00689634 (0.53%) / TP 0.00696565 (0.47%) | 0.00689428 SL | -0.56% | -0.32 | Shooting Star
+pct2   | LONG  RESOLV   5m  | 28 Dec 18:47 |     0m | 0.00693308 -> SL 0.00689634 (0.53%) / TP 0.00696565 (0.47%) | 0.00689428 SL | -0.56% | -0.32 | Shooting Star
+pct3   | LONG  RESOLV   5m  | 28 Dec 18:47 |     0m | 0.00693308 -> SL 0.00689634 (0.53%) / TP 0.00696565 (0.47%) | 0.00689428 SL | -0.56% | -0.32 | Shooting Star
+pct4   | LONG  RESOLV   5m  | 28 Dec 18:47 |     0m | 0.00693308 -> SL 0.00689634 (0.53%) / TP 0.00696565 (0.47%) | 0.00689428 SL | -0.56% | -0.32 | Shooting Star
+pct5   | LONG  RESOLV   5m  | 28 Dec 18:47 |     0m | 0.00693308 -> SL 0.00689634 (0.53%) / TP 0.00696565 (0.47%) | 0.00689428 SL | -0.56% | -0.32 | Shooting Star
+channel| SHORT MNT      15m | 28 Dec 18:47 |    22m | 0.179826 -> SL 0.182091 (1.26%) / TP 0.177669 (1.20%) | 0.182146 SL | -1.29% | -0.69 | Hammer
+rr1    | SHORT MNT      15m | 28 Dec 18:47 |    22m | 0.179826 -> SL 0.182091 (1.26%) / TP 0.177669 (1.20%) | 0.182146 SL | -1.29% | -0.69 | Hammer
+pct1   | SHORT MNT      15m | 28 Dec 18:47 |    15m | 0.179826 -> SL 0.180779 (0.53%) / TP 0.178981 (0.47%) | 0.180834 SL | -0.56% | -0.33 | Hammer
+pct2   | SHORT MNT      15m | 28 Dec 18:47 |    15m | 0.179826 -> SL 0.180779 (0.53%) / TP 0.178981 (0.47%) | 0.180834 SL | -0.56% | -0.33 | Hammer
+pct3   | SHORT MNT      15m | 28 Dec 18:47 |    15m | 0.179826 -> SL 0.180779 (0.53%) / TP 0.178981 (0.47%) | 0.180834 SL | -0.56% | -0.33 | Hammer
+pct4   | SHORT MNT      15m | 28 Dec 18:47 |    15m | 0.179826 -> SL 0.180779 (0.53%) / TP 0.178981 (0.47%) | 0.180834 SL | -0.56% | -0.33 | Hammer
+pct5   | SHORT MNT      15m | 28 Dec 18:47 |    15m | 0.179826 -> SL 0.180779 (0.53%) / TP 0.178981 (0.47%) | 0.180834 SL | -0.56% | -0.33 | Hammer
+channel| SHORT IMX      15m | 28 Dec 18:47 |     4m | 0.0678396 -> SL 0.0683882 (0.81%) / TP 0.0673318 (0.75%) | 0.0684087 SL | -0.84% | -0.46 | Bullish Harami
+rr1    | SHORT IMX      15m | 28 Dec 18:47 |     4m | 0.0678396 -> SL 0.0683882 (0.81%) / TP 0.0673318 (0.75%) | 0.0684087 SL | -0.84% | -0.46 | Bullish Harami
+pct1   | SHORT IMX      15m | 28 Dec 18:47 |     3m | 0.0678396 -> SL 0.0681993 (0.53%) / TP 0.0675207 (0.47%) | 0.0682198 SL | -0.56% | -0.33 | Bullish Harami
+pct2   | SHORT IMX      15m | 28 Dec 18:47 |     3m | 0.0678396 -> SL 0.0681993 (0.53%) / TP 0.0675207 (0.47%) | 0.0682198 SL | -0.56% | -0.33 | Bullish Harami
+pct3   | SHORT IMX      15m | 28 Dec 18:47 |     3m | 0.0678396 -> SL 0.0681993 (0.53%) / TP 0.0675207 (0.47%) | 0.0682198 SL | -0.56% | -0.33 | Bullish Harami
+pct4   | SHORT IMX      15m | 28 Dec 18:47 |     3m | 0.0678396 -> SL 0.0681993 (0.53%) / TP 0.0675207 (0.47%) | 0.0682198 SL | -0.56% | -0.33 | Bullish Harami
+pct5   | SHORT IMX      15m | 28 Dec 18:47 |     3m | 0.0678396 -> SL 0.0681993 (0.53%) / TP 0.0675207 (0.47%) | 0.0682198 SL | -0.56% | -0.33 | Bullish Harami
+pct1   | SHORT RSR      15m | 28 Dec 18:47 |     0m | 0.000905728 -> SL 0.00091053 (0.53%) / TP 0.00090147 (0.47%) | 0.00090174 TP | +0.44% | +0.18 | Bullish Harami
+pct2   | SHORT RSR      15m | 28 Dec 18:47 |     0m | 0.000905728 -> SL 0.00091053 (0.53%) / TP 0.00090147 (0.47%) | 0.00090174 TP | +0.44% | +0.18 | Bullish Harami
+pct3   | SHORT RSR      15m | 28 Dec 18:47 |     0m | 0.000905728 -> SL 0.00091053 (0.53%) / TP 0.00090147 (0.47%) | 0.00090174 TP | +0.44% | +0.18 | Bullish Harami
+pct4   | SHORT RSR      15m | 28 Dec 18:47 |     0m | 0.000905728 -> SL 0.00091053 (0.53%) / TP 0.00090147 (0.47%) | 0.00090174 TP | +0.44% | +0.18 | Bullish Harami
+pct5   | SHORT RSR      15m | 28 Dec 18:47 |     0m | 0.000905728 -> SL 0.00091053 (0.53%) / TP 0.00090147 (0.47%) | 0.00090174 TP | +0.44% | +0.18 | Bullish Harami
+channel| SHORT LTC      5m  | 28 Dec 19:22 |     1m | 40.2439 -> SL 40.3438 (0.25%) / TP 40.1682 (0.19%) | 40.3559 SL | -0.28% | -0.18 | Morning Star
+rr1    | SHORT LTC      5m  | 28 Dec 19:22 |     1m | 40.2439 -> SL 40.3438 (0.25%) / TP 40.1682 (0.19%) | 40.3559 SL | -0.28% | -0.18 | Morning Star
+pct1   | SHORT LTC      5m  | 28 Dec 19:22 |     6m | 40.2439 -> SL 40.4573 (0.53%) / TP 40.0547 (0.47%) | 40.4694 SL | -0.56% | -0.33 | Morning Star
+pct2   | SHORT LTC      5m  | 28 Dec 19:22 |     6m | 40.2439 -> SL 40.4573 (0.53%) / TP 40.0547 (0.47%) | 40.4694 SL | -0.56% | -0.33 | Morning Star
+pct3   | SHORT LTC      5m  | 28 Dec 19:22 |     6m | 40.2439 -> SL 40.4573 (0.53%) / TP 40.0547 (0.47%) | 40.4694 SL | -0.56% | -0.33 | Morning Star
+pct4   | SHORT LTC      5m  | 28 Dec 19:22 |     6m | 40.2439 -> SL 40.4573 (0.53%) / TP 40.0547 (0.47%) | 40.4694 SL | -0.56% | -0.33 | Morning Star
+pct5   | SHORT LTC      5m  | 28 Dec 19:22 |     6m | 40.2439 -> SL 40.4573 (0.53%) / TP 40.0547 (0.47%) | 40.4694 SL | -0.56% | -0.33 | Morning Star
+channel| LONG  WLFI     5m  | 28 Dec 19:22 |    21m | 0.00623287 -> SL 0.00621647 (0.26%) / TP 0.00624553 (0.20%) | 0.00624366 TP | +0.17% | +0.04 | Shooting Star
+rr1    | LONG  WLFI     5m  | 28 Dec 19:22 |    21m | 0.00623287 -> SL 0.00621647 (0.26%) / TP 0.00624553 (0.20%) | 0.00624366 TP | +0.17% | +0.04 | Shooting Star
+channel| SHORT INJ      1h  | 28 Dec 19:22 |    38m | 4.88763 -> SL 4.93978 (1.07%) / TP 4.83842 (1.01%) | 4.94126 SL | -1.10% | -0.59 | Bullish Engulfing
+rr1    | SHORT INJ      1h  | 28 Dec 19:22 |    38m | 4.88763 -> SL 4.93978 (1.07%) / TP 4.83842 (1.01%) | 4.94126 SL | -1.10% | -0.59 | Bullish Engulfing
+pct1   | SHORT INJ      1h  | 28 Dec 19:22 |     5m | 4.88763 -> SL 4.91355 (0.53%) / TP 4.86465 (0.47%) | 4.91502 SL | -0.56% | -0.33 | Bullish Engulfing
+pct2   | SHORT INJ      1h  | 28 Dec 19:22 |     5m | 4.88763 -> SL 4.91355 (0.53%) / TP 4.86465 (0.47%) | 4.91502 SL | -0.56% | -0.33 | Bullish Engulfing
+pct3   | SHORT INJ      1h  | 28 Dec 19:22 |     5m | 4.88763 -> SL 4.91355 (0.53%) / TP 4.86465 (0.47%) | 4.91502 SL | -0.56% | -0.33 | Bullish Engulfing
+pct4   | SHORT INJ      1h  | 28 Dec 19:22 |     5m | 4.88763 -> SL 4.91355 (0.53%) / TP 4.86465 (0.47%) | 4.91502 SL | -0.56% | -0.33 | Bullish Engulfing
+pct5   | SHORT INJ      1h  | 28 Dec 19:22 |     5m | 4.88763 -> SL 4.91355 (0.53%) / TP 4.86465 (0.47%) | 4.91502 SL | -0.56% | -0.33 | Bullish Engulfing
+pct1   | SHORT GRASS    1h  | 28 Dec 19:22 |     1m | 0.292892 -> SL 0.294445 (0.53%) / TP 0.291515 (0.47%) | 0.294533 SL | -0.56% | -0.33 | Bullish Harami
+pct2   | SHORT GRASS    1h  | 28 Dec 19:22 |     1m | 0.292892 -> SL 0.294445 (0.53%) / TP 0.291515 (0.47%) | 0.294533 SL | -0.56% | -0.33 | Bullish Harami
+pct3   | SHORT GRASS    1h  | 28 Dec 19:22 |     1m | 0.292892 -> SL 0.294445 (0.53%) / TP 0.291515 (0.47%) | 0.294533 SL | -0.56% | -0.33 | Bullish Harami
+pct4   | SHORT GRASS    1h  | 28 Dec 19:22 |     1m | 0.292892 -> SL 0.294445 (0.53%) / TP 0.291515 (0.47%) | 0.294533 SL | -0.56% | -0.33 | Bullish Harami
+pct5   | SHORT GRASS    1h  | 28 Dec 19:22 |     1m | 0.292892 -> SL 0.294445 (0.53%) / TP 0.291515 (0.47%) | 0.294533 SL | -0.56% | -0.33 | Bullish Harami
+channel| LONG  XLM      5m  | 28 Dec 19:22 |     1m | 0.109863 -> SL 0.10972 (0.13%) / TP 0.10994 (0.07%) | 0.109687 SL | -0.16% | -0.13 | Shooting Star
+rr1    | LONG  XLM      5m  | 28 Dec 19:22 |     1m | 0.109863 -> SL 0.10972 (0.13%) / TP 0.10994 (0.07%) | 0.109687 SL | -0.16% | -0.13 | Shooting Star
+pct1   | SHORT FIL      15m | 28 Dec 19:22 |    38m | 0.415485 -> SL 0.417688 (0.53%) / TP 0.413532 (0.47%) | 0.417813 SL | -0.56% | -0.33 | Inverted Hammer
+pct2   | SHORT FIL      15m | 28 Dec 19:22 |    38m | 0.415485 -> SL 0.417688 (0.53%) / TP 0.413532 (0.47%) | 0.417813 SL | -0.56% | -0.33 | Inverted Hammer
+pct3   | SHORT FIL      15m | 28 Dec 19:22 |    38m | 0.415485 -> SL 0.417688 (0.53%) / TP 0.413532 (0.47%) | 0.417813 SL | -0.56% | -0.33 | Inverted Hammer
+pct4   | SHORT FIL      15m | 28 Dec 19:22 |    38m | 0.415485 -> SL 0.417688 (0.53%) / TP 0.413532 (0.47%) | 0.417813 SL | -0.56% | -0.33 | Inverted Hammer
+pct5   | SHORT FIL      15m | 28 Dec 19:22 |    38m | 0.415485 -> SL 0.417688 (0.53%) / TP 0.413532 (0.47%) | 0.417813 SL | -0.56% | -0.33 | Inverted Hammer
+pct1   | LONG  ZETA     5m  | 28 Dec 19:22 |    18m | 0.0217065 -> SL 0.0215915 (0.53%) / TP 0.0218085 (0.47%) | 0.021802 TP | +0.44% | +0.17 | Shooting Star
+pct2   | LONG  ZETA     5m  | 28 Dec 19:22 |    18m | 0.0217065 -> SL 0.0215915 (0.53%) / TP 0.0218085 (0.47%) | 0.021802 TP | +0.44% | +0.17 | Shooting Star
+pct3   | LONG  ZETA     5m  | 28 Dec 19:22 |    18m | 0.0217065 -> SL 0.0215915 (0.53%) / TP 0.0218085 (0.47%) | 0.021802 TP | +0.44% | +0.17 | Shooting Star
+pct4   | LONG  ZETA     5m  | 28 Dec 19:22 |    18m | 0.0217065 -> SL 0.0215915 (0.53%) / TP 0.0218085 (0.47%) | 0.021802 TP | +0.44% | +0.17 | Shooting Star
+pct5   | LONG  ZETA     5m  | 28 Dec 19:22 |    18m | 0.0217065 -> SL 0.0215915 (0.53%) / TP 0.0218085 (0.47%) | 0.021802 TP | +0.44% | +0.17 | Shooting Star
+pct1   | LONG  SKY      15m | 28 Dec 19:22 |    20m | 0.0451555 -> SL 0.0449163 (0.53%) / TP 0.0453677 (0.47%) | 0.0453541 TP | +0.44% | +0.17 | Shooting Star
+pct2   | LONG  SKY      15m | 28 Dec 19:22 |    20m | 0.0451555 -> SL 0.0449163 (0.53%) / TP 0.0453677 (0.47%) | 0.0453541 TP | +0.44% | +0.17 | Shooting Star
+pct3   | LONG  SKY      15m | 28 Dec 19:22 |    20m | 0.0451555 -> SL 0.0449163 (0.53%) / TP 0.0453677 (0.47%) | 0.0453541 TP | +0.44% | +0.17 | Shooting Star
+pct4   | LONG  SKY      15m | 28 Dec 19:22 |    20m | 0.0451555 -> SL 0.0449163 (0.53%) / TP 0.0453677 (0.47%) | 0.0453541 TP | +0.44% | +0.17 | Shooting Star
+pct5   | LONG  SKY      15m | 28 Dec 19:22 |    20m | 0.0451555 -> SL 0.0449163 (0.53%) / TP 0.0453677 (0.47%) | 0.0453541 TP | +0.44% | +0.17 | Shooting Star
+pct1   | SHORT RESOLV   15m | 28 Dec 19:22 |    23m | 0.00686794 -> SL 0.00690435 (0.53%) / TP 0.00683565 (0.47%) | 0.00690642 SL | -0.56% | -0.33 | Inverted Hammer
+pct2   | SHORT RESOLV   15m | 28 Dec 19:22 |    23m | 0.00686794 -> SL 0.00690435 (0.53%) / TP 0.00683565 (0.47%) | 0.00690642 SL | -0.56% | -0.33 | Inverted Hammer
+pct3   | SHORT RESOLV   15m | 28 Dec 19:22 |    23m | 0.00686794 -> SL 0.00690435 (0.53%) / TP 0.00683565 (0.47%) | 0.00690642 SL | -0.56% | -0.33 | Inverted Hammer
+pct4   | SHORT RESOLV   15m | 28 Dec 19:22 |    23m | 0.00686794 -> SL 0.00690435 (0.53%) / TP 0.00683565 (0.47%) | 0.00690642 SL | -0.56% | -0.33 | Inverted Hammer
+pct5   | SHORT RESOLV   15m | 28 Dec 19:22 |    23m | 0.00686794 -> SL 0.00690435 (0.53%) / TP 0.00683565 (0.47%) | 0.00690642 SL | -0.56% | -0.33 | Inverted Hammer
+pct1   | SHORT OP       15m | 28 Dec 19:22 |    18m | 0.0593822 -> SL 0.059697 (0.53%) / TP 0.059103 (0.47%) | 0.0597149 SL | -0.56% | -0.33 | Bullish Engulfing
+pct2   | SHORT OP       15m | 28 Dec 19:22 |    18m | 0.0593822 -> SL 0.059697 (0.53%) / TP 0.059103 (0.47%) | 0.0597149 SL | -0.56% | -0.33 | Bullish Engulfing
+pct3   | SHORT OP       15m | 28 Dec 19:22 |    18m | 0.0593822 -> SL 0.059697 (0.53%) / TP 0.059103 (0.47%) | 0.0597149 SL | -0.56% | -0.33 | Bullish Engulfing
+pct4   | SHORT OP       15m | 28 Dec 19:22 |    18m | 0.0593822 -> SL 0.059697 (0.53%) / TP 0.059103 (0.47%) | 0.0597149 SL | -0.56% | -0.33 | Bullish Engulfing
+pct5   | SHORT OP       15m | 28 Dec 19:22 |    18m | 0.0593822 -> SL 0.059697 (0.53%) / TP 0.059103 (0.47%) | 0.0597149 SL | -0.56% | -0.33 | Bullish Engulfing
+pct1   | SHORT USUAL    1h  | 28 Dec 19:22 |    15m | 0.00985704 -> SL 0.0099093 (0.53%) / TP 0.0098107 (0.47%) | 0.00991227 SL | -0.56% | -0.33 | Bullish Harami
+pct2   | SHORT USUAL    1h  | 28 Dec 19:22 |    15m | 0.00985704 -> SL 0.0099093 (0.53%) / TP 0.0098107 (0.47%) | 0.00991227 SL | -0.56% | -0.33 | Bullish Harami
+pct3   | SHORT USUAL    1h  | 28 Dec 19:22 |    15m | 0.00985704 -> SL 0.0099093 (0.53%) / TP 0.0098107 (0.47%) | 0.00991227 SL | -0.56% | -0.33 | Bullish Harami
+pct4   | SHORT USUAL    1h  | 28 Dec 19:22 |    15m | 0.00985704 -> SL 0.0099093 (0.53%) / TP 0.0098107 (0.47%) | 0.00991227 SL | -0.56% | -0.33 | Bullish Harami
+pct5   | SHORT USUAL    1h  | 28 Dec 19:22 |    15m | 0.00985704 -> SL 0.0099093 (0.53%) / TP 0.0098107 (0.47%) | 0.00991227 SL | -0.56% | -0.33 | Bullish Harami
+pct1   | SHORT BABY     1h  | 28 Dec 19:22 |    39m | 0.00458362 -> SL 0.00460792 (0.53%) / TP 0.00456208 (0.47%) | 0.00460931 SL | -0.56% | -0.33 | Hammer
+pct2   | SHORT BABY     1h  | 28 Dec 19:22 |    39m | 0.00458362 -> SL 0.00460792 (0.53%) / TP 0.00456208 (0.47%) | 0.00460931 SL | -0.56% | -0.33 | Hammer
+pct3   | SHORT BABY     1h  | 28 Dec 19:22 |    39m | 0.00458362 -> SL 0.00460792 (0.53%) / TP 0.00456208 (0.47%) | 0.00460931 SL | -0.56% | -0.33 | Hammer
+pct4   | SHORT BABY     1h  | 28 Dec 19:22 |    39m | 0.00458362 -> SL 0.00460792 (0.53%) / TP 0.00456208 (0.47%) | 0.00460931 SL | -0.56% | -0.33 | Hammer
+pct5   | SHORT BABY     1h  | 28 Dec 19:22 |    39m | 0.00458362 -> SL 0.00460792 (0.53%) / TP 0.00456208 (0.47%) | 0.00460931 SL | -0.56% | -0.33 | Hammer
+pct1   | LONG  HYPER    5m  | 28 Dec 19:22 |     1m | 0.0361108 -> SL 0.0359195 (0.53%) / TP 0.0362805 (0.47%) | 0.0359087 SL | -0.56% | -0.32 | Evening Star
+pct2   | LONG  HYPER    5m  | 28 Dec 19:22 |     1m | 0.0361108 -> SL 0.0359195 (0.53%) / TP 0.0362805 (0.47%) | 0.0359087 SL | -0.56% | -0.32 | Evening Star
+pct3   | LONG  HYPER    5m  | 28 Dec 19:22 |     1m | 0.0361108 -> SL 0.0359195 (0.53%) / TP 0.0362805 (0.47%) | 0.0359087 SL | -0.56% | -0.32 | Evening Star
+pct4   | LONG  HYPER    5m  | 28 Dec 19:22 |     1m | 0.0361108 -> SL 0.0359195 (0.53%) / TP 0.0362805 (0.47%) | 0.0359087 SL | -0.56% | -0.32 | Evening Star
+pct5   | LONG  HYPER    5m  | 28 Dec 19:22 |     1m | 0.0361108 -> SL 0.0359195 (0.53%) / TP 0.0362805 (0.47%) | 0.0359087 SL | -0.56% | -0.32 | Evening Star
+pct1   | SHORT XRP      1h  | 28 Dec 19:22 |    44m | 0.76529 -> SL 0.769348 (0.53%) / TP 0.761692 (0.47%) | 0.761921 TP | +0.44% | +0.18 | Bullish Harami Cross
+pct2   | SHORT XRP      1h  | 28 Dec 19:22 |    44m | 0.76529 -> SL 0.769348 (0.53%) / TP 0.761692 (0.47%) | 0.761921 TP | +0.44% | +0.18 | Bullish Harami Cross
+pct3   | SHORT XRP      1h  | 28 Dec 19:22 |    44m | 0.76529 -> SL 0.769348 (0.53%) / TP 0.761692 (0.47%) | 0.761921 TP | +0.44% | +0.18 | Bullish Harami Cross
+pct4   | SHORT XRP      1h  | 28 Dec 19:22 |    44m | 0.76529 -> SL 0.769348 (0.53%) / TP 0.761692 (0.47%) | 0.761921 TP | +0.44% | +0.18 | Bullish Harami Cross
+pct5   | SHORT XRP      1h  | 28 Dec 19:22 |    44m | 0.76529 -> SL 0.769348 (0.53%) / TP 0.761692 (0.47%) | 0.761921 TP | +0.44% | +0.18 | Bullish Harami Cross
+channel| SHORT GRASS    1h  | 28 Dec 19:22 |    52m | 0.292892 -> SL 0.297346 (1.52%) / TP 0.288614 (1.46%) | 0.297435 SL | -1.55% | -0.82 | Bullish Harami
+rr1    | SHORT GRASS    1h  | 28 Dec 19:22 |    52m | 0.292892 -> SL 0.297346 (1.52%) / TP 0.288614 (1.46%) | 0.297435 SL | -1.55% | -0.82 | Bullish Harami
+pct1   | LONG  XLM      5m  | 28 Dec 19:22 |    44m | 0.109863 -> SL 0.109281 (0.53%) / TP 0.110379 (0.47%) | 0.109248 SL | -0.56% | -0.32 | Shooting Star
+pct2   | LONG  XLM      5m  | 28 Dec 19:22 |    44m | 0.109863 -> SL 0.109281 (0.53%) / TP 0.110379 (0.47%) | 0.109248 SL | -0.56% | -0.32 | Shooting Star
+pct3   | LONG  XLM      5m  | 28 Dec 19:22 |    44m | 0.109863 -> SL 0.109281 (0.53%) / TP 0.110379 (0.47%) | 0.109248 SL | -0.56% | -0.32 | Shooting Star
+pct4   | LONG  XLM      5m  | 28 Dec 19:22 |    44m | 0.109863 -> SL 0.109281 (0.53%) / TP 0.110379 (0.47%) | 0.109248 SL | -0.56% | -0.32 | Shooting Star
+pct5   | LONG  XLM      5m  | 28 Dec 19:22 |    44m | 0.109863 -> SL 0.109281 (0.53%) / TP 0.110379 (0.47%) | 0.109248 SL | -0.56% | -0.32 | Shooting Star
+pct1   | LONG  ZEC      4h  | 28 Dec 20:02 |     4m | 788.987 -> SL 784.806 (0.53%) / TP 792.694 (0.47%) | 784.571 SL | -0.56% | -0.32 | Shooting Star
+pct2   | LONG  ZEC      4h  | 28 Dec 20:02 |     4m | 788.987 -> SL 784.806 (0.53%) / TP 792.694 (0.47%) | 784.571 SL | -0.56% | -0.32 | Shooting Star
+pct3   | LONG  ZEC      4h  | 28 Dec 20:02 |     4m | 788.987 -> SL 784.806 (0.53%) / TP 792.694 (0.47%) | 784.571 SL | -0.56% | -0.32 | Shooting Star
+pct4   | LONG  ZEC      4h  | 28 Dec 20:02 |     4m | 788.987 -> SL 784.806 (0.53%) / TP 792.694 (0.47%) | 784.571 SL | -0.56% | -0.32 | Shooting Star
+pct5   | LONG  ZEC      4h  | 28 Dec 20:02 |     4m | 788.987 -> SL 784.806 (0.53%) / TP 792.694 (0.47%) | 784.571 SL | -0.56% | -0.32 | Shooting Star
+channel| LONG  NEAR     5m  | 28 Dec 20:02 |    12m | 2.12114 -> SL 2.10412 (0.80%) / TP 2.13688 (0.74%) | 2.13624 TP | +0.71% | +0.31 | Hanging Man
+rr1    | LONG  NEAR     5m  | 28 Dec 20:02 |    12m | 2.12114 -> SL 2.10412 (0.80%) / TP 2.13688 (0.74%) | 2.13624 TP | +0.71% | +0.31 | Hanging Man
+pct1   | LONG  NEAR     5m  | 28 Dec 20:02 |     1m | 2.12114 -> SL 2.1099 (0.53%) / TP 2.1311 (0.47%) | 2.13046 TP | +0.44% | +0.17 | Hanging Man
+pct2   | LONG  NEAR     5m  | 28 Dec 20:02 |     1m | 2.12114 -> SL 2.1099 (0.53%) / TP 2.1311 (0.47%) | 2.13046 TP | +0.44% | +0.17 | Hanging Man
+pct3   | LONG  NEAR     5m  | 28 Dec 20:02 |     1m | 2.12114 -> SL 2.1099 (0.53%) / TP 2.1311 (0.47%) | 2.13046 TP | +0.44% | +0.17 | Hanging Man
+pct4   | LONG  NEAR     5m  | 28 Dec 20:02 |     1m | 2.12114 -> SL 2.1099 (0.53%) / TP 2.1311 (0.47%) | 2.13046 TP | +0.44% | +0.17 | Hanging Man
+pct5   | LONG  NEAR     5m  | 28 Dec 20:02 |     1m | 2.12114 -> SL 2.1099 (0.53%) / TP 2.1311 (0.47%) | 2.13046 TP | +0.44% | +0.17 | Hanging Man
+channel| LONG  TAO      5m  | 28 Dec 20:02 |     1m | 176.583 -> SL 176 (0.33%) / TP 177.06 (0.27%) | 175.947 SL | -0.36% | -0.22 | Hanging Man
+rr1    | LONG  TAO      5m  | 28 Dec 20:02 |     1m | 176.583 -> SL 176 (0.33%) / TP 177.06 (0.27%) | 175.947 SL | -0.36% | -0.22 | Hanging Man
+pct1   | LONG  TAO      5m  | 28 Dec 20:02 |     4m | 176.583 -> SL 175.647 (0.53%) / TP 177.413 (0.47%) | 175.595 SL | -0.56% | -0.32 | Hanging Man
+pct2   | LONG  TAO      5m  | 28 Dec 20:02 |     4m | 176.583 -> SL 175.647 (0.53%) / TP 177.413 (0.47%) | 175.595 SL | -0.56% | -0.32 | Hanging Man
+pct3   | LONG  TAO      5m  | 28 Dec 20:02 |     4m | 176.583 -> SL 175.647 (0.53%) / TP 177.413 (0.47%) | 175.595 SL | -0.56% | -0.32 | Hanging Man
+pct4   | LONG  TAO      5m  | 28 Dec 20:02 |     4m | 176.583 -> SL 175.647 (0.53%) / TP 177.413 (0.47%) | 175.595 SL | -0.56% | -0.32 | Hanging Man
+pct5   | LONG  TAO      5m  | 28 Dec 20:02 |     4m | 176.583 -> SL 175.647 (0.53%) / TP 177.413 (0.47%) | 175.595 SL | -0.56% | -0.32 | Hanging Man
+channel| SHORT PAXG     15m | 28 Dec 20:02 |     6m | 3574.64 -> SL 3587.39 (0.36%) / TP 3564.03 (0.30%) | 3565.1 TP | +0.27% | +0.09 | Hammer
+rr1    | SHORT PAXG     15m | 28 Dec 20:02 |     6m | 3574.64 -> SL 3587.39 (0.36%) / TP 3564.03 (0.30%) | 3565.1 TP | +0.27% | +0.09 | Hammer
+channel| SHORT BIGTIME  5m  | 28 Dec 20:02 |    19m | 0.0043307 -> SL 0.00439235 (1.42%) / TP 0.00427165 (1.36%) | 0.00427293 TP | +1.33% | +0.62 | Inverted Hammer
+rr1    | SHORT BIGTIME  5m  | 28 Dec 20:02 |    19m | 0.0043307 -> SL 0.00439235 (1.42%) / TP 0.00427165 (1.36%) | 0.00427293 TP | +1.33% | +0.62 | Inverted Hammer
+pct1   | SHORT BIGTIME  5m  | 28 Dec 20:02 |     1m | 0.0043307 -> SL 0.00435366 (0.53%) / TP 0.00431034 (0.47%) | 0.00431163 TP | +0.44% | +0.18 | Inverted Hammer
+pct2   | SHORT BIGTIME  5m  | 28 Dec 20:02 |     1m | 0.0043307 -> SL 0.00435366 (0.53%) / TP 0.00431034 (0.47%) | 0.00431163 TP | +0.44% | +0.18 | Inverted Hammer
+pct3   | SHORT BIGTIME  5m  | 28 Dec 20:02 |     1m | 0.0043307 -> SL 0.00435366 (0.53%) / TP 0.00431034 (0.47%) | 0.00431163 TP | +0.44% | +0.18 | Inverted Hammer
+pct4   | SHORT BIGTIME  5m  | 28 Dec 20:02 |     1m | 0.0043307 -> SL 0.00435366 (0.53%) / TP 0.00431034 (0.47%) | 0.00431163 TP | +0.44% | +0.18 | Inverted Hammer
+pct5   | SHORT BIGTIME  5m  | 28 Dec 20:02 |     1m | 0.0043307 -> SL 0.00435366 (0.53%) / TP 0.00431034 (0.47%) | 0.00431163 TP | +0.44% | +0.18 | Inverted Hammer
+channel| LONG  APT      5m  | 28 Dec 20:02 |     1m | 0.326198 -> SL 0.325609 (0.18%) / TP 0.326591 (0.12%) | 0.326493 TP | +0.09% | +0.00 | Hanging Man
+rr1    | LONG  APT      5m  | 28 Dec 20:02 |     1m | 0.326198 -> SL 0.325609 (0.18%) / TP 0.326591 (0.12%) | 0.326493 TP | +0.09% | +0.00 | Hanging Man
+pct1   | LONG  APT      5m  | 28 Dec 20:02 |     1m | 0.326198 -> SL 0.32447 (0.53%) / TP 0.32773 (0.47%) | 0.327632 TP | +0.44% | +0.17 | Hanging Man
+pct2   | LONG  APT      5m  | 28 Dec 20:02 |     1m | 0.326198 -> SL 0.32447 (0.53%) / TP 0.32773 (0.47%) | 0.327632 TP | +0.44% | +0.17 | Hanging Man
+pct3   | LONG  APT      5m  | 28 Dec 20:02 |     1m | 0.326198 -> SL 0.32447 (0.53%) / TP 0.32773 (0.47%) | 0.327632 TP | +0.44% | +0.17 | Hanging Man
+pct4   | LONG  APT      5m  | 28 Dec 20:02 |     1m | 0.326198 -> SL 0.32447 (0.53%) / TP 0.32773 (0.47%) | 0.327632 TP | +0.44% | +0.17 | Hanging Man
+pct5   | LONG  APT      5m  | 28 Dec 20:02 |     1m | 0.326198 -> SL 0.32447 (0.53%) / TP 0.32773 (0.47%) | 0.327632 TP | +0.44% | +0.17 | Hanging Man
+pct1   | SHORT INJ      2h  | 28 Dec 20:02 |     1m | 4.91602 -> SL 4.94209 (0.53%) / TP 4.89291 (0.47%) | 4.94357 SL | -0.56% | -0.33 | Bullish Engulfing
+pct2   | SHORT INJ      2h  | 28 Dec 20:02 |     1m | 4.91602 -> SL 4.94209 (0.53%) / TP 4.89291 (0.47%) | 4.94357 SL | -0.56% | -0.33 | Bullish Engulfing
+pct3   | SHORT INJ      2h  | 28 Dec 20:02 |     1m | 4.91602 -> SL 4.94209 (0.53%) / TP 4.89291 (0.47%) | 4.94357 SL | -0.56% | -0.33 | Bullish Engulfing
+pct4   | SHORT INJ      2h  | 28 Dec 20:02 |     1m | 4.91602 -> SL 4.94209 (0.53%) / TP 4.89291 (0.47%) | 4.94357 SL | -0.56% | -0.33 | Bullish Engulfing
+pct5   | SHORT INJ      2h  | 28 Dec 20:02 |     1m | 4.91602 -> SL 4.94209 (0.53%) / TP 4.89291 (0.47%) | 4.94357 SL | -0.56% | -0.33 | Bullish Engulfing
+pct1   | LONG  TIA      5m  | 28 Dec 20:02 |    13m | 0.231079 -> SL 0.229855 (0.53%) / TP 0.232165 (0.47%) | 0.232095 TP | +0.44% | +0.17 | Tweezer Top
+pct2   | LONG  TIA      5m  | 28 Dec 20:02 |    13m | 0.231079 -> SL 0.229855 (0.53%) / TP 0.232165 (0.47%) | 0.232095 TP | +0.44% | +0.17 | Tweezer Top
+pct3   | LONG  TIA      5m  | 28 Dec 20:02 |    13m | 0.231079 -> SL 0.229855 (0.53%) / TP 0.232165 (0.47%) | 0.232095 TP | +0.44% | +0.17 | Tweezer Top
+pct4   | LONG  TIA      5m  | 28 Dec 20:02 |    13m | 0.231079 -> SL 0.229855 (0.53%) / TP 0.232165 (0.47%) | 0.232095 TP | +0.44% | +0.17 | Tweezer Top
+pct5   | LONG  TIA      5m  | 28 Dec 20:02 |    13m | 0.231079 -> SL 0.229855 (0.53%) / TP 0.232165 (0.47%) | 0.232095 TP | +0.44% | +0.17 | Tweezer Top
+pct1   | SHORT VIRTUAL  30m | 28 Dec 20:02 |     1m | 0.308098 -> SL 0.309731 (0.53%) / TP 0.306649 (0.47%) | 0.309824 SL | -0.56% | -0.33 | Inverted Hammer
+pct2   | SHORT VIRTUAL  30m | 28 Dec 20:02 |     1m | 0.308098 -> SL 0.309731 (0.53%) / TP 0.306649 (0.47%) | 0.309824 SL | -0.56% | -0.33 | Inverted Hammer
+pct3   | SHORT VIRTUAL  30m | 28 Dec 20:02 |     1m | 0.308098 -> SL 0.309731 (0.53%) / TP 0.306649 (0.47%) | 0.309824 SL | -0.56% | -0.33 | Inverted Hammer
+pct4   | SHORT VIRTUAL  30m | 28 Dec 20:02 |     1m | 0.308098 -> SL 0.309731 (0.53%) / TP 0.306649 (0.47%) | 0.309824 SL | -0.56% | -0.33 | Inverted Hammer
+pct5   | SHORT VIRTUAL  30m | 28 Dec 20:02 |     1m | 0.308098 -> SL 0.309731 (0.53%) / TP 0.306649 (0.47%) | 0.309824 SL | -0.56% | -0.33 | Inverted Hammer
 
 ===== OPEN trades (times in IST) =====
 book  | side  coin tf | opened | held | entry -> SL (dist%) / TP (dist%) | exit | result | pnl$ | candle
-channel| SHORT ANIME    30m | 27 Dec 16:02 |   230m | 0.00203939 -> SL 0.00206182 (1.10%) / TP 0.00201818 (1.04%) | open | - | - | Tweezer Bottom
-rr1    | SHORT ANIME    30m | 27 Dec 16:02 |   230m | 0.00203939 -> SL 0.00206182 (1.10%) / TP 0.00201818 (1.04%) | open | - | - | Tweezer Bottom
-channel| LONG  AR       1h  | 27 Dec 16:36 |   197m | 2.07062 -> SL 2.02593 (2.16%) / TP 2.11407 (2.10%) | open | - | - | Bearish Harami
-rr1    | LONG  AR       1h  | 27 Dec 16:36 |   197m | 2.07062 -> SL 2.02593 (2.16%) / TP 2.11407 (2.10%) | open | - | - | Bearish Harami
-channel| LONG  ZEC      2h  | 27 Dec 17:06 |   166m | 805.582 -> SL 788.899 (2.07%) / TP 821.781 (2.01%) | open | - | - | Dark Cloud Cover
-rr1    | LONG  ZEC      2h  | 27 Dec 17:06 |   166m | 805.582 -> SL 788.899 (2.07%) / TP 821.781 (2.01%) | open | - | - | Dark Cloud Cover
-channel| LONG  VIRTUAL  2h  | 27 Dec 17:06 |   166m | 0.320176 -> SL 0.300635 (6.10%) / TP 0.339525 (6.04%) | open | - | - | Bearish Engulfing
-rr1    | LONG  VIRTUAL  2h  | 27 Dec 17:06 |   166m | 0.320176 -> SL 0.300635 (6.10%) / TP 0.339525 (6.04%) | open | - | - | Bearish Engulfing
-channel| SHORT USUAL    30m | 27 Dec 17:36 |   137m | 0.010057 -> SL 0.0102221 (1.64%) / TP 0.00989786 (1.58%) | open | - | - | Dragonfly Doji
-rr1    | SHORT USUAL    30m | 27 Dec 17:36 |   137m | 0.010057 -> SL 0.0102221 (1.64%) / TP 0.00989786 (1.58%) | open | - | - | Dragonfly Doji
-pct1   | LONG  ZEC      2h  | 27 Dec 19:13 |    39m | 806.582 -> SL 802.308 (0.53%) / TP 810.372 (0.47%) | open | - | - | Bearish Engulfing
-pct2   | LONG  ZEC      2h  | 27 Dec 19:13 |    39m | 806.582 -> SL 802.308 (0.53%) / TP 810.372 (0.47%) | open | - | - | Bearish Engulfing
-pct3   | LONG  ZEC      2h  | 27 Dec 19:13 |    39m | 806.582 -> SL 802.308 (0.53%) / TP 810.372 (0.47%) | open | - | - | Bearish Engulfing
-pct4   | LONG  ZEC      2h  | 27 Dec 19:13 |    39m | 806.582 -> SL 802.308 (0.53%) / TP 810.372 (0.47%) | open | - | - | Bearish Engulfing
-pct5   | LONG  ZEC      2h  | 27 Dec 19:13 |    39m | 806.582 -> SL 802.308 (0.53%) / TP 810.372 (0.47%) | open | - | - | Bearish Engulfing
-channel| LONG  STRK     2h  | 27 Dec 19:13 |    39m | 0.0622787 -> SL 0.0555312 (10.83%) / TP 0.0689888 (10.77%) | open | - | - | Three Black Crows
-rr1    | LONG  STRK     2h  | 27 Dec 19:13 |    39m | 0.0622787 -> SL 0.0555312 (10.83%) / TP 0.0689888 (10.77%) | open | - | - | Three Black Crows
-pct1   | LONG  STRK     2h  | 27 Dec 19:13 |    39m | 0.0622787 -> SL 0.0619487 (0.53%) / TP 0.0625713 (0.47%) | open | - | - | Three Black Crows
-pct2   | LONG  STRK     2h  | 27 Dec 19:13 |    39m | 0.0622787 -> SL 0.0619487 (0.53%) / TP 0.0625713 (0.47%) | open | - | - | Three Black Crows
-pct3   | LONG  STRK     2h  | 27 Dec 19:13 |    39m | 0.0622787 -> SL 0.0619487 (0.53%) / TP 0.0625713 (0.47%) | open | - | - | Three Black Crows
-pct4   | LONG  STRK     2h  | 27 Dec 19:13 |    39m | 0.0622787 -> SL 0.0619487 (0.53%) / TP 0.0625713 (0.47%) | open | - | - | Three Black Crows
-pct5   | LONG  STRK     2h  | 27 Dec 19:13 |    39m | 0.0622787 -> SL 0.0619487 (0.53%) / TP 0.0625713 (0.47%) | open | - | - | Three Black Crows
-channel| LONG  WLD      15m | 27 Dec 19:13 |    39m | 0.255277 -> SL 0.253586 (0.66%) / TP 0.256814 (0.60%) | open | - | - | Bearish Harami
-rr1    | LONG  WLD      15m | 27 Dec 19:13 |    39m | 0.255277 -> SL 0.253586 (0.66%) / TP 0.256814 (0.60%) | open | - | - | Bearish Harami
-pct1   | LONG  WLD      15m | 27 Dec 19:13 |    39m | 0.255277 -> SL 0.253924 (0.53%) / TP 0.256476 (0.47%) | open | - | - | Bearish Harami
-pct2   | LONG  WLD      15m | 27 Dec 19:13 |    39m | 0.255277 -> SL 0.253924 (0.53%) / TP 0.256476 (0.47%) | open | - | - | Bearish Harami
-pct3   | LONG  WLD      15m | 27 Dec 19:13 |    39m | 0.255277 -> SL 0.253924 (0.53%) / TP 0.256476 (0.47%) | open | - | - | Bearish Harami
-pct4   | LONG  WLD      15m | 27 Dec 19:13 |    39m | 0.255277 -> SL 0.253924 (0.53%) / TP 0.256476 (0.47%) | open | - | - | Bearish Harami
-pct5   | LONG  WLD      15m | 27 Dec 19:13 |    39m | 0.255277 -> SL 0.253924 (0.53%) / TP 0.256476 (0.47%) | open | - | - | Bearish Harami
-channel| SHORT ENA      30m | 27 Dec 19:13 |    39m | 0.130141 -> SL 0.132612 (1.90%) / TP 0.127748 (1.84%) | open | - | - | Bullish Engulfing
-rr1    | SHORT ENA      30m | 27 Dec 19:13 |    39m | 0.130141 -> SL 0.132612 (1.90%) / TP 0.127748 (1.84%) | open | - | - | Bullish Engulfing
-pct1   | SHORT ENA      30m | 27 Dec 19:13 |    39m | 0.130141 -> SL 0.130831 (0.53%) / TP 0.129529 (0.47%) | open | - | - | Bullish Engulfing
-pct2   | SHORT ENA      30m | 27 Dec 19:13 |    39m | 0.130141 -> SL 0.130831 (0.53%) / TP 0.129529 (0.47%) | open | - | - | Bullish Engulfing
-pct3   | SHORT ENA      30m | 27 Dec 19:13 |    39m | 0.130141 -> SL 0.130831 (0.53%) / TP 0.129529 (0.47%) | open | - | - | Bullish Engulfing
-pct4   | SHORT ENA      30m | 27 Dec 19:13 |    39m | 0.130141 -> SL 0.130831 (0.53%) / TP 0.129529 (0.47%) | open | - | - | Bullish Engulfing
-pct5   | SHORT ENA      30m | 27 Dec 19:13 |    39m | 0.130141 -> SL 0.130831 (0.53%) / TP 0.129529 (0.47%) | open | - | - | Bullish Engulfing
-channel| LONG  MON      5m  | 27 Dec 19:13 |    39m | 0.0090067 -> SL 0.00898968 (0.19%) / TP 0.00901832 (0.13%) | open | - | - | Bearish Engulfing
-rr1    | LONG  MON      5m  | 27 Dec 19:13 |    39m | 0.0090067 -> SL 0.00898968 (0.19%) / TP 0.00901832 (0.13%) | open | - | - | Bearish Engulfing
-pct1   | LONG  MON      5m  | 27 Dec 19:13 |    39m | 0.0090067 -> SL 0.00895898 (0.53%) / TP 0.00904902 (0.47%) | open | - | - | Bearish Engulfing
-pct2   | LONG  MON      5m  | 27 Dec 19:13 |    39m | 0.0090067 -> SL 0.00895898 (0.53%) / TP 0.00904902 (0.47%) | open | - | - | Bearish Engulfing
-pct3   | LONG  MON      5m  | 27 Dec 19:13 |    39m | 0.0090067 -> SL 0.00895898 (0.53%) / TP 0.00904902 (0.47%) | open | - | - | Bearish Engulfing
-pct4   | LONG  MON      5m  | 27 Dec 19:13 |    39m | 0.0090067 -> SL 0.00895898 (0.53%) / TP 0.00904902 (0.47%) | open | - | - | Bearish Engulfing
-pct5   | LONG  MON      5m  | 27 Dec 19:13 |    39m | 0.0090067 -> SL 0.00895898 (0.53%) / TP 0.00904902 (0.47%) | open | - | - | Bearish Engulfing
-channel| LONG  PONS     15m | 27 Dec 19:13 |    39m | 0.124175 -> SL 0.123899 (0.22%) / TP 0.124377 (0.16%) | open | - | - | Bearish Engulfing
-rr1    | LONG  PONS     15m | 27 Dec 19:13 |    39m | 0.124175 -> SL 0.123899 (0.22%) / TP 0.124377 (0.16%) | open | - | - | Bearish Engulfing
-pct1   | LONG  PONS     15m | 27 Dec 19:13 |    39m | 0.124175 -> SL 0.123517 (0.53%) / TP 0.124759 (0.47%) | open | - | - | Bearish Engulfing
-pct2   | LONG  PONS     15m | 27 Dec 19:13 |    39m | 0.124175 -> SL 0.123517 (0.53%) / TP 0.124759 (0.47%) | open | - | - | Bearish Engulfing
-pct3   | LONG  PONS     15m | 27 Dec 19:13 |    39m | 0.124175 -> SL 0.123517 (0.53%) / TP 0.124759 (0.47%) | open | - | - | Bearish Engulfing
-pct4   | LONG  PONS     15m | 27 Dec 19:13 |    39m | 0.124175 -> SL 0.123517 (0.53%) / TP 0.124759 (0.47%) | open | - | - | Bearish Engulfing
-pct5   | LONG  PONS     15m | 27 Dec 19:13 |    39m | 0.124175 -> SL 0.123517 (0.53%) / TP 0.124759 (0.47%) | open | - | - | Bearish Engulfing
-channel| SHORT TRUMP    30m | 27 Dec 19:13 |    39m | 0.759222 -> SL 0.77168 (1.64%) / TP 0.74722 (1.58%) | open | - | - | Inverted Hammer
-rr1    | SHORT TRUMP    30m | 27 Dec 19:13 |    39m | 0.759222 -> SL 0.77168 (1.64%) / TP 0.74722 (1.58%) | open | - | - | Inverted Hammer
-pct1   | SHORT TRUMP    30m | 27 Dec 19:13 |    39m | 0.759222 -> SL 0.763247 (0.53%) / TP 0.755653 (0.47%) | open | - | - | Inverted Hammer
-pct2   | SHORT TRUMP    30m | 27 Dec 19:13 |    39m | 0.759222 -> SL 0.763247 (0.53%) / TP 0.755653 (0.47%) | open | - | - | Inverted Hammer
-pct3   | SHORT TRUMP    30m | 27 Dec 19:13 |    39m | 0.759222 -> SL 0.763247 (0.53%) / TP 0.755653 (0.47%) | open | - | - | Inverted Hammer
-pct4   | SHORT TRUMP    30m | 27 Dec 19:13 |    39m | 0.759222 -> SL 0.763247 (0.53%) / TP 0.755653 (0.47%) | open | - | - | Inverted Hammer
-pct5   | SHORT TRUMP    30m | 27 Dec 19:13 |    39m | 0.759222 -> SL 0.763247 (0.53%) / TP 0.755653 (0.47%) | open | - | - | Inverted Hammer
-channel| LONG  LINK     2h  | 27 Dec 19:13 |    39m | 7.89007 -> SL 7.78393 (1.35%) / TP 7.99147 (1.29%) | open | - | - | Tweezer Top
-rr1    | LONG  LINK     2h  | 27 Dec 19:13 |    39m | 7.89007 -> SL 7.78393 (1.35%) / TP 7.99147 (1.29%) | open | - | - | Tweezer Top
-pct1   | LONG  LINK     2h  | 27 Dec 19:13 |    39m | 7.89007 -> SL 7.84826 (0.53%) / TP 7.92714 (0.47%) | open | - | - | Tweezer Top
-pct2   | LONG  LINK     2h  | 27 Dec 19:13 |    39m | 7.89007 -> SL 7.84826 (0.53%) / TP 7.92714 (0.47%) | open | - | - | Tweezer Top
-pct3   | LONG  LINK     2h  | 27 Dec 19:13 |    39m | 7.89007 -> SL 7.84826 (0.53%) / TP 7.92714 (0.47%) | open | - | - | Tweezer Top
-pct4   | LONG  LINK     2h  | 27 Dec 19:13 |    39m | 7.89007 -> SL 7.84826 (0.53%) / TP 7.92714 (0.47%) | open | - | - | Tweezer Top
-pct5   | LONG  LINK     2h  | 27 Dec 19:13 |    39m | 7.89007 -> SL 7.84826 (0.53%) / TP 7.92714 (0.47%) | open | - | - | Tweezer Top
-channel| SHORT ARB      1d  | 27 Dec 19:13 |    39m | 0.104609 -> SL 0.115393 (10.31%) / TP 0.0938867 (10.25%) | open | - | - | Hammer
-rr1    | SHORT ARB      1d  | 27 Dec 19:13 |    39m | 0.104609 -> SL 0.115393 (10.31%) / TP 0.0938867 (10.25%) | open | - | - | Hammer
-pct1   | SHORT ARB      1d  | 27 Dec 19:13 |    39m | 0.104609 -> SL 0.105163 (0.53%) / TP 0.104117 (0.47%) | open | - | - | Hammer
-pct2   | SHORT ARB      1d  | 27 Dec 19:13 |    39m | 0.104609 -> SL 0.105163 (0.53%) / TP 0.104117 (0.47%) | open | - | - | Hammer
-pct3   | SHORT ARB      1d  | 27 Dec 19:13 |    39m | 0.104609 -> SL 0.105163 (0.53%) / TP 0.104117 (0.47%) | open | - | - | Hammer
-pct4   | SHORT ARB      1d  | 27 Dec 19:13 |    39m | 0.104609 -> SL 0.105163 (0.53%) / TP 0.104117 (0.47%) | open | - | - | Hammer
-pct5   | SHORT ARB      1d  | 27 Dec 19:13 |    39m | 0.104609 -> SL 0.105163 (0.53%) / TP 0.104117 (0.47%) | open | - | - | Hammer
-channel| LONG  ZRO      5m  | 27 Dec 19:13 |    39m | 0.619586 -> SL 0.617174 (0.39%) / TP 0.621626 (0.33%) | open | - | - | Shooting Star
-rr1    | LONG  ZRO      5m  | 27 Dec 19:13 |    39m | 0.619586 -> SL 0.617174 (0.39%) / TP 0.621626 (0.33%) | open | - | - | Shooting Star
-pct1   | LONG  ZRO      5m  | 27 Dec 19:13 |    39m | 0.619586 -> SL 0.616303 (0.53%) / TP 0.622497 (0.47%) | open | - | - | Shooting Star
-pct2   | LONG  ZRO      5m  | 27 Dec 19:13 |    39m | 0.619586 -> SL 0.616303 (0.53%) / TP 0.622497 (0.47%) | open | - | - | Shooting Star
-pct3   | LONG  ZRO      5m  | 27 Dec 19:13 |    39m | 0.619586 -> SL 0.616303 (0.53%) / TP 0.622497 (0.47%) | open | - | - | Shooting Star
-pct4   | LONG  ZRO      5m  | 27 Dec 19:13 |    39m | 0.619586 -> SL 0.616303 (0.53%) / TP 0.622497 (0.47%) | open | - | - | Shooting Star
-pct5   | LONG  ZRO      5m  | 27 Dec 19:13 |    39m | 0.619586 -> SL 0.616303 (0.53%) / TP 0.622497 (0.47%) | open | - | - | Shooting Star
-channel| SHORT AERO     2h  | 27 Dec 19:13 |    39m | 0.415485 -> SL 0.423348 (1.89%) / TP 0.407872 (1.83%) | open | - | - | Tweezer Bottom
-rr1    | SHORT AERO     2h  | 27 Dec 19:13 |    39m | 0.415485 -> SL 0.423348 (1.89%) / TP 0.407872 (1.83%) | open | - | - | Tweezer Bottom
-pct1   | SHORT AERO     2h  | 27 Dec 19:13 |    39m | 0.415485 -> SL 0.417688 (0.53%) / TP 0.413532 (0.47%) | open | - | - | Tweezer Bottom
-pct2   | SHORT AERO     2h  | 27 Dec 19:13 |    39m | 0.415485 -> SL 0.417688 (0.53%) / TP 0.413532 (0.47%) | open | - | - | Tweezer Bottom
-pct3   | SHORT AERO     2h  | 27 Dec 19:13 |    39m | 0.415485 -> SL 0.417688 (0.53%) / TP 0.413532 (0.47%) | open | - | - | Tweezer Bottom
-pct4   | SHORT AERO     2h  | 27 Dec 19:13 |    39m | 0.415485 -> SL 0.417688 (0.53%) / TP 0.413532 (0.47%) | open | - | - | Tweezer Bottom
-pct5   | SHORT AERO     2h  | 27 Dec 19:13 |    39m | 0.415485 -> SL 0.417688 (0.53%) / TP 0.413532 (0.47%) | open | - | - | Tweezer Bottom
-channel| SHORT GRAM     15m | 27 Dec 19:13 |    39m | 0.727552 -> SL 0.733206 (0.78%) / TP 0.722334 (0.72%) | open | - | - | Bullish Engulfing
-rr1    | SHORT GRAM     15m | 27 Dec 19:13 |    39m | 0.727552 -> SL 0.733206 (0.78%) / TP 0.722334 (0.72%) | open | - | - | Bullish Engulfing
-pct1   | SHORT GRAM     15m | 27 Dec 19:13 |    39m | 0.727552 -> SL 0.731409 (0.53%) / TP 0.724131 (0.47%) | open | - | - | Bullish Engulfing
-pct2   | SHORT GRAM     15m | 27 Dec 19:13 |    39m | 0.727552 -> SL 0.731409 (0.53%) / TP 0.724131 (0.47%) | open | - | - | Bullish Engulfing
-pct3   | SHORT GRAM     15m | 27 Dec 19:13 |    39m | 0.727552 -> SL 0.731409 (0.53%) / TP 0.724131 (0.47%) | open | - | - | Bullish Engulfing
-pct4   | SHORT GRAM     15m | 27 Dec 19:13 |    39m | 0.727552 -> SL 0.731409 (0.53%) / TP 0.724131 (0.47%) | open | - | - | Bullish Engulfing
-pct5   | SHORT GRAM     15m | 27 Dec 19:13 |    39m | 0.727552 -> SL 0.731409 (0.53%) / TP 0.724131 (0.47%) | open | - | - | Bullish Engulfing
-channel| LONG  GALA     15m | 27 Dec 19:13 |    39m | 0.000853256 -> SL 0.000849541 (0.44%) / TP 0.000856459 (0.38%) | open | - | - | Gravestone Doji
-rr1    | LONG  GALA     15m | 27 Dec 19:13 |    39m | 0.000853256 -> SL 0.000849541 (0.44%) / TP 0.000856459 (0.38%) | open | - | - | Gravestone Doji
-pct1   | LONG  GALA     15m | 27 Dec 19:13 |    39m | 0.000853256 -> SL 0.000848735 (0.53%) / TP 0.000857265 (0.47%) | open | - | - | Gravestone Doji
-pct2   | LONG  GALA     15m | 27 Dec 19:13 |    39m | 0.000853256 -> SL 0.000848735 (0.53%) / TP 0.000857265 (0.47%) | open | - | - | Gravestone Doji
-pct3   | LONG  GALA     15m | 27 Dec 19:13 |    39m | 0.000853256 -> SL 0.000848735 (0.53%) / TP 0.000857265 (0.47%) | open | - | - | Gravestone Doji
-pct4   | LONG  GALA     15m | 27 Dec 19:13 |    39m | 0.000853256 -> SL 0.000848735 (0.53%) / TP 0.000857265 (0.47%) | open | - | - | Gravestone Doji
-pct5   | LONG  GALA     15m | 27 Dec 19:13 |    39m | 0.000853256 -> SL 0.000848735 (0.53%) / TP 0.000857265 (0.47%) | open | - | - | Gravestone Doji
-channel| LONG  MORPHO   15m | 27 Dec 19:13 |    39m | 1.57717 -> SL 1.56768 (0.60%) / TP 1.58572 (0.54%) | open | - | - | Shooting Star
-rr1    | LONG  MORPHO   15m | 27 Dec 19:13 |    39m | 1.57717 -> SL 1.56768 (0.60%) / TP 1.58572 (0.54%) | open | - | - | Shooting Star
-pct1   | LONG  MORPHO   15m | 27 Dec 19:13 |    39m | 1.57717 -> SL 1.56882 (0.53%) / TP 1.58458 (0.47%) | open | - | - | Shooting Star
-pct2   | LONG  MORPHO   15m | 27 Dec 19:13 |    39m | 1.57717 -> SL 1.56882 (0.53%) / TP 1.58458 (0.47%) | open | - | - | Shooting Star
-pct3   | LONG  MORPHO   15m | 27 Dec 19:13 |    39m | 1.57717 -> SL 1.56882 (0.53%) / TP 1.58458 (0.47%) | open | - | - | Shooting Star
-pct4   | LONG  MORPHO   15m | 27 Dec 19:13 |    39m | 1.57717 -> SL 1.56882 (0.53%) / TP 1.58458 (0.47%) | open | - | - | Shooting Star
-pct5   | LONG  MORPHO   15m | 27 Dec 19:13 |    39m | 1.57717 -> SL 1.56882 (0.53%) / TP 1.58458 (0.47%) | open | - | - | Shooting Star
-channel| LONG  RENDER   15m | 27 Dec 19:13 |    39m | 1.02541 -> SL 1.02375 (0.16%) / TP 1.02645 (0.10%) | open | - | - | Shooting Star
-rr1    | LONG  RENDER   15m | 27 Dec 19:13 |    39m | 1.02541 -> SL 1.02375 (0.16%) / TP 1.02645 (0.10%) | open | - | - | Shooting Star
-pct1   | LONG  RENDER   15m | 27 Dec 19:13 |    39m | 1.02541 -> SL 1.01997 (0.53%) / TP 1.03023 (0.47%) | open | - | - | Shooting Star
-pct2   | LONG  RENDER   15m | 27 Dec 19:13 |    39m | 1.02541 -> SL 1.01997 (0.53%) / TP 1.03023 (0.47%) | open | - | - | Shooting Star
-pct3   | LONG  RENDER   15m | 27 Dec 19:13 |    39m | 1.02541 -> SL 1.01997 (0.53%) / TP 1.03023 (0.47%) | open | - | - | Shooting Star
-pct4   | LONG  RENDER   15m | 27 Dec 19:13 |    39m | 1.02541 -> SL 1.01997 (0.53%) / TP 1.03023 (0.47%) | open | - | - | Shooting Star
-pct5   | LONG  RENDER   15m | 27 Dec 19:13 |    39m | 1.02541 -> SL 1.01997 (0.53%) / TP 1.03023 (0.47%) | open | - | - | Shooting Star
-pct1   | SHORT ANIME    15m | 27 Dec 19:13 |    39m | 0.00204039 -> SL 0.0020512 (0.53%) / TP 0.0020308 (0.47%) | open | - | - | Bullish Harami Cross
-pct2   | SHORT ANIME    15m | 27 Dec 19:13 |    39m | 0.00204039 -> SL 0.0020512 (0.53%) / TP 0.0020308 (0.47%) | open | - | - | Bullish Harami Cross
-pct3   | SHORT ANIME    15m | 27 Dec 19:13 |    39m | 0.00204039 -> SL 0.0020512 (0.53%) / TP 0.0020308 (0.47%) | open | - | - | Bullish Harami Cross
-pct4   | SHORT ANIME    15m | 27 Dec 19:13 |    39m | 0.00204039 -> SL 0.0020512 (0.53%) / TP 0.0020308 (0.47%) | open | - | - | Bullish Harami Cross
-pct5   | SHORT ANIME    15m | 27 Dec 19:13 |    39m | 0.00204039 -> SL 0.0020512 (0.53%) / TP 0.0020308 (0.47%) | open | - | - | Bullish Harami Cross
-pct1   | LONG  0G       2h  | 27 Dec 19:13 |    39m | 0.0694098 -> SL 0.0690421 (0.53%) / TP 0.0697359 (0.47%) | open | - | - | Bearish Engulfing
-pct2   | LONG  0G       2h  | 27 Dec 19:13 |    39m | 0.0694098 -> SL 0.0690421 (0.53%) / TP 0.0697359 (0.47%) | open | - | - | Bearish Engulfing
-pct3   | LONG  0G       2h  | 27 Dec 19:13 |    39m | 0.0694098 -> SL 0.0690421 (0.53%) / TP 0.0697359 (0.47%) | open | - | - | Bearish Engulfing
-pct4   | LONG  0G       2h  | 27 Dec 19:13 |    39m | 0.0694098 -> SL 0.0690421 (0.53%) / TP 0.0697359 (0.47%) | open | - | - | Bearish Engulfing
-pct5   | LONG  0G       2h  | 27 Dec 19:13 |    39m | 0.0694098 -> SL 0.0690421 (0.53%) / TP 0.0697359 (0.47%) | open | - | - | Bearish Engulfing
-pct1   | LONG  ALT      4h  | 27 Dec 19:13 |    39m | 0.0039862 -> SL 0.00396508 (0.53%) / TP 0.00400492 (0.47%) | open | - | - | Shooting Star
-pct2   | LONG  ALT      4h  | 27 Dec 19:13 |    39m | 0.0039862 -> SL 0.00396508 (0.53%) / TP 0.00400492 (0.47%) | open | - | - | Shooting Star
-pct3   | LONG  ALT      4h  | 27 Dec 19:13 |    39m | 0.0039862 -> SL 0.00396508 (0.53%) / TP 0.00400492 (0.47%) | open | - | - | Shooting Star
-pct4   | LONG  ALT      4h  | 27 Dec 19:13 |    39m | 0.0039862 -> SL 0.00396508 (0.53%) / TP 0.00400492 (0.47%) | open | - | - | Shooting Star
-pct5   | LONG  ALT      4h  | 27 Dec 19:13 |    39m | 0.0039862 -> SL 0.00396508 (0.53%) / TP 0.00400492 (0.47%) | open | - | - | Shooting Star
-pct1   | LONG  BSV      15m | 27 Dec 19:13 |    39m | 14.1042 -> SL 14.0295 (0.53%) / TP 14.1705 (0.47%) | open | - | - | Tweezer Top
-pct2   | LONG  BSV      15m | 27 Dec 19:13 |    39m | 14.1042 -> SL 14.0295 (0.53%) / TP 14.1705 (0.47%) | open | - | - | Tweezer Top
-pct3   | LONG  BSV      15m | 27 Dec 19:13 |    39m | 14.1042 -> SL 14.0295 (0.53%) / TP 14.1705 (0.47%) | open | - | - | Tweezer Top
-pct4   | LONG  BSV      15m | 27 Dec 19:13 |    39m | 14.1042 -> SL 14.0295 (0.53%) / TP 14.1705 (0.47%) | open | - | - | Tweezer Top
-pct5   | LONG  BSV      15m | 27 Dec 19:13 |    39m | 14.1042 -> SL 14.0295 (0.53%) / TP 14.1705 (0.47%) | open | - | - | Tweezer Top
+channel| SHORT ADA      30m | 28 Dec 17:06 |   231m | 0.123233 -> SL 0.124477 (1.01%) / TP 0.122063 (0.95%) | open | - | - | Bullish Engulfing
+rr1    | SHORT ADA      30m | 28 Dec 17:06 |   231m | 0.123233 -> SL 0.124477 (1.01%) / TP 0.122063 (0.95%) | open | - | - | Bullish Engulfing
+pct1   | SHORT TURBO    5m  | 28 Dec 17:06 |   231m | 0.000437869 -> SL 0.00044019 (0.53%) / TP 0.00043581 (0.47%) | open | - | - | Tweezer Bottom
+pct2   | SHORT TURBO    5m  | 28 Dec 17:06 |   231m | 0.000437869 -> SL 0.00044019 (0.53%) / TP 0.00043581 (0.47%) | open | - | - | Tweezer Bottom
+pct3   | SHORT TURBO    5m  | 28 Dec 17:06 |   231m | 0.000437869 -> SL 0.00044019 (0.53%) / TP 0.00043581 (0.47%) | open | - | - | Tweezer Bottom
+pct4   | SHORT TURBO    5m  | 28 Dec 17:06 |   231m | 0.000437869 -> SL 0.00044019 (0.53%) / TP 0.00043581 (0.47%) | open | - | - | Tweezer Bottom
+pct5   | SHORT TURBO    5m  | 28 Dec 17:06 |   231m | 0.000437869 -> SL 0.00044019 (0.53%) / TP 0.00043581 (0.47%) | open | - | - | Tweezer Bottom
+channel| LONG  STBL     1h  | 28 Dec 17:06 |   231m | 0.013438 -> SL 0.0133103 (0.95%) / TP 0.0135577 (0.89%) | open | - | - | Shooting Star
+rr1    | LONG  STBL     1h  | 28 Dec 17:06 |   231m | 0.013438 -> SL 0.0133103 (0.95%) / TP 0.0135577 (0.89%) | open | - | - | Shooting Star
+channel| SHORT YGG      15m | 28 Dec 17:33 |   204m | 0.0172098 -> SL 0.017367 (0.91%) / TP 0.017063 (0.85%) | open | - | - | Morning Star
+rr1    | SHORT YGG      15m | 28 Dec 17:33 |   204m | 0.0172098 -> SL 0.017367 (0.91%) / TP 0.017063 (0.85%) | open | - | - | Morning Star
+pct1   | SHORT YGG      15m | 28 Dec 17:33 |   204m | 0.0172098 -> SL 0.0173011 (0.53%) / TP 0.0171289 (0.47%) | open | - | - | Morning Star
+pct2   | SHORT YGG      15m | 28 Dec 17:33 |   204m | 0.0172098 -> SL 0.0173011 (0.53%) / TP 0.0171289 (0.47%) | open | - | - | Morning Star
+pct3   | SHORT YGG      15m | 28 Dec 17:33 |   204m | 0.0172098 -> SL 0.0173011 (0.53%) / TP 0.0171289 (0.47%) | open | - | - | Morning Star
+pct4   | SHORT YGG      15m | 28 Dec 17:33 |   204m | 0.0172098 -> SL 0.0173011 (0.53%) / TP 0.0171289 (0.47%) | open | - | - | Morning Star
+pct5   | SHORT YGG      15m | 28 Dec 17:33 |   204m | 0.0172098 -> SL 0.0173011 (0.53%) / TP 0.0171289 (0.47%) | open | - | - | Morning Star
+channel| SHORT CASHCAT  2h  | 28 Dec 18:12 |   165m | 0.0469939 -> SL 0.0480314 (2.21%) / TP 0.0459846 (2.15%) | open | - | - | Inverted Hammer
+rr1    | SHORT CASHCAT  2h  | 28 Dec 18:12 |   165m | 0.0469939 -> SL 0.0480314 (2.21%) / TP 0.0459846 (2.15%) | open | - | - | Inverted Hammer
+channel| SHORT CC       2h  | 28 Dec 18:12 |   165m | 0.0859162 -> SL 0.0876776 (2.05%) / TP 0.0842064 (1.99%) | open | - | - | Bullish Harami
+rr1    | SHORT CC       2h  | 28 Dec 18:12 |   165m | 0.0859162 -> SL 0.0876776 (2.05%) / TP 0.0842064 (1.99%) | open | - | - | Bullish Harami
+channel| SHORT RENDER   30m | 28 Dec 18:47 |   130m | 0.982715 -> SL 0.992357 (0.98%) / TP 0.973663 (0.92%) | open | - | - | Bullish Engulfing
+rr1    | SHORT RENDER   30m | 28 Dec 18:47 |   130m | 0.982715 -> SL 0.992357 (0.98%) / TP 0.973663 (0.92%) | open | - | - | Bullish Engulfing
+channel| SHORT RSR      15m | 28 Dec 18:47 |   130m | 0.000905728 -> SL 0.000913528 (0.86%) / TP 0.000898472 (0.80%) | open | - | - | Bullish Harami
+rr1    | SHORT RSR      15m | 28 Dec 18:47 |   130m | 0.000905728 -> SL 0.000913528 (0.86%) / TP 0.000898472 (0.80%) | open | - | - | Bullish Harami
+channel| SHORT BTC      1h  | 28 Dec 19:22 |    95m | 48513.4 -> SL 49399.8 (1.83%) / TP 47656.2 (1.77%) | open | - | - | Tweezer Bottom
+rr1    | SHORT BTC      1h  | 28 Dec 19:22 |    95m | 48513.4 -> SL 49399.8 (1.83%) / TP 47656.2 (1.77%) | open | - | - | Tweezer Bottom
+pct1   | SHORT BTC      1h  | 28 Dec 19:22 |    95m | 48513.4 -> SL 48770.6 (0.53%) / TP 48285.4 (0.47%) | open | - | - | Tweezer Bottom
+pct2   | SHORT BTC      1h  | 28 Dec 19:22 |    95m | 48513.4 -> SL 48770.6 (0.53%) / TP 48285.4 (0.47%) | open | - | - | Tweezer Bottom
+pct3   | SHORT BTC      1h  | 28 Dec 19:22 |    95m | 48513.4 -> SL 48770.6 (0.53%) / TP 48285.4 (0.47%) | open | - | - | Tweezer Bottom
+pct4   | SHORT BTC      1h  | 28 Dec 19:22 |    95m | 48513.4 -> SL 48770.6 (0.53%) / TP 48285.4 (0.47%) | open | - | - | Tweezer Bottom
+pct5   | SHORT BTC      1h  | 28 Dec 19:22 |    95m | 48513.4 -> SL 48770.6 (0.53%) / TP 48285.4 (0.47%) | open | - | - | Tweezer Bottom
+channel| SHORT SOL      1h  | 28 Dec 19:22 |    95m | 58.9393 -> SL 59.9666 (1.74%) / TP 57.9474 (1.68%) | open | - | - | Tweezer Bottom
+rr1    | SHORT SOL      1h  | 28 Dec 19:22 |    95m | 58.9393 -> SL 59.9666 (1.74%) / TP 57.9474 (1.68%) | open | - | - | Tweezer Bottom
+pct1   | SHORT SOL      1h  | 28 Dec 19:22 |    95m | 58.9393 -> SL 59.2518 (0.53%) / TP 58.6622 (0.47%) | open | - | - | Tweezer Bottom
+pct2   | SHORT SOL      1h  | 28 Dec 19:22 |    95m | 58.9393 -> SL 59.2518 (0.53%) / TP 58.6622 (0.47%) | open | - | - | Tweezer Bottom
+pct3   | SHORT SOL      1h  | 28 Dec 19:22 |    95m | 58.9393 -> SL 59.2518 (0.53%) / TP 58.6622 (0.47%) | open | - | - | Tweezer Bottom
+pct4   | SHORT SOL      1h  | 28 Dec 19:22 |    95m | 58.9393 -> SL 59.2518 (0.53%) / TP 58.6622 (0.47%) | open | - | - | Tweezer Bottom
+pct5   | SHORT SOL      1h  | 28 Dec 19:22 |    95m | 58.9393 -> SL 59.2518 (0.53%) / TP 58.6622 (0.47%) | open | - | - | Tweezer Bottom
+channel| SHORT XRP      1h  | 28 Dec 19:22 |    95m | 0.76529 -> SL 0.773289 (1.05%) / TP 0.757751 (0.99%) | open | - | - | Bullish Harami Cross
+rr1    | SHORT XRP      1h  | 28 Dec 19:22 |    95m | 0.76529 -> SL 0.773289 (1.05%) / TP 0.757751 (0.99%) | open | - | - | Bullish Harami Cross
+pct1   | LONG  WLFI     5m  | 28 Dec 19:22 |    95m | 0.00623287 -> SL 0.00619985 (0.53%) / TP 0.00626216 (0.47%) | open | - | - | Shooting Star
+pct2   | LONG  WLFI     5m  | 28 Dec 19:22 |    95m | 0.00623287 -> SL 0.00619985 (0.53%) / TP 0.00626216 (0.47%) | open | - | - | Shooting Star
+pct3   | LONG  WLFI     5m  | 28 Dec 19:22 |    95m | 0.00623287 -> SL 0.00619985 (0.53%) / TP 0.00626216 (0.47%) | open | - | - | Shooting Star
+pct4   | LONG  WLFI     5m  | 28 Dec 19:22 |    95m | 0.00623287 -> SL 0.00619985 (0.53%) / TP 0.00626216 (0.47%) | open | - | - | Shooting Star
+pct5   | LONG  WLFI     5m  | 28 Dec 19:22 |    95m | 0.00623287 -> SL 0.00619985 (0.53%) / TP 0.00626216 (0.47%) | open | - | - | Shooting Star
+channel| SHORT FIL      15m | 28 Dec 19:22 |    95m | 0.415485 -> SL 0.419463 (0.96%) / TP 0.411757 (0.90%) | open | - | - | Inverted Hammer
+rr1    | SHORT FIL      15m | 28 Dec 19:22 |    95m | 0.415485 -> SL 0.419463 (0.96%) / TP 0.411757 (0.90%) | open | - | - | Inverted Hammer
+pct1   | LONG  SEI      5m  | 28 Dec 19:22 |    95m | 0.0287066 -> SL 0.0285545 (0.53%) / TP 0.0288415 (0.47%) | open | - | - | Gravestone Doji
+pct2   | LONG  SEI      5m  | 28 Dec 19:22 |    95m | 0.0287066 -> SL 0.0285545 (0.53%) / TP 0.0288415 (0.47%) | open | - | - | Gravestone Doji
+pct3   | LONG  SEI      5m  | 28 Dec 19:22 |    95m | 0.0287066 -> SL 0.0285545 (0.53%) / TP 0.0288415 (0.47%) | open | - | - | Gravestone Doji
+pct4   | LONG  SEI      5m  | 28 Dec 19:22 |    95m | 0.0287066 -> SL 0.0285545 (0.53%) / TP 0.0288415 (0.47%) | open | - | - | Gravestone Doji
+pct5   | LONG  SEI      5m  | 28 Dec 19:22 |    95m | 0.0287066 -> SL 0.0285545 (0.53%) / TP 0.0288415 (0.47%) | open | - | - | Gravestone Doji
+channel| LONG  ZEC      4h  | 28 Dec 20:02 |    56m | 788.987 -> SL 758.582 (3.85%) / TP 818.918 (3.79%) | open | - | - | Shooting Star
+rr1    | LONG  ZEC      4h  | 28 Dec 20:02 |    56m | 788.987 -> SL 758.582 (3.85%) / TP 818.918 (3.79%) | open | - | - | Shooting Star
+pct1   | LONG  ADA      5m  | 28 Dec 20:02 |    56m | 0.122917 -> SL 0.122266 (0.53%) / TP 0.123494 (0.47%) | open | - | - | Hanging Man
+pct2   | LONG  ADA      5m  | 28 Dec 20:02 |    56m | 0.122917 -> SL 0.122266 (0.53%) / TP 0.123494 (0.47%) | open | - | - | Hanging Man
+pct3   | LONG  ADA      5m  | 28 Dec 20:02 |    56m | 0.122917 -> SL 0.122266 (0.53%) / TP 0.123494 (0.47%) | open | - | - | Hanging Man
+pct4   | LONG  ADA      5m  | 28 Dec 20:02 |    56m | 0.122917 -> SL 0.122266 (0.53%) / TP 0.123494 (0.47%) | open | - | - | Hanging Man
+pct5   | LONG  ADA      5m  | 28 Dec 20:02 |    56m | 0.122917 -> SL 0.122266 (0.53%) / TP 0.123494 (0.47%) | open | - | - | Hanging Man
+pct1   | SHORT PAXG     15m | 28 Dec 20:02 |    56m | 3574.64 -> SL 3593.59 (0.53%) / TP 3557.83 (0.47%) | open | - | - | Hammer
+pct2   | SHORT PAXG     15m | 28 Dec 20:02 |    56m | 3574.64 -> SL 3593.59 (0.53%) / TP 3557.83 (0.47%) | open | - | - | Hammer
+pct3   | SHORT PAXG     15m | 28 Dec 20:02 |    56m | 3574.64 -> SL 3593.59 (0.53%) / TP 3557.83 (0.47%) | open | - | - | Hammer
+pct4   | SHORT PAXG     15m | 28 Dec 20:02 |    56m | 3574.64 -> SL 3593.59 (0.53%) / TP 3557.83 (0.47%) | open | - | - | Hammer
+pct5   | SHORT PAXG     15m | 28 Dec 20:02 |    56m | 3574.64 -> SL 3593.59 (0.53%) / TP 3557.83 (0.47%) | open | - | - | Hammer
+pct1   | LONG  FIL      5m  | 28 Dec 20:02 |    56m | 0.416725 -> SL 0.414517 (0.53%) / TP 0.418683 (0.47%) | open | - | - | Bearish Engulfing
+pct2   | LONG  FIL      5m  | 28 Dec 20:02 |    56m | 0.416725 -> SL 0.414517 (0.53%) / TP 0.418683 (0.47%) | open | - | - | Bearish Engulfing
+pct3   | LONG  FIL      5m  | 28 Dec 20:02 |    56m | 0.416725 -> SL 0.414517 (0.53%) / TP 0.418683 (0.47%) | open | - | - | Bearish Engulfing
+pct4   | LONG  FIL      5m  | 28 Dec 20:02 |    56m | 0.416725 -> SL 0.414517 (0.53%) / TP 0.418683 (0.47%) | open | - | - | Bearish Engulfing
+pct5   | LONG  FIL      5m  | 28 Dec 20:02 |    56m | 0.416725 -> SL 0.414517 (0.53%) / TP 0.418683 (0.47%) | open | - | - | Bearish Engulfing
+channel| SHORT LINK     15m | 28 Dec 20:38 |    20m | 7.46772 -> SL 7.52034 (0.70%) / TP 7.41958 (0.64%) | open | - | - | Piercing Line
+rr1    | SHORT LINK     15m | 28 Dec 20:38 |    20m | 7.46772 -> SL 7.52034 (0.70%) / TP 7.41958 (0.64%) | open | - | - | Piercing Line
+pct1   | SHORT LINK     15m | 28 Dec 20:38 |    20m | 7.46772 -> SL 7.50731 (0.53%) / TP 7.43261 (0.47%) | open | - | - | Piercing Line
+pct2   | SHORT LINK     15m | 28 Dec 20:38 |    20m | 7.46772 -> SL 7.50731 (0.53%) / TP 7.43261 (0.47%) | open | - | - | Piercing Line
+pct3   | SHORT LINK     15m | 28 Dec 20:38 |    20m | 7.46772 -> SL 7.50731 (0.53%) / TP 7.43261 (0.47%) | open | - | - | Piercing Line
+pct4   | SHORT LINK     15m | 28 Dec 20:38 |    20m | 7.46772 -> SL 7.50731 (0.53%) / TP 7.43261 (0.47%) | open | - | - | Piercing Line
+pct5   | SHORT LINK     15m | 28 Dec 20:38 |    20m | 7.46772 -> SL 7.50731 (0.53%) / TP 7.43261 (0.47%) | open | - | - | Piercing Line
+channel| LONG  USELESS  5m  | 28 Dec 20:38 |    20m | 0.115075 -> SL 0.11343 (1.43%) / TP 0.11665 (1.37%) | open | - | - | Dark Cloud Cover
+rr1    | LONG  USELESS  5m  | 28 Dec 20:38 |    20m | 0.115075 -> SL 0.11343 (1.43%) / TP 0.11665 (1.37%) | open | - | - | Dark Cloud Cover
+pct1   | LONG  USELESS  5m  | 28 Dec 20:38 |    20m | 0.115075 -> SL 0.114465 (0.53%) / TP 0.115615 (0.47%) | open | - | - | Dark Cloud Cover
+pct2   | LONG  USELESS  5m  | 28 Dec 20:38 |    20m | 0.115075 -> SL 0.114465 (0.53%) / TP 0.115615 (0.47%) | open | - | - | Dark Cloud Cover
+pct3   | LONG  USELESS  5m  | 28 Dec 20:38 |    20m | 0.115075 -> SL 0.114465 (0.53%) / TP 0.115615 (0.47%) | open | - | - | Dark Cloud Cover
+pct4   | LONG  USELESS  5m  | 28 Dec 20:38 |    20m | 0.115075 -> SL 0.114465 (0.53%) / TP 0.115615 (0.47%) | open | - | - | Dark Cloud Cover
+pct5   | LONG  USELESS  5m  | 28 Dec 20:38 |    20m | 0.115075 -> SL 0.114465 (0.53%) / TP 0.115615 (0.47%) | open | - | - | Dark Cloud Cover
+channel| LONG  BIGTIME  15m | 28 Dec 20:38 |    20m | 0.00428729 -> SL 0.00422285 (1.50%) / TP 0.00434915 (1.44%) | open | - | - | Hanging Man
+rr1    | LONG  BIGTIME  15m | 28 Dec 20:38 |    20m | 0.00428729 -> SL 0.00422285 (1.50%) / TP 0.00434915 (1.44%) | open | - | - | Hanging Man
+pct1   | LONG  BIGTIME  15m | 28 Dec 20:38 |    20m | 0.00428729 -> SL 0.00426457 (0.53%) / TP 0.00430743 (0.47%) | open | - | - | Hanging Man
+pct2   | LONG  BIGTIME  15m | 28 Dec 20:38 |    20m | 0.00428729 -> SL 0.00426457 (0.53%) / TP 0.00430743 (0.47%) | open | - | - | Hanging Man
+pct3   | LONG  BIGTIME  15m | 28 Dec 20:38 |    20m | 0.00428729 -> SL 0.00426457 (0.53%) / TP 0.00430743 (0.47%) | open | - | - | Hanging Man
+pct4   | LONG  BIGTIME  15m | 28 Dec 20:38 |    20m | 0.00428729 -> SL 0.00426457 (0.53%) / TP 0.00430743 (0.47%) | open | - | - | Hanging Man
+pct5   | LONG  BIGTIME  15m | 28 Dec 20:38 |    20m | 0.00428729 -> SL 0.00426457 (0.53%) / TP 0.00430743 (0.47%) | open | - | - | Hanging Man
+channel| SHORT WLFI     15m | 28 Dec 20:38 |    20m | 0.00624713 -> SL 0.00630727 (0.96%) / TP 0.00619073 (0.90%) | open | - | - | Hammer
+rr1    | SHORT WLFI     15m | 28 Dec 20:38 |    20m | 0.00624713 -> SL 0.00630727 (0.96%) / TP 0.00619073 (0.90%) | open | - | - | Hammer
+pct1   | LONG  CC       5m  | 28 Dec 20:38 |    20m | 0.0872742 -> SL 0.0868118 (0.53%) / TP 0.0876842 (0.47%) | open | - | - | Tweezer Top
+pct2   | LONG  CC       5m  | 28 Dec 20:38 |    20m | 0.0872742 -> SL 0.0868118 (0.53%) / TP 0.0876842 (0.47%) | open | - | - | Tweezer Top
+pct3   | LONG  CC       5m  | 28 Dec 20:38 |    20m | 0.0872742 -> SL 0.0868118 (0.53%) / TP 0.0876842 (0.47%) | open | - | - | Tweezer Top
+pct4   | LONG  CC       5m  | 28 Dec 20:38 |    20m | 0.0872742 -> SL 0.0868118 (0.53%) / TP 0.0876842 (0.47%) | open | - | - | Tweezer Top
+pct5   | LONG  CC       5m  | 28 Dec 20:38 |    20m | 0.0872742 -> SL 0.0868118 (0.53%) / TP 0.0876842 (0.47%) | open | - | - | Tweezer Top
+channel| SHORT XTEN     5m  | 28 Dec 20:38 |    20m | 0.170859 -> SL 0.171839 (0.57%) / TP 0.169981 (0.51%) | open | - | - | Morning Star
+rr1    | SHORT XTEN     5m  | 28 Dec 20:38 |    20m | 0.170859 -> SL 0.171839 (0.57%) / TP 0.169981 (0.51%) | open | - | - | Morning Star
+pct1   | SHORT XTEN     5m  | 28 Dec 20:38 |    20m | 0.170859 -> SL 0.171765 (0.53%) / TP 0.170055 (0.47%) | open | - | - | Morning Star
+pct2   | SHORT XTEN     5m  | 28 Dec 20:38 |    20m | 0.170859 -> SL 0.171765 (0.53%) / TP 0.170055 (0.47%) | open | - | - | Morning Star
+pct3   | SHORT XTEN     5m  | 28 Dec 20:38 |    20m | 0.170859 -> SL 0.171765 (0.53%) / TP 0.170055 (0.47%) | open | - | - | Morning Star
+pct4   | SHORT XTEN     5m  | 28 Dec 20:38 |    20m | 0.170859 -> SL 0.171765 (0.53%) / TP 0.170055 (0.47%) | open | - | - | Morning Star
+pct5   | SHORT XTEN     5m  | 28 Dec 20:38 |    20m | 0.170859 -> SL 0.171765 (0.53%) / TP 0.170055 (0.47%) | open | - | - | Morning Star
+channel| SHORT XLM      1h  | 28 Dec 20:38 |    20m | 0.109847 -> SL 0.110479 (0.58%) / TP 0.109281 (0.52%) | open | - | - | Hammer
+rr1    | SHORT XLM      1h  | 28 Dec 20:38 |    20m | 0.109847 -> SL 0.110479 (0.58%) / TP 0.109281 (0.52%) | open | - | - | Hammer
+pct1   | SHORT XLM      1h  | 28 Dec 20:38 |    20m | 0.109847 -> SL 0.110429 (0.53%) / TP 0.109331 (0.47%) | open | - | - | Hammer
+pct2   | SHORT XLM      1h  | 28 Dec 20:38 |    20m | 0.109847 -> SL 0.110429 (0.53%) / TP 0.109331 (0.47%) | open | - | - | Hammer
+pct3   | SHORT XLM      1h  | 28 Dec 20:38 |    20m | 0.109847 -> SL 0.110429 (0.53%) / TP 0.109331 (0.47%) | open | - | - | Hammer
+pct4   | SHORT XLM      1h  | 28 Dec 20:38 |    20m | 0.109847 -> SL 0.110429 (0.53%) / TP 0.109331 (0.47%) | open | - | - | Hammer
+pct5   | SHORT XLM      1h  | 28 Dec 20:38 |    20m | 0.109847 -> SL 0.110429 (0.53%) / TP 0.109331 (0.47%) | open | - | - | Hammer
+channel| SHORT CHIP     30m | 28 Dec 20:38 |    20m | 0.0196381 -> SL 0.020108 (2.39%) / TP 0.01918 (2.33%) | open | - | - | Bullish Harami
+rr1    | SHORT CHIP     30m | 28 Dec 20:38 |    20m | 0.0196381 -> SL 0.020108 (2.39%) / TP 0.01918 (2.33%) | open | - | - | Bullish Harami
+pct1   | SHORT CHIP     30m | 28 Dec 20:38 |    20m | 0.0196381 -> SL 0.0197422 (0.53%) / TP 0.0195458 (0.47%) | open | - | - | Bullish Harami
+pct2   | SHORT CHIP     30m | 28 Dec 20:38 |    20m | 0.0196381 -> SL 0.0197422 (0.53%) / TP 0.0195458 (0.47%) | open | - | - | Bullish Harami
+pct3   | SHORT CHIP     30m | 28 Dec 20:38 |    20m | 0.0196381 -> SL 0.0197422 (0.53%) / TP 0.0195458 (0.47%) | open | - | - | Bullish Harami
+pct4   | SHORT CHIP     30m | 28 Dec 20:38 |    20m | 0.0196381 -> SL 0.0197422 (0.53%) / TP 0.0195458 (0.47%) | open | - | - | Bullish Harami
+pct5   | SHORT CHIP     30m | 28 Dec 20:38 |    20m | 0.0196381 -> SL 0.0197422 (0.53%) / TP 0.0195458 (0.47%) | open | - | - | Bullish Harami
+pct1   | LONG  STX      5m  | 28 Dec 20:38 |    20m | 0.172542 -> SL 0.171628 (0.53%) / TP 0.173352 (0.47%) | open | - | - | Dark Cloud Cover
+pct2   | LONG  STX      5m  | 28 Dec 20:38 |    20m | 0.172542 -> SL 0.171628 (0.53%) / TP 0.173352 (0.47%) | open | - | - | Dark Cloud Cover
+pct3   | LONG  STX      5m  | 28 Dec 20:38 |    20m | 0.172542 -> SL 0.171628 (0.53%) / TP 0.173352 (0.47%) | open | - | - | Dark Cloud Cover
+pct4   | LONG  STX      5m  | 28 Dec 20:38 |    20m | 0.172542 -> SL 0.171628 (0.53%) / TP 0.173352 (0.47%) | open | - | - | Dark Cloud Cover
+pct5   | LONG  STX      5m  | 28 Dec 20:38 |    20m | 0.172542 -> SL 0.171628 (0.53%) / TP 0.173352 (0.47%) | open | - | - | Dark Cloud Cover
+pct1   | LONG  MEME     30m | 28 Dec 20:38 |    20m | 0.000384115 -> SL 0.00038208 (0.53%) / TP 0.00038592 (0.47%) | open | - | - | Bearish Engulfing
+pct2   | LONG  MEME     30m | 28 Dec 20:38 |    20m | 0.000384115 -> SL 0.00038208 (0.53%) / TP 0.00038592 (0.47%) | open | - | - | Bearish Engulfing
+pct3   | LONG  MEME     30m | 28 Dec 20:38 |    20m | 0.000384115 -> SL 0.00038208 (0.53%) / TP 0.00038592 (0.47%) | open | - | - | Bearish Engulfing
+pct4   | LONG  MEME     30m | 28 Dec 20:38 |    20m | 0.000384115 -> SL 0.00038208 (0.53%) / TP 0.00038592 (0.47%) | open | - | - | Bearish Engulfing
+pct5   | LONG  MEME     30m | 28 Dec 20:38 |    20m | 0.000384115 -> SL 0.00038208 (0.53%) / TP 0.00038592 (0.47%) | open | - | - | Bearish Engulfing
+pct1   | LONG  PYTH     5m  | 28 Dec 20:38 |    20m | 0.0370761 -> SL 0.0368797 (0.53%) / TP 0.0372503 (0.47%) | open | - | - | Bearish Harami
+pct2   | LONG  PYTH     5m  | 28 Dec 20:38 |    20m | 0.0370761 -> SL 0.0368797 (0.53%) / TP 0.0372503 (0.47%) | open | - | - | Bearish Harami
+pct3   | LONG  PYTH     5m  | 28 Dec 20:38 |    20m | 0.0370761 -> SL 0.0368797 (0.53%) / TP 0.0372503 (0.47%) | open | - | - | Bearish Harami
+pct4   | LONG  PYTH     5m  | 28 Dec 20:38 |    20m | 0.0370761 -> SL 0.0368797 (0.53%) / TP 0.0372503 (0.47%) | open | - | - | Bearish Harami
+pct5   | LONG  PYTH     5m  | 28 Dec 20:38 |    20m | 0.0370761 -> SL 0.0368797 (0.53%) / TP 0.0372503 (0.47%) | open | - | - | Bearish Harami
