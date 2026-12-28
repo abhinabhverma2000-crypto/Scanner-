@@ -2,6 +2,10 @@ name: pump-diag
 # Read-only: checks which free public sources give pump.fun coin data. No secrets, nothing written.
 on:
   workflow_dispatch:
+    inputs:
+      what:
+        description: "ws or http"
+        default: "ws"
 permissions:
   contents: read
 jobs:
@@ -13,5 +17,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests
-      - run: python pump_diag.py
+      - run: pip install requests websockets
+      - run: |
+          if [ "${{ github.event.inputs.what }}" = "http" ]; then python pump_diag.py; else python pump_ws_diag.py; fi
