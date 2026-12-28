@@ -47,7 +47,7 @@ RULES = {
           "buy_share": 0.55, "holders": 500},
     # SNIPE sets: buy a brand-new coin within seconds of its creation if the curve already holds this much liquidity
     "D": {"name": "D new coin $10k", "snipe": True, "liq_usd": 10_000},
-    "E": {"name": "E new coin $5k", "snipe": True, "liq_usd": 5_000},
+    "E": {"name": "E new coin $5k", "snipe": True, "liq_usd": 5_000, "tp": 30.0},   # E keeps its original +30% target (user decision)
     "F": {"name": "F new coin $1k", "snipe": True, "liq_usd": 1_000},
     "G": {"name": "G every new coin", "snipe": True, "liq_usd": 0, "quiet": True},
 }
@@ -55,7 +55,7 @@ RULE_TEXT = {
     "A": "age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=118 SOL | buys >=55% | holders >=150",
     "B": "age 30-60 min | mcap 118-353 SOL | curve 40-85% | 1-h volume >=176 SOL | buys >=60% | holders >=250",
     "D": "SNIPE: coin launched seconds ago | liquidity in the curve >= $10,000 (= 2 x real SOL in the curve x SOL price) | locked (pump.fun curve cannot be withdrawn by the dev)",
-    "E": "SNIPE: coin launched seconds ago | liquidity in the curve >= $5,000 (same formula) | locked",
+    "E": "SNIPE: coin launched seconds ago | liquidity in the curve >= $5,000 (same formula) | locked | TP +30% (the others +40%)",
     "F": "SNIPE: coin launched seconds ago | liquidity in the curve >= $1,000 (same formula) | locked",
     "H": "as A (age 30-60 min, mcap 88-353 SOL, curve 30-85%, 1-h volume >=118 SOL, buys >=55%, holders >=150) + the 3 biggest WALLETS (curve / pool excluded) hold <= 15% of supply; no top-10 rule",
     "G": "SNIPE: EVERY newly launched coin, no liquidity filter | max 100 open at once ($1000 fund / $10) | no Telegram alert per trade (too many)",
@@ -275,7 +275,7 @@ def scan(st: dict, books: dict, now: int, holders_fn: Optional[Callable[[Book], 
                 s["last"][b.mint] = "no free fund"
                 continue
             tr = {"id": st["next_id"], "set": key, "mint": b.mint, "name": b.name, "symbol": b.symbol, "ref": b.px,
-                  "entry": b.px * (1 + SLIP_PCT / 100), "sl": b.px * (1 - SL_PCT / 100), "tp": b.px * (1 + TP_PCT / 100),
+                  "entry": b.px * (1 + SLIP_PCT / 100), "sl": b.px * (1 - SL_PCT / 100), "tp": b.px * (1 + rule.get("tp", TP_PCT) / 100),
                   "opened_ms": now, "age_min": round(age), "mcap_sol": round(b.mcap, 1), "holders": b.holders, "top3": b.top3, "vol_sol": round(b.vol_sol, 1),
                   "last_px": b.px}
             st["next_id"] += 1
@@ -316,7 +316,7 @@ def on_create(st: dict, book: Book, ev: dict, sol_usd: Optional[float], now: int
         if book.mint in s["entered"] or _free(s) < SIZE:
             continue
         tr = {"id": st["next_id"], "set": key, "mint": book.mint, "name": book.name, "symbol": book.symbol, "ref": px,
-              "entry": px * (1 + SNIPE_SLIP_PCT / 100), "sl": px * (1 - SL_PCT / 100), "tp": px * (1 + TP_PCT / 100),
+              "entry": px * (1 + SNIPE_SLIP_PCT / 100), "sl": px * (1 - SL_PCT / 100), "tp": px * (1 + rule.get("tp", TP_PCT) / 100),
               "opened_ms": now, "age_min": 0, "mcap_sol": round(book.mcap, 1), "liq_usd": round(liq), "last_px": px, "snipe": True}
         st["next_id"] += 1
         s["open"].append(tr)
