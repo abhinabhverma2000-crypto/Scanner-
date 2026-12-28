@@ -47,7 +47,7 @@ RULES = {
           "buy_share": 0.55, "holders": 500},
     # SNIPE sets: buy a brand-new coin within seconds of its creation if the curve already holds this much liquidity
     "D": {"name": "D new coin $10k", "snipe": True, "liq_usd": 10_000},
-    "E": {"name": "E new coin $5k", "snipe": True, "liq_usd": 5_000, "tp": 30.0},   # E keeps its original +30% target (user decision)
+    "E": {"name": "E new coin $5k", "snipe": True, "liq_usd": 5_000, "tp": 35.0},   # E has its own +35% target (user decision)
     "F": {"name": "F new coin $1k", "snipe": True, "liq_usd": 1_000},
     "G": {"name": "G every new coin", "snipe": True, "liq_usd": 0, "quiet": True},
 }
@@ -55,7 +55,7 @@ RULE_TEXT = {
     "A": "age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=118 SOL | buys >=55% | holders >=150",
     "B": "age 30-60 min | mcap 118-353 SOL | curve 40-85% | 1-h volume >=176 SOL | buys >=60% | holders >=250",
     "D": "SNIPE: coin launched seconds ago | liquidity in the curve >= $10,000 (= 2 x real SOL in the curve x SOL price) | locked (pump.fun curve cannot be withdrawn by the dev)",
-    "E": "SNIPE: coin launched seconds ago | liquidity in the curve >= $5,000 (same formula) | locked | TP +30% (the others +40%)",
+    "E": "SNIPE: coin launched seconds ago | liquidity in the curve >= $5,000 (same formula) | locked | TP +35% (the others +40%)",
     "F": "SNIPE: coin launched seconds ago | liquidity in the curve >= $1,000 (same formula) | locked",
     "H": "as A (age 30-60 min, mcap 88-353 SOL, curve 30-85%, 1-h volume >=118 SOL, buys >=55%, holders >=150) + the 3 biggest WALLETS (curve / pool excluded) hold <= 15% of supply; no top-10 rule",
     "G": "SNIPE: EVERY newly launched coin, no liquidity filter | max 100 open at once ($1000 fund / $10) | no Telegram alert per trade (too many)",
