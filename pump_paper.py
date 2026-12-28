@@ -47,6 +47,7 @@ RULES = {
     "D": {"name": "D new coin $10k", "snipe": True, "liq_usd": 10_000},
     "E": {"name": "E new coin $5k", "snipe": True, "liq_usd": 5_000},
     "F": {"name": "F new coin $1k", "snipe": True, "liq_usd": 1_000},
+    "G": {"name": "G every new coin", "snipe": True, "liq_usd": 0, "quiet": True},
 }
 RULE_TEXT = {
     "A": "age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=118 SOL | buys >=55% | holders >=150",
@@ -54,6 +55,7 @@ RULE_TEXT = {
     "D": "SNIPE: coin launched seconds ago | liquidity in the curve >= $10,000 (= 2 x real SOL in the curve x SOL price) | locked (pump.fun curve cannot be withdrawn by the dev)",
     "E": "SNIPE: coin launched seconds ago | liquidity in the curve >= $5,000 (same formula) | locked",
     "F": "SNIPE: coin launched seconds ago | liquidity in the curve >= $1,000 (same formula) | locked",
+    "G": "SNIPE: EVERY newly launched coin, no liquidity filter | max 100 open at once ($1000 fund / $10) | no Telegram alert per trade (too many)",
     "C": "graduated to PumpSwap | age 1-3 h | mcap 470-1765 SOL | 1-h volume >=590 SOL | buys >=55% | holders >=500",
 }
 SNIPE_SLIP_PCT = 5.0              # entry slippage of the snipe sets (a real buy a few seconds after launch fills worse)
@@ -207,10 +209,13 @@ def on_price(st: dict, mint: str, px: float, now: int) -> list[str]:
     for key, s in st["sets"].items():
         for tr in [t for t in s["open"] if t["mint"] == mint]:
             tr["last_px"] = px
+            msg = None
             if px <= tr["sl"]:
-                ev.append(_fmt_exit(key, _exit(st, key, tr, tr["sl"], "SL", now)))
+                msg = _fmt_exit(key, _exit(st, key, tr, tr["sl"], "SL", now))
             elif px >= tr["tp"]:
-                ev.append(_fmt_exit(key, _exit(st, key, tr, tr["tp"], "TP", now)))
+                msg = _fmt_exit(key, _exit(st, key, tr, tr["tp"], "TP", now))
+            if msg and not RULES[key].get("quiet"):
+                ev.append(msg)
     return ev
 
 
@@ -224,7 +229,9 @@ def expire(st: dict, books: dict, now: int) -> list[str]:
     for key, s in st["sets"].items():
         for tr in list(s["open"]):
             if now - tr["opened_ms"] >= HOLD_MIN * MIN:
-                ev.append(_fmt_exit(key, _exit(st, key, tr, _last_px(tr, books), "TIME", now)))
+                msg = _fmt_exit(key, _exit(st, key, tr, _last_px(tr, books), "TIME", now))
+                if not RULES[key].get("quiet"):
+                    ev.append(msg)
     return ev
 
 
@@ -295,6 +302,8 @@ def on_create(st: dict, book: Book, ev: dict, sol_usd: Optional[float], now: int
         st["next_id"] += 1
         s["open"].append(tr)
         s["entered"].append(book.mint)
+        if rule.get("quiet"):
+            continue
         ev_out.append(f"BUY  {key} {book.symbol} ({book.name[:18]}) NEW COIN liquidity ${liq:,.0f} | dev buy {ev.get('solAmount', 0)} SOL | "
                       f"mcap {book.mcap:.0f} SOL | SL {tr['sl']:.3g} / TP {tr['tp']:.3g} USD | {book.mint}")
     return ev_out
