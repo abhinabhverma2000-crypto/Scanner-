@@ -46,12 +46,14 @@ RULES = {
     # SNIPE sets: buy a brand-new coin within seconds of its creation if the curve already holds this much liquidity
     "D": {"name": "D new coin $10k", "snipe": True, "liq_usd": 10_000},
     "E": {"name": "E new coin $5k", "snipe": True, "liq_usd": 5_000},
+    "F": {"name": "F new coin $1k", "snipe": True, "liq_usd": 1_000},
 }
 RULE_TEXT = {
     "A": "age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=118 SOL | buys >=55% | holders >=150",
     "B": "age 30-60 min | mcap 118-353 SOL | curve 40-85% | 1-h volume >=176 SOL | buys >=60% | holders >=250",
     "D": "SNIPE: coin launched seconds ago | liquidity in the curve >= $10,000 (= 2 x real SOL in the curve x SOL price) | locked (pump.fun curve cannot be withdrawn by the dev)",
     "E": "SNIPE: coin launched seconds ago | liquidity in the curve >= $5,000 (same formula) | locked",
+    "F": "SNIPE: coin launched seconds ago | liquidity in the curve >= $1,000 (same formula) | locked",
     "C": "graduated to PumpSwap | age 1-3 h | mcap 470-1765 SOL | 1-h volume >=590 SOL | buys >=55% | holders >=500",
 }
 SNIPE_SLIP_PCT = 5.0              # entry slippage of the snipe sets (a real buy a few seconds after launch fills worse)
@@ -175,7 +177,7 @@ def check(book: Book, rule: dict, now: int, holders_fn: Optional[Callable[[Book]
 # ---------------------------------------------------------------- paper engine
 def new_state(now_ms: int, rnd: int = 1, rounds: Optional[list] = None) -> dict:
     return {"version": 2, "round": rnd, "start_ms": now_ms, "end_ms": now_ms + ROUND_HOURS * 3600_000, "next_id": 1,
-            "rounds": rounds or [], "stats": {"created": 0, "graduated": 0, "polls": 0, "poll_errors": 0, "liq5": 0, "liq10": 0, "liq_max": 0.0},
+            "rounds": rounds or [], "stats": {"created": 0, "graduated": 0, "polls": 0, "poll_errors": 0, "liq1": 0, "liq5": 0, "liq10": 0, "liq_max": 0.0},
             "sets": {k: {"open": [], "closed": [], "entered": [], "last": {}} for k in RULES}}
 
 
@@ -262,7 +264,7 @@ def ensure_sets(st: dict) -> None:
     """A state saved before a rule set existed gets an empty book for it (running sets are not touched)."""
     for k in RULES:
         st["sets"].setdefault(k, {"open": [], "closed": [], "entered": [], "last": {}})
-    for k, v in (("liq5", 0), ("liq10", 0), ("liq_max", 0.0)):
+    for k, v in (("liq1", 0), ("liq5", 0), ("liq10", 0), ("liq_max", 0.0)):
         st["stats"].setdefault(k, v)
 
 
@@ -277,6 +279,7 @@ def on_create(st: dict, book: Book, ev: dict, sol_usd: Optional[float], now: int
     book.px, book.mcap = px, float(vsol) / float(vtok) * SUPPLY
     stt = st["stats"]
     stt["liq_max"] = max(stt.get("liq_max", 0.0), liq)
+    stt["liq1"] += liq >= 1000
     stt["liq5"] += liq >= 5000
     stt["liq10"] += liq >= 10000
     ev_out = []
@@ -344,7 +347,7 @@ def report(st: dict, books: dict, now: int, sol_usd: Optional[float] = None, fin
             out.append("   closed by " + ", ".join(f"{k} {v}" for k, v in sorted(by.items())))
         if rule.get("snipe"):
             stt = st["stats"]
-            out.append(f"   launches seen {stt['created']} | with liquidity >= $5k: {stt.get('liq5', 0)} | >= $10k: {stt.get('liq10', 0)} | "
+            out.append(f"   launches seen {stt['created']} | with liquidity >= $1k: {stt.get('liq1', 0)} | >= $5k: {stt.get('liq5', 0)} | >= $10k: {stt.get('liq10', 0)} | "
                        f"highest at launch ${stt.get('liq_max', 0):,.0f} | entered {len(s['entered'])} (entry slippage {SNIPE_SLIP_PCT:g}%)")
             for t in (op + cl)[-3:]:
                 out.append(f"   last: {t['symbol']} opened {_t(t['opened_ms'])} liq ${t.get('liq_usd', 0):,}" +
