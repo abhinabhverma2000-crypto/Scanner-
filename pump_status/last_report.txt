@@ -2,53 +2,53 @@
 Window: 28 Dec 14:32 → 29 Dec 14:32 IST | fund $1000 per set, $10 per trade
 A/B/C/H: price not below its level 15 min ago and within 30% of its 30-min peak (from our own price polls); NOT used (no free data): dev share, top-10 share, bundle/sniper share (H alone uses a top-3 wallet share); $10 per trade from a $1000 fund; SL -10% / TP +30% / time exit 60 min; fee 1.25% + slippage 1.0% per side
 
-new coins seen 4510 | graduated 38 | coins in memory 1063 (alive 433) | price polls 738 (failed 0) | SOL $59
+new coins seen 4843 | graduated 44 | coins in memory 1207 (alive 461) | price polls 792 (failed 0) | SOL $59
 
 set A (A fast): age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=118 SOL | buys >=55% | holders >=150
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
-   funnel: coins checked 526 | entered 0 | the rest were last stopped by: curve progress 419, 1-h volume 94, no fresh price 9, price vs 15 min ago 2, holders unknown (rate limit) 2
+   funnel: coins checked 585 | entered 0 | the rest were last stopped by: curve progress 468, 1-h volume 103, no fresh price 11, holders unknown (rate limit) 2, price vs 15 min ago 1
 
 set B (B strict): age 30-60 min | mcap 118-353 SOL | curve 40-85% | 1-h volume >=176 SOL | buys >=60% | holders >=250
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
-   funnel: coins checked 526 | entered 0 | the rest were last stopped by: curve progress 468, 1-h volume 47, no fresh price 9, buy share 2
+   funnel: coins checked 585 | entered 0 | the rest were last stopped by: curve progress 522, 1-h volume 50, no fresh price 11, buy share 2
 
 set H (H A + top-3): as A (age 30-60 min, mcap 88-353 SOL, curve 30-85%, 1-h volume >=118 SOL, buys >=55%, holders >=150) + the 3 biggest WALLETS (curve / pool excluded) hold <= 15% of supply; no top-10 rule
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
    top-3 lookups via public Solana RPC: ok 0 / failed 0
-   funnel: coins checked 117 | entered 0 | the rest were last stopped by: curve progress 94, 1-h volume 13, no fresh price 9, price vs 15 min ago 1
+   funnel: coins checked 177 | entered 0 | the rest were last stopped by: curve progress 144, 1-h volume 22, no fresh price 11
 
 set C (C graduated): graduated to PumpSwap | age 1-3 h | mcap 470-1765 SOL | 1-h volume >=590 SOL | buys >=55% | holders >=500
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
-   funnel: coins checked 23 | entered 0 | the rest were last stopped by: market cap 20, no fresh price 1, price vs 15 min ago 1, 1-h volume 1
+   funnel: coins checked 27 | entered 0 | the rest were last stopped by: market cap 24, no fresh price 1, price vs 15 min ago 1, 1-h volume 1
 
 set D (D new coin $10k): SNIPE: coin launched seconds ago | liquidity in the curve >= $10,000 (= 2 x real SOL in the curve x SOL price) | locked (pump.fun curve cannot be withdrawn by the dev)
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
-   launches seen 4510 | with liquidity >= $1k: 12 | >= $5k: 5 | >= $10k: 0 | highest at launch $9,997 | entered 0 (entry slippage 5%)
+   launches seen 4843 | with liquidity >= $1k: 17 | >= $5k: 8 | >= $10k: 0 | highest at launch $9,997 | entered 0 (entry slippage 5%)
 
 set E (E new coin $5k): SNIPE: coin launched seconds ago | liquidity in the curve >= $5,000 (same formula) | locked
-   trades 5 | closed 5 (win 4 / loss 1) | win rate 80% | net +6.17$ (+0.62% of fund) | profit factor 4.54
-   closed by SL 1, TP 4
-   launches seen 4510 | with liquidity >= $1k: 12 | >= $5k: 5 | >= $10k: 0 | highest at launch $9,997 | entered 5 (entry slippage 5%)
-   last: NORA opened 28 Dec 19:06 liq $8,137 -> TP +1.98$
-   last: Faustian opened 28 Dec 19:08 liq $8,735 -> TP +1.98$
-   last: NORA opened 28 Dec 19:19 liq $8,251 -> TP +1.98$
+   trades 8 | closed 8 (win 6 / loss 2) | win rate 75% | net +8.38$ (+0.84% of fund) | profit factor 3.40
+   closed by SL 2, TP 6
+   launches seen 4843 | with liquidity >= $1k: 17 | >= $5k: 8 | >= $10k: 0 | highest at launch $9,997 | entered 8 (entry slippage 5%)
+   last: TRUMPO opened 28 Dec 19:31 liq $8,164 -> SL -1.75$
+   last: TRUMPO opened 28 Dec 19:34 liq $8,164 -> TP +1.98$
+   last: TRUMPO opened 28 Dec 19:47 liq $8,174 -> TP +1.98$
 
 set F (F new coin $1k): SNIPE: coin launched seconds ago | liquidity in the curve >= $1,000 (same formula) | locked
-   trades 12 | closed 12 (win 6 / loss 6) | win rate 50% | net +1.40$ (+0.14% of fund) | profit factor 1.13
-   closed by SL 6, TP 6
-   launches seen 4510 | with liquidity >= $1k: 12 | >= $5k: 5 | >= $10k: 0 | highest at launch $9,997 | entered 12 (entry slippage 5%)
-   last: Faustian opened 28 Dec 19:08 liq $8,735 -> TP +1.98$
-   last: NORA opened 28 Dec 19:19 liq $8,251 -> TP +1.98$
-   last: ? opened 28 Dec 19:21 liq $1,162 -> SL -1.75$
+   trades 17 | closed 17 (win 8 / loss 9) | win rate 47% | net +0.12$ (+0.01% of fund) | profit factor 1.01
+   closed by SL 9, TP 8
+   launches seen 4843 | with liquidity >= $1k: 17 | >= $5k: 8 | >= $10k: 0 | highest at launch $9,997 | entered 17 (entry slippage 5%)
+   last: MAX opened 28 Dec 19:44 liq $1,401 -> SL -1.75$
+   last: ? opened 28 Dec 19:45 liq $1,164 -> SL -1.75$
+   last: TRUMPO opened 28 Dec 19:47 liq $8,174 -> TP +1.98$
 
 set G (G every new coin): SNIPE: EVERY newly launched coin, no liquidity filter | max 100 open at once ($1000 fund / $10) | no Telegram alert per trade (too many)
-   trades 394 | closed 318 (win 79 / loss 239) | win rate 25% | net -238.35$ (-23.84% of fund) | profit factor 0.39
-   open 76: unrealised -61.03$ (paper only)
-   closed by SL 210, TIME 31, TP 77
-   launches seen 4510 | with liquidity >= $1k: 12 | >= $5k: 5 | >= $10k: 0 | highest at launch $9,997 | entered 394 (entry slippage 5%)
-   last: $MDUCK opened 28 Dec 18:30 liq $150 -> TIME -1.56$
-   last: eCash2.0 opened 28 Dec 18:31 liq $0 -> TIME -0.71$
-   last: eCash2.0 opened 28 Dec 18:31 liq $0 -> TIME -0.81$
+   trades 542 | closed 476 (win 122 / loss 354) | win rate 26% | net -324.82$ (-32.48% of fund) | profit factor 0.42
+   open 66: unrealised -51.60$ (paper only)
+   closed by SL 279, TIME 82, TP 115
+   launches seen 4843 | with liquidity >= $1k: 17 | >= $5k: 8 | >= $10k: 0 | highest at launch $9,997 | entered 542 (entry slippage 5%)
+   last: GVPE opened 28 Dec 19:50 liq $7 -> SL -1.75$
+   last: SCARY opened 28 Dec 19:50 liq $6 -> TP +1.98$
+   last: ANT opened 28 Dec 19:50 liq $349 -> SL -1.75$
 
 Assumptions: fee 1.25% + slippage 1.0% every fill; SL/TP assumed filled at the level (real coins can gap past it); prices are polled every ~20-40 s, so a quick spike can be missed; a few trades prove nothing. Fake money.
 A pump.fun coin can lose most of its value in one minute (rug pull) - paper results look better than real ones.
