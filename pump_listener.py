@@ -152,6 +152,7 @@ async def run(args) -> int:
     st, books = load_state(state_path), load_books(tok_path)
     if st.get("version") != 2:                                   # state written by an older layout
         st = PP.new_state(now_ms())
+    PP.ensure_sets(st)
     deadline = time.time() + args.hours * 3600
     loop = asyncio.get_running_loop()
     outbox: list[str] = []
@@ -254,6 +255,7 @@ async def run(args) -> int:
         if tx == "create" and ev.get("mint") and ev["mint"] not in books:
             books[ev["mint"]] = PP.book_from_create(ev, now)
             st["stats"]["created"] += 1
+            outbox.extend(PP.on_create(st, books[ev["mint"]], ev, ctx["sol"], now))
         elif tx == "migrate":
             b = books.get(ev.get("mint"))
             if b is not None and not b.grad:

@@ -43,13 +43,19 @@ RULES = {
           "buy_share": 0.60, "holders": 250},
     "C": {"name": "C graduated", "age": (60, 180), "mcap": (470, 1765), "prog": None, "graduated": True, "vol": 590,
           "buy_share": 0.55, "holders": 500},
+    # SNIPE sets: buy a brand-new coin within seconds of its creation if the curve already holds this much liquidity
+    "D": {"name": "D new coin $10k", "snipe": True, "liq_usd": 10_000},
+    "E": {"name": "E new coin $5k", "snipe": True, "liq_usd": 5_000},
 }
 RULE_TEXT = {
     "A": "age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=118 SOL | buys >=55% | holders >=150",
     "B": "age 30-60 min | mcap 118-353 SOL | curve 40-85% | 1-h volume >=176 SOL | buys >=60% | holders >=250",
+    "D": "SNIPE: coin launched seconds ago | liquidity in the curve >= $10,000 (= 2 x real SOL in the curve x SOL price) | locked (pump.fun curve cannot be withdrawn by the dev)",
+    "E": "SNIPE: coin launched seconds ago | liquidity in the curve >= $5,000 (same formula) | locked",
     "C": "graduated to PumpSwap | age 1-3 h | mcap 470-1765 SOL | 1-h volume >=590 SOL | buys >=55% | holders >=500",
 }
-COMMON_TEXT = ("all sets: price not below its level 15 min ago and within 30% of its 30-min peak (from our own price polls); NOT used (no free data): "
+SNIPE_SLIP_PCT = 5.0              # entry slippage of the snipe sets (a real buy a few seconds after launch fills worse)
+COMMON_TEXT = ("A/B/C: price not below its level 15 min ago and within 30% of its 30-min peak (from our own price polls); NOT used (no free data): "
                "dev share, top-10 share, bundle/sniper share; "
                f"${SIZE:g} per trade from a ${CAPITAL:g} fund; SL -{SL_PCT:g}% / TP +{TP_PCT:g}% / time exit {HOLD_MIN} min; "
                f"fee {FEE_PCT}% + slippage {SLIP_PCT}% per side")
@@ -169,7 +175,7 @@ def check(book: Book, rule: dict, now: int, holders_fn: Optional[Callable[[Book]
 # ---------------------------------------------------------------- paper engine
 def new_state(now_ms: int, rnd: int = 1, rounds: Optional[list] = None) -> dict:
     return {"version": 2, "round": rnd, "start_ms": now_ms, "end_ms": now_ms + ROUND_HOURS * 3600_000, "next_id": 1,
-            "rounds": rounds or [], "stats": {"created": 0, "graduated": 0, "polls": 0, "poll_errors": 0},
+            "rounds": rounds or [], "stats": {"created": 0, "graduated": 0, "polls": 0, "poll_errors": 0, "liq5": 0, "liq10": 0, "liq_max": 0.0},
             "sets": {k: {"open": [], "closed": [], "entered": [], "last": {}} for k in RULES}}
 
 
@@ -224,6 +230,8 @@ def scan(st: dict, books: dict, now: int, holders_fn: Optional[Callable[[Book], 
     """Check every coin that is in an age window against every rule set; open a paper trade when all rules pass."""
     ev = []
     for key, rule in RULES.items():
+        if rule.get("snipe"):
+            continue
         s = st["sets"][key]
         for b in list(books.values()):
             age = (now - b.created_ms) / MIN
@@ -248,6 +256,45 @@ def scan(st: dict, books: dict, now: int, holders_fn: Optional[Callable[[Book], 
             ev.append(f"BUY  {key} {b.symbol} ({b.name[:18]}) mcap {b.mcap:.0f} SOL | age {age:.0f} min | holders {b.holders} | "
                       f"1-h vol {b.vol_sol:.0f} SOL | buys {b.buy_share() * 100:.0f}% | SL {tr['sl']:.3g} / TP {tr['tp']:.3g} USD | {b.mint}")
     return ev
+
+
+def ensure_sets(st: dict) -> None:
+    """A state saved before a rule set existed gets an empty book for it (running sets are not touched)."""
+    for k in RULES:
+        st["sets"].setdefault(k, {"open": [], "closed": [], "entered": [], "last": {}})
+    for k, v in (("liq5", 0), ("liq10", 0), ("liq_max", 0.0)):
+        st["stats"].setdefault(k, v)
+
+
+def on_create(st: dict, book: Book, ev: dict, sol_usd: Optional[float], now: int) -> list[str]:
+    """A coin was just created: if its curve already holds enough liquidity, a SNIPE set buys it at once."""
+    vsol, vtok = ev.get("vSolInBondingCurve"), ev.get("vTokensInBondingCurve")
+    if not sol_usd or not vsol or not vtok:
+        return []
+    real_sol = max(float(vsol) - V0_SOL, 0.0)
+    liq = 2 * real_sol * sol_usd
+    px = float(vsol) / float(vtok) * sol_usd
+    book.px, book.mcap = px, float(vsol) / float(vtok) * SUPPLY
+    stt = st["stats"]
+    stt["liq_max"] = max(stt.get("liq_max", 0.0), liq)
+    stt["liq5"] += liq >= 5000
+    stt["liq10"] += liq >= 10000
+    ev_out = []
+    for key, rule in RULES.items():
+        if not rule.get("snipe") or liq < rule["liq_usd"]:
+            continue
+        s = st["sets"][key]
+        if book.mint in s["entered"] or _free(s) < SIZE:
+            continue
+        tr = {"id": st["next_id"], "set": key, "mint": book.mint, "name": book.name, "symbol": book.symbol, "ref": px,
+              "entry": px * (1 + SNIPE_SLIP_PCT / 100), "sl": px * (1 - SL_PCT / 100), "tp": px * (1 + TP_PCT / 100),
+              "opened_ms": now, "age_min": 0, "mcap_sol": round(book.mcap, 1), "liq_usd": round(liq), "last_px": px, "snipe": True}
+        st["next_id"] += 1
+        s["open"].append(tr)
+        s["entered"].append(book.mint)
+        ev_out.append(f"BUY  {key} {book.symbol} ({book.name[:18]}) NEW COIN liquidity ${liq:,.0f} | dev buy {ev.get('solAmount', 0)} SOL | "
+                      f"mcap {book.mcap:.0f} SOL | SL {tr['sl']:.3g} / TP {tr['tp']:.3g} USD | {book.mint}")
+    return ev_out
 
 
 def finalize(st: dict, books: dict, now: int) -> dict:
@@ -295,6 +342,14 @@ def report(st: dict, books: dict, now: int, sol_usd: Optional[float] = None, fin
             out.append(f"   open {len(op)}: unrealised {unreal:+.2f}$ (paper only)")
         if by:
             out.append("   closed by " + ", ".join(f"{k} {v}" for k, v in sorted(by.items())))
+        if rule.get("snipe"):
+            stt = st["stats"]
+            out.append(f"   launches seen {stt['created']} | with liquidity >= $5k: {stt.get('liq5', 0)} | >= $10k: {stt.get('liq10', 0)} | "
+                       f"highest at launch ${stt.get('liq_max', 0):,.0f} | entered {len(s['entered'])} (entry slippage {SNIPE_SLIP_PCT:g}%)")
+            for t in (op + cl)[-3:]:
+                out.append(f"   last: {t['symbol']} opened {_t(t['opened_ms'])} liq ${t.get('liq_usd', 0):,}" +
+                           (f" -> {t['reason']} {t['pnl']:+.2f}$" if "pnl" in t else " (open)"))
+            continue
         why = {}
         for m, r in s["last"].items():
             if m not in s["entered"]:
