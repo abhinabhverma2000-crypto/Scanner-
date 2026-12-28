@@ -2,7 +2,7 @@
 Window: 28 Dec 14:32 → 29 Dec 14:32 IST | fund $1000 per set, $10 per trade
 all sets: price not below its level 15 min ago and within 30% of its 30-min peak (from our own price polls); NOT used (no free data): dev share, top-10 share, bundle/sniper share; $10 per trade from a $1000 fund; SL -10% / TP +30% / time exit 60 min; fee 1.25% + slippage 1.0% per side
 
-new coins seen 44 | graduated 0 | coins in memory 44 (alive 44) | price polls 0 (failed 0) | SOL $59
+new coins seen 316 | graduated 2 | coins in memory 316 (alive 242) | price polls 39 (failed 0) | SOL $59
 
 set A (A fast): age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=118 SOL | buys >=55% | holders >=150
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
