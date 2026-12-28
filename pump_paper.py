@@ -1,34 +1,32 @@
 #!/usr/bin/env python3
 """Pump.fun PAPER-trading test (fake money): three rule sets A / B / C, each its own $1000 fund, $10 per trade.
 
-Data: the free PumpPortal websocket (new coins, every trade of the coins we subscribe to, migrations). Everything below is a
-pure function of those events, so it can be tested offline. No wallet, no keys, no real trade - paper only.
+Data (all free, public, no key): the PumpPortal websocket tells us every NEW coin (name, creator, time) and every graduation;
+DexScreener (batch lookup) gives the live price, market cap, 1-hour volume and 1-hour buys/sells of those coins; GeckoTerminal gives
+the holder count of the few coins that pass everything else. No wallet, no keys, no real trade - paper only.
 
-Per coin we keep: who holds how much (from every trade's new balance), the trades of the last 30 minutes, the market cap path.
-From that:  age | market cap (in SOL) | bonding-curve progress | 30-min volume (SOL) | buy share | holders | top-10 share |
-dev share + dev sold | bundle/sniper share (wallets that bought in the first 60 s) | price trend.
+RULES that need data we cannot get for free are NOT used: dev share / dev sold, top-10 holders share, bundle/sniper share
+(pump.fun's own live-trade feed needs a paid key). So these tests are LOOSER than the first rule list.
 
 ASSUMPTIONS (mine - nothing here is proven to make money):
- * The rules (age 30-60 min etc.) are a starter set. Market-cap and volume limits are in SOL, not dollars, because SOL moved a lot
-   since the rules were first written in dollars (the same SOL limits as the first dollar numbers at SOL ~ $170).
- * Holders are counted from the trades we saw since the coin was created (we subscribe to every new coin at birth). A gap while
-   the listener restarts (about a minute every 6 h) can make a count a little low.
- * Costs: fee 1.25% + slippage 1.0% on every fill. SL -10% and TP +30% from the price at entry. SL / TP are assumed filled AT the
-   level (a real pump coin can jump past the stop, so real losses can be bigger). Time exit: 60 minutes after the entry, at the
-   last price seen.
+ * Age 30-60 min etc. is a starter set. Market-cap and volume limits are in SOL, not dollars, because SOL moved a lot since the rules
+   were first written in dollars (the same SOL limits as the first dollar numbers at SOL ~ $170).
+ * "30-minute volume" is the 1-hour volume from DexScreener (for a coin younger than 60 min that is its whole life).
+ * Prices are polled (open trades every ~20-40 s), so a spike between two polls can be missed.
+ * Costs: fee 1.25% + slippage 1.0% on every fill. SL -10% and TP +30% from the price at entry, assumed filled AT the level (a real
+   pump coin can jump past the stop, so real losses can be bigger). Time exit: 60 minutes after the entry, at the last price seen.
  * One entry per coin per set. Fund $1000 and $10 per trade, so at most 100 open trades per set.
 """
 from __future__ import annotations
 
-import json
-import time
-from collections import deque
+import math
 from datetime import datetime, timezone, timedelta
-from typing import Optional
+from typing import Callable, Optional
 
 SUPPLY = 1_000_000_000.0          # every pump.fun coin has 1B tokens
 V0_SOL = 30.0                     # virtual SOL at the start of the curve
 GRAD_REAL_SOL = 85.0              # real SOL in the curve when it graduates to PumpSwap
+CURVE_K = 30.0 * 1.073e9          # x*y of the virtual reserves
 MIN = 60_000
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -40,18 +38,19 @@ ROUND_HOURS = 24
 # mcap limits in SOL, volume in SOL (see the note above)
 RULES = {
     "A": {"name": "A fast", "age": (30, 60), "mcap": (88, 353), "prog": (0.30, 0.85), "graduated": False, "vol": 118,
-          "buy_share": 0.55, "holders": 150, "top10": 25.0, "dev": 5.0, "bundle": 15.0},
+          "buy_share": 0.55, "holders": 150},
     "B": {"name": "B strict", "age": (30, 60), "mcap": (118, 353), "prog": (0.40, 0.85), "graduated": False, "vol": 176,
-          "buy_share": 0.60, "holders": 250, "top10": 20.0, "dev": 3.0, "bundle": 10.0},
+          "buy_share": 0.60, "holders": 250},
     "C": {"name": "C graduated", "age": (60, 180), "mcap": (470, 1765), "prog": None, "graduated": True, "vol": 590,
-          "buy_share": 0.55, "holders": 500, "top10": 25.0, "dev": 5.0, "bundle": 15.0},
+          "buy_share": 0.55, "holders": 500},
 }
 RULE_TEXT = {
-    "A": "age 30-60 min | mcap 88-353 SOL | curve 30-85% | 30-min volume >=118 SOL | buys >=55% | holders >=150 | top10 <25% | dev <5% | bundle <15%",
-    "B": "age 30-60 min | mcap 118-353 SOL | curve 40-85% | 30-min volume >=176 SOL | buys >=60% | holders >=250 | top10 <20% | dev <3% | bundle <10%",
-    "C": "graduated to PumpSwap | age 1-3 h | mcap 470-1765 SOL | 30-min volume >=590 SOL | buys >=55% | holders >=500 | top10 <25% | dev <5% | bundle <15%",
+    "A": "age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=118 SOL | buys >=55% | holders >=150",
+    "B": "age 30-60 min | mcap 118-353 SOL | curve 40-85% | 1-h volume >=176 SOL | buys >=60% | holders >=250",
+    "C": "graduated to PumpSwap | age 1-3 h | mcap 470-1765 SOL | 1-h volume >=590 SOL | buys >=55% | holders >=500",
 }
-COMMON_TEXT = ("all sets: dev must not have sold, price not below its level 15 min ago and within 30% of its 30-min peak; "
+COMMON_TEXT = ("all sets: price not below its level 15 min ago and within 30% of its 30-min peak (from our own price polls); NOT used (no free data): "
+               "dev share, top-10 share, bundle/sniper share; "
                f"${SIZE:g} per trade from a ${CAPITAL:g} fund; SL -{SL_PCT:g}% / TP +{TP_PCT:g}% / time exit {HOLD_MIN} min; "
                f"fee {FEE_PCT}% + slippage {SLIP_PCT}% per side")
 
@@ -60,85 +59,51 @@ def _t(ms: int, fmt="%d %b %H:%M") -> str:
     return datetime.fromtimestamp(ms / 1000, IST).strftime(fmt)
 
 
+def curve_progress(mcap_sol: float) -> float:
+    """How full the bonding curve is, worked out from the market cap (constant-product curve)."""
+    vsol = math.sqrt(max(mcap_sol, 0.0) * CURVE_K / SUPPLY)
+    return max(0.0, (vsol - V0_SOL) / GRAD_REAL_SOL)
+
+
 # ---------------------------------------------------------------- one coin
 class Book:
-    """Everything we know about one coin."""
+    """What we know about one coin: who made it and when, plus the latest numbers from DexScreener."""
 
-    def __init__(self, mint, name, symbol, creator, created_ms, mcap, vsol, initial_buy=0.0):
-        self.mint, self.name, self.symbol, self.creator = mint, name, symbol, creator
-        self.created_ms = created_ms
-        self.bal: dict[str, float] = {}
-        if creator and initial_buy > 0:
-            self.bal[creator] = initial_buy
-        self.dev_max = initial_buy
-        self.first_buyers: set[str] = set()
-        self.trades: deque = deque()          # (ts, is_buy, sol)
-        self.hist: list = [(created_ms, mcap)]  # (ts, mcap in SOL), one sample every ~15 s
-        self.mcap, self.vsol = mcap, vsol
+    def __init__(self, mint, name, symbol, creator, created_ms):
+        self.mint, self.name, self.symbol, self.creator, self.created_ms = mint, name, symbol, creator, created_ms
+        self.px = 0.0                 # price in USD
+        self.mcap = 0.0               # market cap in SOL
+        self.vol_sol = 0.0            # 1-hour volume in SOL
+        self.buys = self.sells = 0    # 1-hour counts
         self.grad = False
-        self.n_trades = 0
-        self.last_ts = created_ms
+        self.dex = ""
+        self.hist: list = []          # (ts, mcap SOL) - one point per poll, last 60 min
+        self.polled_ms = 0
+        self.dead = False
+        self.holders: Optional[int] = None
+        self.holders_ms = 0
+        self.miss = 0                 # polls where DexScreener did not know the coin yet
 
-    # ---- events
-    def on_trade(self, ev: dict, now: int) -> None:
-        w, buy = ev.get("traderPublicKey"), ev.get("txType") == "buy"
-        self.n_trades += 1
-        self.last_ts = now
-        if w is not None and ev.get("newTokenBalance") is not None:
-            b = float(ev["newTokenBalance"])
-            if b > 0.5:
-                self.bal[w] = b
-            else:
-                self.bal.pop(w, None)
-            if w == self.creator:
-                self.dev_max = max(self.dev_max, b)
-        if buy and w and w != self.creator and now - self.created_ms <= MIN:
-            self.first_buyers.add(w)
-        self.trades.append((now, buy, float(ev.get("solAmount") or 0.0)))
-        while self.trades and self.trades[0][0] < now - 30 * MIN:
-            self.trades.popleft()
-        self.set_price(ev, now)
+    def update(self, pair: dict, sol_usd: float, now: int) -> None:
+        mc = pair.get("marketCap") or pair.get("fdv")
+        px = pair.get("priceUsd")
+        if mc is None or px is None or not sol_usd:
+            return
+        self.px, self.mcap = float(px), float(mc) / sol_usd
+        vol = (pair.get("volume") or {}).get("h1") or 0.0
+        tx = (pair.get("txns") or {}).get("h1") or {}
+        self.vol_sol, self.buys, self.sells = float(vol) / sol_usd, int(tx.get("buys", 0)), int(tx.get("sells", 0))
+        self.dex = pair.get("dexId", "")
+        if self.dex == "pumpswap":
+            self.grad = True
+        self.polled_ms = now
+        self.hist.append((now, self.mcap))
+        while self.hist and self.hist[0][0] < now - 60 * MIN:
+            self.hist.pop(0)
 
-    def set_price(self, ev: dict, now: int) -> Optional[float]:
-        mc = ev.get("marketCapSol")
-        if mc is None and ev.get("vSolInBondingCurve") and ev.get("vTokensInBondingCurve"):
-            mc = float(ev["vSolInBondingCurve"]) / float(ev["vTokensInBondingCurve"]) * SUPPLY
-        if mc is None:
-            return None
-        self.mcap = float(mc)
-        if ev.get("vSolInBondingCurve") and ev.get("pool", "pump") == "pump":
-            self.vsol = float(ev["vSolInBondingCurve"])
-        if not self.hist or now - self.hist[-1][0] >= 15_000:
-            self.hist.append((now, self.mcap))
-            while self.hist and self.hist[0][0] < now - 45 * MIN:
-                self.hist.pop(0)
-        return self.mcap
-
-    # ---- numbers used by the rules
-    def progress(self) -> float:
-        return max(0.0, (self.vsol - V0_SOL) / GRAD_REAL_SOL)
-
-    def vol30(self, now: int) -> float:
-        return sum(s for ts, _, s in self.trades if ts >= now - 30 * MIN)
-
-    def buy_share(self, now: int) -> float:
-        tr = [b for ts, b, _ in self.trades if ts >= now - 30 * MIN]
-        return sum(1 for b in tr if b) / len(tr) if tr else 0.0
-
-    def holders(self) -> int:
-        return len(self.bal)
-
-    def top10(self) -> float:
-        return sum(sorted(self.bal.values(), reverse=True)[:10]) / SUPPLY * 100
-
-    def dev_pct(self) -> float:
-        return self.bal.get(self.creator, 0.0) / SUPPLY * 100
-
-    def dev_sold(self) -> bool:
-        return self.dev_max > 0 and self.bal.get(self.creator, 0.0) < 0.5 * self.dev_max
-
-    def bundle(self) -> float:
-        return sum(self.bal.get(w, 0.0) for w in self.first_buyers) / SUPPLY * 100
+    def buy_share(self) -> float:
+        n = self.buys + self.sells
+        return self.buys / n if n else 0.0
 
     def mcap_ago(self, now: int, minutes: int) -> Optional[float]:
         old = [m for ts, m in self.hist if ts <= now - minutes * MIN]
@@ -148,68 +113,63 @@ class Book:
         v = [m for ts, m in self.hist if ts >= now - minutes * MIN]
         return max(v + [self.mcap])
 
-    # ---- save / load
     def to_dict(self) -> dict:
-        return {"mint": self.mint, "name": self.name, "symbol": self.symbol, "creator": self.creator, "created_ms": self.created_ms,
-                "bal": self.bal, "dev_max": self.dev_max, "first_buyers": sorted(self.first_buyers), "trades": list(self.trades),
-                "hist": self.hist, "mcap": self.mcap, "vsol": self.vsol, "grad": self.grad, "n_trades": self.n_trades, "last_ts": self.last_ts}
+        d = dict(self.__dict__)
+        d["hist"] = [list(x) for x in self.hist]
+        return d
 
     @classmethod
     def from_dict(cls, d: dict) -> "Book":
-        b = cls(d["mint"], d["name"], d["symbol"], d["creator"], d["created_ms"], d["mcap"], d["vsol"])
-        b.bal, b.dev_max = d["bal"], d["dev_max"]
-        b.first_buyers = set(d["first_buyers"])
-        b.trades = deque(tuple(x) for x in d["trades"])
-        b.hist, b.grad, b.n_trades, b.last_ts = [tuple(x) for x in d["hist"]], d["grad"], d["n_trades"], d["last_ts"]
+        b = cls(d["mint"], d["name"], d["symbol"], d["creator"], d["created_ms"])
+        b.__dict__.update(d)
+        b.hist = [tuple(x) for x in d.get("hist", [])]
         return b
 
 
 def book_from_create(ev: dict, now: int) -> Book:
-    mc = ev.get("marketCapSol")
-    if mc is None and ev.get("vSolInBondingCurve") and ev.get("vTokensInBondingCurve"):
-        mc = float(ev["vSolInBondingCurve"]) / float(ev["vTokensInBondingCurve"]) * SUPPLY
-    return Book(ev["mint"], ev.get("name", "?"), ev.get("symbol", "?"), ev.get("traderPublicKey"), now, float(mc or 28.0),
-                float(ev.get("vSolInBondingCurve") or 30.0), float(ev.get("initialBuy") or 0.0))
+    return Book(ev["mint"], ev.get("name", "?"), ev.get("symbol", "?"), ev.get("traderPublicKey"), now)
 
 
 # ---------------------------------------------------------------- rules
-def check(book: Book, rule: dict, now: int) -> Optional[str]:
+def check(book: Book, rule: dict, now: int, holders_fn: Optional[Callable[[Book], Optional[int]]] = None) -> Optional[str]:
     """None = every rule passes, else the name of the FIRST rule that failed (for the funnel in the report)."""
     age = (now - book.created_ms) / MIN
     if not (rule["age"][0] <= age <= rule["age"][1]):
         return "age"
+    if book.polled_ms == 0 or now - book.polled_ms > 6 * MIN:
+        return "no fresh price"
     if rule["graduated"] != book.grad:
         return "graduation"
-    if rule["prog"] and not (rule["prog"][0] <= book.progress() <= rule["prog"][1]):
+    if rule["prog"] and not (rule["prog"][0] <= curve_progress(book.mcap) <= rule["prog"][1]):
         return "curve progress"
     if not (rule["mcap"][0] <= book.mcap <= rule["mcap"][1]):
         return "market cap"
-    if book.vol30(now) < rule["vol"]:
-        return "30-min volume"
-    if book.buy_share(now) < rule["buy_share"]:
+    if book.vol_sol < rule["vol"]:
+        return "1-h volume"
+    if book.buy_share() < rule["buy_share"]:
         return "buy share"
-    if book.holders() < rule["holders"]:
-        return "holders"
-    if book.top10() >= rule["top10"]:
-        return "top-10 share"
-    if book.dev_pct() >= rule["dev"]:
-        return "dev share"
-    if book.dev_sold():
-        return "dev sold"
-    if book.bundle() >= rule["bundle"]:
-        return "bundle/sniper"
     ago = book.mcap_ago(now, 15)
-    if ago is None or book.mcap < ago:
+    if ago is None:
+        return "less than 15 min of prices"
+    if book.mcap < ago:
         return "price vs 15 min ago"
     if book.mcap < 0.7 * book.peak(now, 30):
         return "far below 30-min peak"
+    if rule["holders"]:                                   # last, because it costs one extra request per coin
+        if book.holders is None or now - book.holders_ms > 10 * MIN:
+            h = holders_fn(book) if holders_fn else None
+            if h is None:
+                return "holders unknown (rate limit)"
+            book.holders, book.holders_ms = h, now
+        if book.holders < rule["holders"]:
+            return "holders"
     return None
 
 
 # ---------------------------------------------------------------- paper engine
 def new_state(now_ms: int, rnd: int = 1, rounds: Optional[list] = None) -> dict:
-    return {"version": 1, "round": rnd, "start_ms": now_ms, "end_ms": now_ms + ROUND_HOURS * 3600_000, "next_id": 1,
-            "rounds": rounds or [], "stats": {"created": 0, "graduated": 0, "events": 0},
+    return {"version": 2, "round": rnd, "start_ms": now_ms, "end_ms": now_ms + ROUND_HOURS * 3600_000, "next_id": 1,
+            "rounds": rounds or [], "stats": {"created": 0, "graduated": 0, "polls": 0, "poll_errors": 0},
             "sets": {k: {"open": [], "closed": [], "entered": [], "last": {}} for k in RULES}}
 
 
@@ -233,17 +193,22 @@ def _fmt_exit(key: str, tr: dict) -> str:
     return f"{tr['reason']:<9} {key} {tr['symbol']} {tr['pnl']:+.2f}$ (fill {(tr['exit'] / tr['entry'] - 1) * 100:+.0f}% vs entry)"
 
 
-def on_price(st: dict, mint: str, price_mcap: float, now: int) -> list[str]:
-    """A new market cap for a coin: check the stop / target of every open trade on it (stop first)."""
+def on_price(st: dict, mint: str, px: float, now: int) -> list[str]:
+    """A new price (USD) for a coin: check the stop / target of every open trade on it (stop first)."""
     ev = []
     for key, s in st["sets"].items():
         for tr in [t for t in s["open"] if t["mint"] == mint]:
-            tr["last_mcap"] = price_mcap
-            if price_mcap <= tr["sl"]:
+            tr["last_px"] = px
+            if px <= tr["sl"]:
                 ev.append(_fmt_exit(key, _exit(st, key, tr, tr["sl"], "SL", now)))
-            elif price_mcap >= tr["tp"]:
+            elif px >= tr["tp"]:
                 ev.append(_fmt_exit(key, _exit(st, key, tr, tr["tp"], "TP", now)))
     return ev
+
+
+def _last_px(tr: dict, books: dict) -> float:
+    b = books.get(tr["mint"])
+    return (b.px if b and b.px else None) or tr.get("last_px") or tr["ref"]
 
 
 def expire(st: dict, books: dict, now: int) -> list[str]:
@@ -251,40 +216,37 @@ def expire(st: dict, books: dict, now: int) -> list[str]:
     for key, s in st["sets"].items():
         for tr in list(s["open"]):
             if now - tr["opened_ms"] >= HOLD_MIN * MIN:
-                b = books.get(tr["mint"])
-                last = (b.mcap if b else None) or tr.get("last_mcap") or tr["ref"]
-                ev.append(_fmt_exit(key, _exit(st, key, tr, last, "TIME", now)))
+                ev.append(_fmt_exit(key, _exit(st, key, tr, _last_px(tr, books), "TIME", now)))
     return ev
 
 
-def scan(st: dict, books: dict, now: int) -> list[str]:
+def scan(st: dict, books: dict, now: int, holders_fn: Optional[Callable[[Book], Optional[int]]] = None) -> list[str]:
     """Check every coin that is in an age window against every rule set; open a paper trade when all rules pass."""
     ev = []
     for key, rule in RULES.items():
         s = st["sets"][key]
-        for b in books.values():
+        for b in list(books.values()):
             age = (now - b.created_ms) / MIN
-            if not (rule["age"][0] <= age <= rule["age"][1]) or b.mint in s["entered"]:
+            if not (rule["age"][0] <= age <= rule["age"][1]) or b.mint in s["entered"] or b.dead:
                 continue
             if rule["graduated"] != b.grad:
                 continue
-            why = check(b, rule, now)
+            why = check(b, rule, now, holders_fn)
             s["last"][b.mint] = why or "PASSED"           # the last result per coin, so the funnel counts COINS, not checks
             if why:
                 continue
             if _free(s) < SIZE:
                 s["last"][b.mint] = "no free fund"
                 continue
-            ref = b.mcap
-            tr = {"id": st["next_id"], "set": key, "mint": b.mint, "name": b.name, "symbol": b.symbol, "ref": ref,
-                  "entry": ref * (1 + SLIP_PCT / 100), "sl": ref * (1 - SL_PCT / 100), "tp": ref * (1 + TP_PCT / 100),
-                  "opened_ms": now, "age_min": round(age), "holders": b.holders(), "vol30": round(b.vol30(now), 1),
-                  "last_mcap": ref}
+            tr = {"id": st["next_id"], "set": key, "mint": b.mint, "name": b.name, "symbol": b.symbol, "ref": b.px,
+                  "entry": b.px * (1 + SLIP_PCT / 100), "sl": b.px * (1 - SL_PCT / 100), "tp": b.px * (1 + TP_PCT / 100),
+                  "opened_ms": now, "age_min": round(age), "mcap_sol": round(b.mcap, 1), "holders": b.holders, "vol_sol": round(b.vol_sol, 1),
+                  "last_px": b.px}
             st["next_id"] += 1
             s["open"].append(tr)
             s["entered"].append(b.mint)
-            ev.append(f"BUY  {key} {b.symbol} ({b.name[:18]}) mcap {ref:.0f} SOL | age {age:.0f} min | holders {b.holders()} | "
-                      f"vol {b.vol30(now):.0f} SOL | SL {tr['sl']:.0f} / TP {tr['tp']:.0f} SOL | {b.mint}")
+            ev.append(f"BUY  {key} {b.symbol} ({b.name[:18]}) mcap {b.mcap:.0f} SOL | age {age:.0f} min | holders {b.holders} | "
+                      f"1-h vol {b.vol_sol:.0f} SOL | buys {b.buy_share() * 100:.0f}% | SL {tr['sl']:.3g} / TP {tr['tp']:.3g} USD | {b.mint}")
     return ev
 
 
@@ -293,9 +255,7 @@ def finalize(st: dict, books: dict, now: int) -> dict:
     summ = {}
     for key, s in st["sets"].items():
         for tr in list(s["open"]):
-            b = books.get(tr["mint"])
-            last = (b.mcap if b else None) or tr.get("last_mcap") or tr["ref"]
-            _exit(st, key, tr, last, "ROUND END", now)
+            _exit(st, key, tr, _last_px(tr, books), "ROUND END", now)
         cl = s["closed"]
         wins = sum(1 for t in cl if t["pnl"] > 0)
         summ[key] = {"trades": len(cl), "win": wins, "loss": len(cl) - wins, "net": round(sum(t["pnl"] for t in cl), 2)}
@@ -308,7 +268,8 @@ def report(st: dict, books: dict, now: int, sol_usd: Optional[float] = None, fin
            f"Window: {_t(st['start_ms'])} → {_t(st['end_ms'])} IST | fund ${CAPITAL:g} per set, ${SIZE:g} per trade",
            COMMON_TEXT, ""]
     stt = st["stats"]
-    out.append(f"coins seen being created {stt['created']} | graduated {stt['graduated']} | coins in memory {len(books)}"
+    out.append(f"new coins seen {stt['created']} | graduated {stt['graduated']} | coins in memory {len(books)} "
+               f"(alive {sum(1 for b in books.values() if not b.dead)}) | price polls {stt.get('polls', 0)} (failed {stt.get('poll_errors', 0)})"
                + (f" | SOL ${sol_usd:.0f}" if sol_usd else ""))
     for key, rule in RULES.items():
         s = st["sets"][key]
@@ -320,9 +281,7 @@ def report(st: dict, books: dict, now: int, sol_usd: Optional[float] = None, fin
         pf = f"{gw / gl:.2f}" if gl > 0 else "-"
         unreal = 0.0
         for t in op:
-            b = books.get(t["mint"])
-            m = (b.mcap if b else None) or t.get("last_mcap") or t["ref"]
-            fill = m * (1 - SLIP_PCT / 100)
+            fill = _last_px(t, books) * (1 - SLIP_PCT / 100)
             qty = SIZE / t["entry"]
             unreal += qty * (fill - t["entry"]) - FEE_PCT / 100 * (SIZE + qty * fill)
         by = {}
@@ -344,13 +303,13 @@ def report(st: dict, books: dict, now: int, sol_usd: Optional[float] = None, fin
         out.append(f"   funnel: coins checked {len(s['last'])} | entered {len(s['entered'])}"
                    + (" | the rest were last stopped by: " + ", ".join(f"{k} {v}" for k, v in fail) if fail else ""))
         for t in (op + cl)[-3:]:
-            out.append(f"   last: {t['symbol']} opened {_t(t['opened_ms'], '%d %b %H:%M')} @ {t['ref']:.0f} SOL" +
+            out.append(f"   last: {t['symbol']} opened {_t(t['opened_ms'], '%d %b %H:%M')} @ {t.get('mcap_sol', 0):.0f} SOL" +
                        (f" -> {t['reason']} {t['pnl']:+.2f}$" if "pnl" in t else " (open)"))
     if st.get("rounds"):
         out += ["", "earlier rounds (net $ per set):"]
         for r in st["rounds"][-5:]:
             out.append(f"   round {r['round']} {_t(r['start_ms'])}: " + " | ".join(f"{k} {v['net']:+.2f}$ ({v['win']}/{v['loss']})" for k, v in r["sets"].items()))
     out += ["", f"Assumptions: fee {FEE_PCT}% + slippage {SLIP_PCT}% every fill; SL/TP assumed filled at the level (real coins can gap past it); "
-                "a few trades prove nothing. Fake money.",
+                "prices are polled every ~20-40 s, so a quick spike can be missed; a few trades prove nothing. Fake money.",
             "A pump.fun coin can lose most of its value in one minute (rug pull) - paper results look better than real ones."]
     return "\n".join(out)
