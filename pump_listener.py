@@ -42,6 +42,16 @@ def load_state(path: Path) -> dict:
 
 def load_books(path: Path) -> dict:
     books = {}
+    if not path.exists() and BOOKS_GZ.exists():
+        import gzip
+        try:
+            for d in json.loads(gzip.decompress(BOOKS_GZ.read_bytes())):
+                b = PP.Book.from_dict(d)
+                books[b.mint] = b
+            print(f"[pump] restored {len(books)} coins from {BOOKS_GZ}")
+        except Exception as e:
+            print(f"[pump] could not read {BOOKS_GZ}: {e}", file=sys.stderr)
+        return books
     if path.exists():
         try:
             for d in json.loads(path.read_text()):
@@ -52,10 +62,17 @@ def load_books(path: Path) -> dict:
     return books
 
 
+BOOKS_GZ = Path("pump_status/books.json.gz")      # committed copy of the coins that matter, so a restart does not forget them
+
+
 def save(st: dict, books: dict, state_path: Path, tok_path: Path) -> None:
+    import gzip
     state_path.parent.mkdir(parents=True, exist_ok=True)
     state_path.write_text(json.dumps(st))
     tok_path.write_text(json.dumps([b.to_dict() for b in list(books.values())]))
+    n = now_ms()
+    keep = [b.to_dict() for b in list(books.values()) if not b.dead and (b.grad or 8 <= (n - b.created_ms) / PP.MIN <= 190)]
+    BOOKS_GZ.write_bytes(gzip.compress(json.dumps(keep).encode()))
 
 
 def git_commit(paths: list[str], msg: str) -> None:
@@ -145,6 +162,45 @@ def gt_holders(book: PP.Book) -> Optional[int]:
         return None
 
 
+_rpc_last = [0.0]
+SOLANA_RPC = "https://api.mainnet-beta.solana.com"
+SYS_PROGRAM = "11111111111111111111111111111111"
+
+
+def _rpc(method: str, params: list):
+    import requests
+    r = requests.post(SOLANA_RPC, json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params}, timeout=25)
+    j = r.json() if r.status_code == 200 else {}
+    return j.get("result")
+
+
+def rpc_top3(book: PP.Book) -> Optional[float]:
+    """% of supply held by the 3 biggest WALLETS of a coin (token accounts whose owner is a program, e.g. the bonding curve or a
+    pool, are dropped). Free public RPC only: it often answers 429, then None is returned and the coin is looked at again later."""
+    wait = 6.0 - (time.time() - _rpc_last[0])
+    if wait > 0:
+        time.sleep(wait)
+    _rpc_last[0] = time.time()
+    try:
+        big = _rpc("getTokenLargestAccounts", [book.mint])
+        if not big:
+            return None
+        accs = big["value"]
+        sup = _rpc("getTokenSupply", [book.mint])
+        supply = float(sup["value"]["uiAmount"])
+        ai = _rpc("getMultipleAccounts", [[a["address"] for a in accs], {"encoding": "jsonParsed"}])
+        owners = [(x["data"]["parsed"]["info"]["owner"] if x else None) for x in ai["value"]]
+        oi = _rpc("getMultipleAccounts", [[o for o in owners if o], {"encoding": "base64", "dataSlice": {"offset": 0, "length": 0}}])
+        progs = iter([(x["owner"] if x else SYS_PROGRAM) for x in oi["value"]])
+        wallets = []
+        for a, o in zip(accs, owners):
+            if o and next(progs) == SYS_PROGRAM:
+                wallets.append(float(a["uiAmount"]) / supply * 100)
+        return round(sum(wallets[:3]), 2)
+    except Exception:
+        return None
+
+
 # ------------------------------------------------------------ main loop
 async def run(args) -> int:
     import websockets
@@ -159,6 +215,11 @@ async def run(args) -> int:
     ctx = {"sol": sol_usd(), "sol_at": time.time(), "last_save": 0.0, "last_commit": time.time() - 1020, "reconnects": 0}
     print(f"[pump] start: round {st['round']} (window {PP._t(st['start_ms'])} -> {PP._t(st['end_ms'])}), {len(books)} coins restored, "
           f"{sum(len(s['open']) for s in st['sets'].values())} open trades, SOL {ctx['sol']}")
+
+    def counted_top3(b):
+        v = rpc_top3(b)
+        st["stats"]["top3_ok" if v is not None else "top3_fail"] += 1
+        return v
 
     def poll_scan(now: int) -> None:
         """One cycle (runs in a worker thread): refresh prices, check open trades, look for new entries."""
@@ -200,7 +261,7 @@ async def run(args) -> int:
                         b.dead = False
                     outbox.extend(PP.on_price(st, m, b.px, now))
         outbox.extend(PP.expire(st, books, now))
-        outbox.extend(PP.scan(st, books, now, gt_holders))
+        outbox.extend(PP.scan(st, books, now, gt_holders, counted_top3))
 
     def housekeeping(now: int) -> None:
         open_m = {t["mint"] for s in st["sets"].values() for t in s["open"]}

@@ -41,6 +41,8 @@ RULES = {
           "buy_share": 0.55, "holders": 150},
     "B": {"name": "B strict", "age": (30, 60), "mcap": (118, 353), "prog": (0.40, 0.85), "graduated": False, "vol": 176,
           "buy_share": 0.60, "holders": 250},
+    "H": {"name": "H A + top-3", "age": (30, 60), "mcap": (88, 353), "prog": (0.30, 0.85), "graduated": False, "vol": 118,
+          "buy_share": 0.55, "holders": 150, "top3": 15.0},
     "C": {"name": "C graduated", "age": (60, 180), "mcap": (470, 1765), "prog": None, "graduated": True, "vol": 590,
           "buy_share": 0.55, "holders": 500},
     # SNIPE sets: buy a brand-new coin within seconds of its creation if the curve already holds this much liquidity
@@ -55,12 +57,13 @@ RULE_TEXT = {
     "D": "SNIPE: coin launched seconds ago | liquidity in the curve >= $10,000 (= 2 x real SOL in the curve x SOL price) | locked (pump.fun curve cannot be withdrawn by the dev)",
     "E": "SNIPE: coin launched seconds ago | liquidity in the curve >= $5,000 (same formula) | locked",
     "F": "SNIPE: coin launched seconds ago | liquidity in the curve >= $1,000 (same formula) | locked",
+    "H": "as A (age 30-60 min, mcap 88-353 SOL, curve 30-85%, 1-h volume >=118 SOL, buys >=55%, holders >=150) + the 3 biggest WALLETS (curve / pool excluded) hold <= 15% of supply; no top-10 rule",
     "G": "SNIPE: EVERY newly launched coin, no liquidity filter | max 100 open at once ($1000 fund / $10) | no Telegram alert per trade (too many)",
     "C": "graduated to PumpSwap | age 1-3 h | mcap 470-1765 SOL | 1-h volume >=590 SOL | buys >=55% | holders >=500",
 }
 SNIPE_SLIP_PCT = 5.0              # entry slippage of the snipe sets (a real buy a few seconds after launch fills worse)
-COMMON_TEXT = ("A/B/C: price not below its level 15 min ago and within 30% of its 30-min peak (from our own price polls); NOT used (no free data): "
-               "dev share, top-10 share, bundle/sniper share; "
+COMMON_TEXT = ("A/B/C/H: price not below its level 15 min ago and within 30% of its 30-min peak (from our own price polls); NOT used (no free data): "
+               "dev share, top-10 share, bundle/sniper share (H alone uses a top-3 wallet share); "
                f"${SIZE:g} per trade from a ${CAPITAL:g} fund; SL -{SL_PCT:g}% / TP +{TP_PCT:g}% / time exit {HOLD_MIN} min; "
                f"fee {FEE_PCT}% + slippage {SLIP_PCT}% per side")
 
@@ -92,6 +95,9 @@ class Book:
         self.dead = False
         self.holders: Optional[int] = None
         self.holders_ms = 0
+        self.top3: Optional[float] = None      # % of supply held by the 3 biggest wallets (curve / pool accounts excluded)
+        self.top3_ms = 0
+        self.top3_try_ms = 0
         self.miss = 0                 # polls where DexScreener did not know the coin yet
 
     def update(self, pair: dict, sol_usd: float, now: int) -> None:
@@ -141,7 +147,8 @@ def book_from_create(ev: dict, now: int) -> Book:
 
 
 # ---------------------------------------------------------------- rules
-def check(book: Book, rule: dict, now: int, holders_fn: Optional[Callable[[Book], Optional[int]]] = None) -> Optional[str]:
+def check(book: Book, rule: dict, now: int, holders_fn: Optional[Callable[[Book], Optional[int]]] = None,
+          top3_fn: Optional[Callable[[Book], Optional[float]]] = None) -> Optional[str]:
     """None = every rule passes, else the name of the FIRST rule that failed (for the funnel in the report)."""
     age = (now - book.created_ms) / MIN
     if not (rule["age"][0] <= age <= rule["age"][1]):
@@ -173,13 +180,24 @@ def check(book: Book, rule: dict, now: int, holders_fn: Optional[Callable[[Book]
             book.holders, book.holders_ms = h, now
         if book.holders < rule["holders"]:
             return "holders"
+    if rule.get("top3"):                                  # last of all: 3 RPC calls per coin, public RPCs rate-limit hard
+        if book.top3 is None or now - book.top3_ms > 10 * MIN:
+            if now - book.top3_try_ms < 90_000:
+                return "top3 unknown (rpc)"
+            book.top3_try_ms = now
+            v = top3_fn(book) if top3_fn else None
+            if v is None:
+                return "top3 unknown (rpc)"
+            book.top3, book.top3_ms = v, now
+        if book.top3 > rule["top3"]:
+            return "top-3 wallets hold too much"
     return None
 
 
 # ---------------------------------------------------------------- paper engine
 def new_state(now_ms: int, rnd: int = 1, rounds: Optional[list] = None) -> dict:
     return {"version": 2, "round": rnd, "start_ms": now_ms, "end_ms": now_ms + ROUND_HOURS * 3600_000, "next_id": 1,
-            "rounds": rounds or [], "stats": {"created": 0, "graduated": 0, "polls": 0, "poll_errors": 0, "liq1": 0, "liq5": 0, "liq10": 0, "liq_max": 0.0},
+            "rounds": rounds or [], "stats": {"created": 0, "graduated": 0, "polls": 0, "poll_errors": 0, "top3_ok": 0, "top3_fail": 0, "liq1": 0, "liq5": 0, "liq10": 0, "liq_max": 0.0},
             "sets": {k: {"open": [], "closed": [], "entered": [], "last": {}} for k in RULES}}
 
 
@@ -235,7 +253,8 @@ def expire(st: dict, books: dict, now: int) -> list[str]:
     return ev
 
 
-def scan(st: dict, books: dict, now: int, holders_fn: Optional[Callable[[Book], Optional[int]]] = None) -> list[str]:
+def scan(st: dict, books: dict, now: int, holders_fn: Optional[Callable[[Book], Optional[int]]] = None,
+         top3_fn: Optional[Callable[[Book], Optional[float]]] = None) -> list[str]:
     """Check every coin that is in an age window against every rule set; open a paper trade when all rules pass."""
     ev = []
     for key, rule in RULES.items():
@@ -248,7 +267,7 @@ def scan(st: dict, books: dict, now: int, holders_fn: Optional[Callable[[Book], 
                 continue
             if rule["graduated"] != b.grad:
                 continue
-            why = check(b, rule, now, holders_fn)
+            why = check(b, rule, now, holders_fn, top3_fn)
             s["last"][b.mint] = why or "PASSED"           # the last result per coin, so the funnel counts COINS, not checks
             if why:
                 continue
@@ -257,13 +276,13 @@ def scan(st: dict, books: dict, now: int, holders_fn: Optional[Callable[[Book], 
                 continue
             tr = {"id": st["next_id"], "set": key, "mint": b.mint, "name": b.name, "symbol": b.symbol, "ref": b.px,
                   "entry": b.px * (1 + SLIP_PCT / 100), "sl": b.px * (1 - SL_PCT / 100), "tp": b.px * (1 + TP_PCT / 100),
-                  "opened_ms": now, "age_min": round(age), "mcap_sol": round(b.mcap, 1), "holders": b.holders, "vol_sol": round(b.vol_sol, 1),
+                  "opened_ms": now, "age_min": round(age), "mcap_sol": round(b.mcap, 1), "holders": b.holders, "top3": b.top3, "vol_sol": round(b.vol_sol, 1),
                   "last_px": b.px}
             st["next_id"] += 1
             s["open"].append(tr)
             s["entered"].append(b.mint)
             ev.append(f"BUY  {key} {b.symbol} ({b.name[:18]}) mcap {b.mcap:.0f} SOL | age {age:.0f} min | holders {b.holders} | "
-                      f"1-h vol {b.vol_sol:.0f} SOL | buys {b.buy_share() * 100:.0f}% | SL {tr['sl']:.3g} / TP {tr['tp']:.3g} USD | {b.mint}")
+                      f"1-h vol {b.vol_sol:.0f} SOL" + (f" | top-3 wallets {b.top3:.1f}%" if b.top3 is not None else "") + f" | buys {b.buy_share() * 100:.0f}% | SL {tr['sl']:.3g} / TP {tr['tp']:.3g} USD | {b.mint}")
     return ev
 
 
@@ -271,7 +290,7 @@ def ensure_sets(st: dict) -> None:
     """A state saved before a rule set existed gets an empty book for it (running sets are not touched)."""
     for k in RULES:
         st["sets"].setdefault(k, {"open": [], "closed": [], "entered": [], "last": {}})
-    for k, v in (("liq1", 0), ("liq5", 0), ("liq10", 0), ("liq_max", 0.0)):
+    for k, v in (("top3_ok", 0), ("top3_fail", 0), ("liq1", 0), ("liq5", 0), ("liq10", 0), ("liq_max", 0.0)):
         st["stats"].setdefault(k, v)
 
 
@@ -367,6 +386,8 @@ def report(st: dict, books: dict, now: int, sol_usd: Optional[float] = None, fin
             if m not in s["entered"]:
                 why[r] = why.get(r, 0) + 1
         fail = sorted(why.items(), key=lambda kv: -kv[1])[:7]
+        if rule.get("top3"):
+            out.append(f"   top-3 lookups via public Solana RPC: ok {st['stats'].get('top3_ok', 0)} / failed {st['stats'].get('top3_fail', 0)}")
         out.append(f"   funnel: coins checked {len(s['last'])} | entered {len(s['entered'])}"
                    + (" | the rest were last stopped by: " + ", ".join(f"{k} {v}" for k, v in fail) if fail else ""))
         for t in (op + cl)[-3:]:
