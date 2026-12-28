@@ -1,0 +1,58 @@
+name: pump-paper
+
+# Pump.fun PAPER test (fake money): listens to the free PumpPortal websocket for ~5.6 hours, then the next run starts by itself.
+# Reads public data only. No wallet, no keys, no real trades. Stop it: Settings > Secrets and variables > Actions > Variables >
+# new variable PUMP_LOOP = off   (or disable this workflow).  Separate from the trendline scanner: own state, own concurrency group.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: pump-paper
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install requests websockets pandas numpy
+      - name: Restore the coins we are following
+        uses: actions/cache@v4
+        with:
+          path: pump_tokens.json
+          key: pump-tokens-${{ github.run_id }}
+          restore-keys: pump-tokens-
+      - name: Listen and paper-trade
+        env:
+          PUMP_COMMIT: "1"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python pump_listener.py --hours 5.6
+
+  next:
+    needs: listen
+    if: always() && vars.PUMP_LOOP != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 20
+          higher=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pump.yml --limit 20 --json databaseId,status \
+            -q "[.[] | select((.status==\"queued\" or .status==\"in_progress\") and .databaseId > $GITHUB_RUN_ID)] | length")
+          echo "newer live runs: $higher"
+          if [ "$higher" = "0" ]; then gh workflow run pump.yml --repo "$GITHUB_REPOSITORY" --ref main; echo started; fi
