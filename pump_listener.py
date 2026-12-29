@@ -71,7 +71,8 @@ def save(st: dict, books: dict, state_path: Path, tok_path: Path) -> None:
     state_path.write_text(json.dumps(st))
     tok_path.write_text(json.dumps([b.to_dict() for b in list(books.values())]))
     n = now_ms()
-    keep = [b.to_dict() for b in list(books.values()) if not b.dead and (b.grad or 8 <= (n - b.created_ms) / PP.MIN <= 190)]
+    open_m = {t["mint"] for s in st["sets"].values() for t in s["open"]}      # coins with an open trade are always kept
+    keep = [b.to_dict() for b in list(books.values()) if b.mint in open_m or not b.dead and (b.grad or 8 <= (n - b.created_ms) / PP.MIN <= 190)]
     BOOKS_GZ.write_bytes(gzip.compress(json.dumps(keep).encode()))
 
 
@@ -101,8 +102,16 @@ def telegram(text: str) -> None:
     if not token or not chat or not text:
         return
     import requests
+    parts, cur = [], ""                                      # Telegram allows ~4000 characters per message
+    for line in text.split("\n"):
+        if cur and len(cur) + len(line) + 1 > 3900:
+            parts.append(cur)
+            cur = ""
+        cur += ("\n" if cur else "") + line[:3900]
+    parts.append(cur)
     try:
-        requests.post(f"https://api.telegram.org/bot{token}/sendMessage", data={"chat_id": chat, "text": text[:4000]}, timeout=20)
+        for part in parts:
+            requests.post(f"https://api.telegram.org/bot{token}/sendMessage", data={"chat_id": chat, "text": part}, timeout=20)
     except Exception as e:
         print(f"[pump] telegram error {type(e).__name__}", file=sys.stderr)
 
@@ -279,7 +288,7 @@ async def run(args) -> int:
             await loop.run_in_executor(None, poll_scan, now)
             housekeeping(now)
             if now >= st["end_ms"]:
-                summ = PP.finalize(st, books, now)
+                summ = PP.finalize(st, books, now, stop=Path("paper_stop.txt").exists())
                 final = PP.report(st, books, now, ctx["sol"], final=True)
                 STATUS.mkdir(exist_ok=True)
                 (STATUS / f"round_{st['round']}_final.txt").write_text(final)
@@ -292,8 +301,10 @@ async def run(args) -> int:
                     st["stopped"] = True
                     save(st, books, state_path, tok_path)
                     return
+                fresh = PP.new_state(now, summ["round"] + 1, rounds)
+                PP.carry_over(st, fresh)
                 st.clear()
-                st.update(PP.new_state(now, summ["round"] + 1, rounds))
+                st.update(fresh)
             if time.time() - ctx["sol_at"] > 600:
                 ctx["sol"], ctx["sol_at"] = sol_usd() or ctx["sol"], time.time()
             if time.time() - ctx["last_save"] > 300:

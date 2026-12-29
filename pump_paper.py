@@ -50,6 +50,8 @@ RULES = {
     "E": {"name": "E new coin $5k", "snipe": True, "liq_usd": 5_000, "tp": 35.0},   # E has its own +35% target (user decision)
     "F": {"name": "F new coin $1k", "snipe": True, "liq_usd": 1_000},
     "G": {"name": "G every new coin", "snipe": True, "liq_usd": 0, "quiet": True},
+    # like D, but +50% target, NO time exit (trades run on into the next round) and the stop is filled at the price really seen
+    "J": {"name": "50% BOOKING", "label": "50% BOOKING", "snipe": True, "liq_usd": 10_000, "tp": 50.0, "no_time": True, "real_sl": True},
     # market-cap set: buys a coin that has just crossed $50,000 market cap (same entry slippage, SL and exit as E)
     "I": {"name": "I mcap $50k", "mcapcross": (50_000.0, 75_000.0), "tp": 35.0},
 }
@@ -60,6 +62,7 @@ RULE_TEXT = {
     "E": "SNIPE: coin launched seconds ago | liquidity in the curve >= $5,000 (same formula) | locked | TP +35% (the others +40%)",
     "F": "SNIPE: coin launched seconds ago | liquidity in the curve >= $1,000 (same formula) | locked",
     "H": "as A (age 30-60 min, mcap 88-353 SOL, curve 30-85%, 1-h volume >=118 SOL, buys >=55%, holders >=150) + the 3 biggest WALLETS (curve / pool excluded) hold <= 15% of supply; no top-10 rule",
+    "J": "coin launched seconds ago | liquidity in the curve >= $10,000 like D | TP +50% | SL -10% trigger, filled at the price really seen (a rug costs ~90%) | NO time exit, open trades continue in the next round | coins whose first market price is already above the target are cancelled (nobody could buy them)",
     "I": "MARKET CAP: coin whose market cap has just crossed $50,000 (bought while it is between $50k and $75k; price seen by our poll, so up to 2-5 min late) | entry slippage 5%, SL -10%, TP +35%, exit after 60 min like E",
     "G": "SNIPE: EVERY newly launched coin, no liquidity filter | max 100 open at once ($1000 fund / $10) | no Telegram alert per trade (too many)",
     "C": "graduated to PumpSwap | age 1-3 h | mcap 470-1765 SOL | 1-h volume >=590 SOL | buys >=55% | holders >=500",
@@ -220,8 +223,12 @@ def _exit(st: dict, key: str, tr: dict, level: float, reason: str, ms: int) -> d
     return tr
 
 
+def _label(key: str) -> str:
+    return RULES[key].get("label", key)
+
+
 def _fmt_exit(key: str, tr: dict) -> str:
-    return f"{tr['reason']:<9} {key} {tr['symbol']} {tr['pnl']:+.2f}$ (fill {(tr['exit'] / tr['entry'] - 1) * 100:+.0f}% vs entry)"
+    return f"{tr['reason']:<9} {_label(key)} {tr['symbol']} {tr['pnl']:+.2f}$ (fill {(tr['exit'] / tr['entry'] - 1) * 100:+.0f}% vs entry)"
 
 
 def on_price(st: dict, mint: str, px: float, now: int) -> list[str]:
@@ -231,8 +238,15 @@ def on_price(st: dict, mint: str, px: float, now: int) -> list[str]:
         for tr in [t for t in s["open"] if t["mint"] == mint]:
             tr["last_px"] = px
             msg = None
+            if RULES[key].get("real_sl") and "first_px" not in tr:
+                tr["first_px"] = px                       # first price a real buyer could have seen
+                if px >= tr["tp"]:
+                    s["open"].remove(tr)
+                    s["void"] = s.get("void", 0) + 1
+                    ev.append(f"CANCEL    {_label(key)} {tr['symbol']}: first market price is already above the target, could not be bought")
+                    continue
             if px <= tr["sl"]:
-                msg = _fmt_exit(key, _exit(st, key, tr, tr["sl"], "SL", now))
+                msg = _fmt_exit(key, _exit(st, key, tr, px if RULES[key].get("real_sl") else tr["sl"], "SL", now))
             elif px >= tr["tp"]:
                 msg = _fmt_exit(key, _exit(st, key, tr, tr["tp"], "TP", now))
             if msg and not RULES[key].get("quiet"):
@@ -248,6 +262,8 @@ def _last_px(tr: dict, books: dict) -> float:
 def expire(st: dict, books: dict, now: int) -> list[str]:
     ev = []
     for key, s in st["sets"].items():
+        if RULES[key].get("no_time"):
+            continue
         for tr in list(s["open"]):
             if now - tr["opened_ms"] >= HOLD_MIN * MIN:
                 msg = _fmt_exit(key, _exit(st, key, tr, _last_px(tr, books), "TIME", now))
@@ -326,7 +342,7 @@ def on_create(st: dict, book: Book, ev: dict, sol_usd: Optional[float], now: int
         s["entered"].append(book.mint)
         if rule.get("quiet"):
             continue
-        ev_out.append(f"BUY  {key} {book.symbol} ({book.name[:18]}) NEW COIN liquidity ${liq:,.0f} | dev buy {ev.get('solAmount', 0)} SOL | "
+        ev_out.append(f"BUY  {_label(key)} {book.symbol} ({book.name[:18]}) NEW COIN liquidity ${liq:,.0f} | dev buy {ev.get('solAmount', 0)} SOL | "
                       f"mcap {book.mcap:.0f} SOL | SL {tr['sl']:.3g} / TP {tr['tp']:.3g} USD | {book.mint}")
     return ev_out
 
@@ -367,11 +383,21 @@ def scan_cross(st: dict, books: dict, now: int) -> list[str]:
     return ev
 
 
-def finalize(st: dict, books: dict, now: int) -> dict:
-    """Close what is still open at the last price seen and return a one-line summary of the round per set."""
+def carry_over(old: dict, new: dict) -> None:
+    """Sets without a time exit keep their open trades when a new round starts."""
+    for key, rule in RULES.items():
+        if rule.get("no_time") and key in old["sets"]:
+            new["sets"][key]["open"] = list(old["sets"][key]["open"])
+            new["sets"][key]["entered"] = [t["mint"] for t in new["sets"][key]["open"]]
+    new["next_id"] = max(new["next_id"], old["next_id"])
+
+
+def finalize(st: dict, books: dict, now: int, stop: bool = False) -> dict:
+    """Close what is still open at the last price seen and return a one-line summary of the round per set.
+    Sets without a time exit stay open (see carry_over), unless the whole test is being stopped."""
     summ = {}
     for key, s in st["sets"].items():
-        for tr in list(s["open"]):
+        for tr in ([] if RULES[key].get("no_time") and not stop else list(s["open"])):
             _exit(st, key, tr, _last_px(tr, books), "ROUND END", now)
         cl = s["closed"]
         wins = sum(1 for t in cl if t["pnl"] > 0)
@@ -412,6 +438,14 @@ def report(st: dict, books: dict, now: int, sol_usd: Optional[float] = None, fin
             out.append(f"   open {len(op)}: unrealised {unreal:+.2f}$ (paper only)")
         if by:
             out.append("   closed by " + ", ".join(f"{k} {v}" for k, v in sorted(by.items())))
+        if rule.get("real_sl"):
+            alt = 0.0
+            for t in cl:
+                e = t.get("first_px", t["ref"]) * (1 + SLIP_PCT / 100)
+                q = SIZE / e
+                alt += q * (t["exit"] - e) - FEE_PCT / 100 * (SIZE + q * t["exit"])
+            out.append(f"   same trades bought at the first market price seen instead of launch price +{SNIPE_SLIP_PCT:g}%: net {alt:+.2f}$ | "
+                       f"cancelled (could not be bought) {s.get('void', 0)}")
         if rule.get("snipe"):
             stt = st["stats"]
             out.append(f"   launches seen {stt['created']} | with liquidity >= $1k: {stt.get('liq1', 0)} | >= $5k: {stt.get('liq5', 0)} | >= $10k: {stt.get('liq10', 0)} | "
