@@ -1,0 +1,65 @@
+📒 PUMP.FUN PAPER TEST (round 1) - FINAL RESULT
+Window: 28 Dec 14:32 → 29 Dec 14:32 IST | fund $1000 per set, $10 per trade
+A/B/C/H: price not below its level 15 min ago and within 30% of its 30-min peak (from our own price polls); NOT used (no free data): dev share, top-10 share, bundle/sniper share (H alone uses a top-3 wallet share); $10 per trade from a $1000 fund; SL -10% / TP +40% / time exit 60 min; fee 1.25% + slippage 1.0% per side
+
+new coins seen 23594 | graduated 279 | coins in memory 1148 (alive 498) | price polls 3731 (failed 0) | SOL $60
+
+set A (A fast): age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=118 SOL | buys >=55% | holders >=150
+   trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
+   funnel: coins checked 2994 | entered 0 | the rest were last stopped by: curve progress 2315, 1-h volume 588, no fresh price 60, holders unknown (rate limit) 15, price vs 15 min ago 8, buy share 7, far below 30-min peak 1
+
+set B (B strict): age 30-60 min | mcap 118-353 SOL | curve 40-85% | 1-h volume >=176 SOL | buys >=60% | holders >=250
+   trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
+   funnel: coins checked 2994 | entered 0 | the rest were last stopped by: curve progress 2595, 1-h volume 318, no fresh price 60, buy share 19, holders unknown (rate limit) 1, price vs 15 min ago 1
+
+set H (H A + top-3): as A (age 30-60 min, mcap 88-353 SOL, curve 30-85%, 1-h volume >=118 SOL, buys >=55%, holders >=150) + the 3 biggest WALLETS (curve / pool excluded) hold <= 15% of supply; no top-10 rule
+   trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
+   top-3 lookups via public Solana RPC: ok 0 / failed 0
+   funnel: coins checked 2587 | entered 0 | the rest were last stopped by: curve progress 1992, 1-h volume 507, no fresh price 60, holders unknown (rate limit) 13, buy share 7, price vs 15 min ago 7, far below 30-min peak 1
+
+set C (C graduated): graduated to PumpSwap | age 1-3 h | mcap 470-1765 SOL | 1-h volume >=590 SOL | buys >=55% | holders >=500
+   trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
+   funnel: coins checked 257 | entered 0 | the rest were last stopped by: market cap 236, 1-h volume 11, no fresh price 5, price vs 15 min ago 2, buy share 2, holders unknown (rate limit) 1
+
+set D (D new coin $10k): SNIPE: coin launched seconds ago | liquidity in the curve >= $10,000 (= 2 x real SOL in the curve x SOL price) | locked (pump.fun curve cannot be withdrawn by the dev)
+   trades 15 | closed 15 (win 13 / loss 2) | win rate 87% | net +18.29$ (+1.83% of fund) | profit factor 6.24
+   closed by ROUND END 2, SL 2, TIME 8, TP 3
+   launches seen 23594 | with liquidity >= $1k: 996 | >= $5k: 64 | >= $10k: 15 | highest at launch $10,255 | entered 15 (entry slippage 5%)
+   last: XPAY opened 29 Dec 13:15 liq $10,190 -> SL -1.75$
+   last: XPAY opened 29 Dec 14:00 liq $10,162 -> ROUND END +1.39$
+   last: FOLIO opened 29 Dec 14:16 liq $10,158 -> ROUND END +0.82$
+
+set E (E new coin $5k): SNIPE: coin launched seconds ago | liquidity in the curve >= $5,000 (same formula) | locked | TP +35% (the others +40%)
+   trades 64 | closed 64 (win 45 / loss 19) | win rate 70% | net +61.58$ (+6.16% of fund) | profit factor 2.86
+   closed by ROUND END 2, SL 19, TIME 10, TP 33
+   launches seen 23594 | with liquidity >= $1k: 996 | >= $5k: 64 | >= $10k: 15 | highest at launch $10,255 | entered 64 (entry slippage 5%)
+   last: XPAY opened 29 Dec 13:15 liq $10,190 -> SL -1.75$
+   last: XPAY opened 29 Dec 14:00 liq $10,162 -> ROUND END +1.39$
+   last: FOLIO opened 29 Dec 14:16 liq $10,158 -> ROUND END +0.82$
+
+set F (F new coin $1k): SNIPE: coin launched seconds ago | liquidity in the curve >= $1,000 (same formula) | locked
+   trades 996 | closed 996 (win 253 / loss 743) | win rate 25% | net -598.29$ (-59.83% of fund) | profit factor 0.53
+   closed by ROUND END 2, SL 727, TIME 27, TP 240
+   launches seen 23594 | with liquidity >= $1k: 996 | >= $5k: 64 | >= $10k: 15 | highest at launch $10,255 | entered 996 (entry slippage 5%)
+   last: ? opened 29 Dec 14:31 liq $1,178 -> SL -1.75$
+   last: XPAY opened 29 Dec 14:00 liq $10,162 -> ROUND END +1.39$
+   last: FOLIO opened 29 Dec 14:16 liq $10,158 -> ROUND END +0.82$
+
+set G (G every new coin): SNIPE: EVERY newly launched coin, no liquidity filter | max 100 open at once ($1000 fund / $10) | no Telegram alert per trade (too many)
+   trades 1559 | closed 1559 (win 357 / loss 1202) | win rate 23% | net -963.09$ (-96.31% of fund) | profit factor 0.46
+   closed by ROUND END 3, SL 805, TIME 428, TP 323
+   launches seen 23594 | with liquidity >= $1k: 996 | >= $5k: 64 | >= $10k: 15 | highest at launch $10,255 | entered 1559 (entry slippage 5%)
+   last: cubano opened 29 Dec 13:39 liq $0 -> ROUND END -0.81$
+   last: DOVEZR opened 29 Dec 14:13 liq $6 -> ROUND END +0.80$
+   last: DWH opened 29 Dec 14:21 liq $50 -> ROUND END -1.09$
+
+set I (I mcap $50k): MARKET CAP: coin whose market cap has just crossed $50,000 (bought while it is between $50k and $75k; price seen by our poll, so up to 2-5 min late) | entry slippage 5%, SL -10%, TP +35%, exit after 60 min like E
+   trades 3 | closed 3 (win 1 / loss 2) | win rate 33% | net -0.14$ (-0.01% of fund) | profit factor 0.95
+   closed by SL 1, TIME 1, TP 1
+   funnel: coins checked 24 | entered 3 | the rest were last stopped by: price too old 20, already above the band 1
+   last: MI opened 29 Dec 12:31 @ 1002 SOL -> TIME -0.84$
+   last: WUF opened 29 Dec 13:55 @ 1021 SOL -> TP +2.44$
+   last: BONNIE opened 29 Dec 14:16 @ 998 SOL -> SL -1.75$
+
+Assumptions: fee 1.25% + slippage 1.0% every fill; SL/TP assumed filled at the level (real coins can gap past it); prices are polled every ~20-40 s, so a quick spike can be missed; a few trades prove nothing. Fake money.
+A pump.fun coin can lose most of its value in one minute (rug pull) - paper results look better than real ones.
