@@ -55,6 +55,11 @@ RULES = {
     # market-cap set: buys a coin that has just crossed $50,000 market cap (same entry slippage, SL and exit as E)
     "I": {"name": "I mcap $50k", "mcapcross": (50_000.0, 75_000.0), "tp": 35.0},
 }
+# pool-liquidity sets: buy the first time the PumpSwap pool of a tracked coin reaches this liquidity. (At launch no coin can have more than
+# ~85 SOL x 2 = ~$10k, because the curve is full there, so these levels only exist after graduation.)
+LIQ_LEVELS = (15_000, 20_000, 25_000, 30_000, 35_000, 40_000, 45_000, 50_000)
+for _x in LIQ_LEVELS:
+    RULES[f"L{_x // 1000}"] = {"name": f"LIQ {_x // 1000}K", "label": f"LIQ {_x // 1000}K", "liqcross": _x, "tp": 48.0, "no_time": True, "real_sl": True}
 RULE_TEXT = {
     "A": "age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=118 SOL | buys >=55% | holders >=150",
     "B": "age 30-60 min | mcap 118-353 SOL | curve 40-85% | 1-h volume >=176 SOL | buys >=60% | holders >=250",
@@ -68,6 +73,8 @@ RULE_TEXT = {
     "C": "graduated to PumpSwap | age 1-3 h | mcap 470-1765 SOL | 1-h volume >=590 SOL | buys >=55% | holders >=500",
 }
 SNIPE_SLIP_PCT = 5.0              # entry slippage of the snipe sets (a real buy a few seconds after launch fills worse)
+for _x in LIQ_LEVELS:
+    RULE_TEXT[f"L{_x // 1000}"] = f"graduated coin (launched < ~3 h ago) whose pool liquidity reaches ${_x:,} | bought at market price | TP +48% | SL -10% filled at the price really seen | no time exit"
 COMMON_TEXT = ("A/B/C/H: price not below its level 15 min ago and within 30% of its 30-min peak (from our own price polls); NOT used (no free data): "
                "dev share, top-10 share, bundle/sniper share (H alone uses a top-3 wallet share); "
                f"${SIZE:g} per trade from a ${CAPITAL:g} fund; SL -{SL_PCT:g}% / TP +{TP_PCT:g}% / time exit {HOLD_MIN} min; "
@@ -104,6 +111,8 @@ class Book:
         self.top3: Optional[float] = None      # % of supply held by the 3 biggest wallets (curve / pool accounts excluded)
         self.top3_ms = 0
         self.top3_try_ms = 0
+        self.liq_max = 0.0            # highest pool liquidity (USD) seen so far, for the LIQ sets
+        self.lq_ms = 0
         self.miss = 0                 # polls where DexScreener did not know the coin yet
 
     def update(self, pair: dict, sol_usd: float, now: int) -> None:
@@ -144,6 +153,8 @@ class Book:
     def from_dict(cls, d: dict) -> "Book":
         b = cls(d["mint"], d["name"], d["symbol"], d["creator"], d["created_ms"])
         b.__dict__.update(d)
+        if "liq_max" not in d and b.grad:
+            b.liq_max = 1e18          # saved before the LIQ sets existed: we do not know when it crossed, so never treat it as new
         b.hist = [tuple(x) for x in d.get("hist", [])]
         return b
 
@@ -277,7 +288,7 @@ def scan(st: dict, books: dict, now: int, holders_fn: Optional[Callable[[Book], 
     """Check every coin that is in an age window against every rule set; open a paper trade when all rules pass."""
     ev = []
     for key, rule in RULES.items():
-        if rule.get("snipe") or rule.get("mcapcross"):
+        if rule.get("snipe") or rule.get("mcapcross") or rule.get("liqcross"):
             continue
         s = st["sets"][key]
         for b in list(books.values()):
@@ -383,6 +394,34 @@ def scan_cross(st: dict, books: dict, now: int) -> list[str]:
     return ev
 
 
+def on_liquidity(st: dict, book: Book, pair: dict, now: int) -> list[str]:
+    """Rule LIQ: every set buys a coin once, the first time its PumpSwap pool is seen at or above the set's liquidity level."""
+    liq, px = float((pair.get("liquidity") or {}).get("usd") or 0.0), float(pair.get("priceUsd") or 0.0)
+    if pair.get("dexId") != "pumpswap" or liq <= 0 or px <= 0:
+        return []
+    before, book.liq_max, book.lq_ms = book.liq_max, max(book.liq_max, liq), now
+    ev = []
+    for key, rule in RULES.items():
+        lvl = rule.get("liqcross")
+        if not lvl or not before < lvl <= liq:
+            continue
+        s = st["sets"][key]
+        if book.mint in s["entered"]:
+            continue
+        s["crossed"] = s.get("crossed", 0) + 1
+        if _free(s) < SIZE:
+            continue
+        tr = {"id": st["next_id"], "set": key, "mint": book.mint, "name": book.name, "symbol": book.symbol, "ref": px,
+              "entry": px * (1 + SLIP_PCT / 100), "sl": px * (1 - SL_PCT / 100), "tp": px * (1 + rule["tp"] / 100), "first_px": px,
+              "opened_ms": now, "age_min": round((now - book.created_ms) / MIN), "liq_usd": round(liq), "last_px": px}
+        st["next_id"] += 1
+        s["open"].append(tr)
+        s["entered"].append(book.mint)
+        ev.append(f"BUY  {_label(key)} {book.symbol} ({book.name[:18]}) pool liquidity ${liq:,.0f} | age {tr['age_min']} min | "
+                  f"SL {tr['sl']:.3g} / TP {tr['tp']:.3g} USD | {book.mint}")
+    return ev
+
+
 def carry_over(old: dict, new: dict) -> None:
     """Sets without a time exit keep their open trades when a new round starts."""
     for key, rule in RULES.items():
@@ -438,6 +477,12 @@ def report(st: dict, books: dict, now: int, sol_usd: Optional[float] = None, fin
             out.append(f"   open {len(op)}: unrealised {unreal:+.2f}$ (paper only)")
         if by:
             out.append("   closed by " + ", ".join(f"{k} {v}" for k, v in sorted(by.items())))
+        if rule.get("liqcross"):
+            out.append(f"   coins that reached this liquidity {s.get('crossed', 0)}")
+            for t in (op + cl)[-3:]:
+                out.append(f"   last: {t['symbol']} opened {_t(t['opened_ms'])} liq ${t.get('liq_usd', 0):,}" +
+                           (f" -> {t['reason']} {t['pnl']:+.2f}$" if "pnl" in t else " (open)"))
+            continue
         if rule.get("real_sl"):
             alt = 0.0
             for t in cl:

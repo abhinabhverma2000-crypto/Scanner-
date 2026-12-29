@@ -269,6 +269,14 @@ async def run(args) -> int:
                     elif b.grad:
                         b.dead = False
                     outbox.extend(PP.on_price(st, m, b.px, now))
+                    outbox.extend(PP.on_liquidity(st, b, pair, now))
+        # LIQ sets: look at every graduated coin about once a minute (only its liquidity, so the other tests see the same prices as before)
+        extra = [b.mint for b in list(books.values()) if b.grad and now - b.lq_ms >= 55_000 and (now - b.created_ms) / PP.MIN <= 190][:150]
+        if extra:
+            for m, pair in (ds_fetch(extra) or {}).items():
+                b = books.get(m)
+                if b is not None:
+                    outbox.extend(PP.on_liquidity(st, b, pair, now))
         outbox.extend(PP.expire(st, books, now))
         outbox.extend(PP.scan(st, books, now, gt_holders, counted_top3))
 
