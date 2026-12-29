@@ -40,29 +40,28 @@ def load_state(path: Path) -> dict:
     return PP.new_state(now_ms())
 
 
-def load_books(path: Path) -> dict:
-    books = {}
-    if not path.exists() and BOOKS_GZ.exists():
-        import gzip
-        try:
-            for d in json.loads(gzip.decompress(BOOKS_GZ.read_bytes())):
-                b = PP.Book.from_dict(d)
-                books[b.mint] = b
-            print(f"[pump] restored {len(books)} coins from {BOOKS_GZ}")
-        except Exception as e:
-            print(f"[pump] could not read {BOOKS_GZ}: {e}", file=sys.stderr)
-        return books
-    if path.exists():
-        try:
-            for d in json.loads(path.read_text()):
-                b = PP.Book.from_dict(d)
-                books[b.mint] = b
-        except Exception as e:
-            print(f"[pump] could not read {path}: {e}", file=sys.stderr)
-    return books
-
-
 BOOKS_GZ = Path("pump_status/books.json.gz")      # committed copy of the coins that matter, so a restart does not forget them
+
+
+def load_books(path: Path) -> dict:
+    """Coins from the workflow cache AND from the committed copy; for a coin in both, the fresher one wins.
+    (A cancelled run does not save the cache, so the cache alone can be hours old.)"""
+    import gzip
+    books: dict = {}
+    for src in (path, BOOKS_GZ):
+        if not src.exists():
+            continue
+        try:
+            raw = gzip.decompress(src.read_bytes()).decode() if src.suffix == ".gz" else src.read_text()
+            rows = json.loads(raw)
+            for d in rows:
+                b = PP.Book.from_dict(d)
+                if b.mint not in books or b.polled_ms > books[b.mint].polled_ms:
+                    books[b.mint] = b
+            print(f"[pump] read {len(rows)} coins from {src}")
+        except Exception as e:
+            print(f"[pump] could not read {src}: {e}", file=sys.stderr)
+    return books
 
 
 def save(st: dict, books: dict, state_path: Path, tok_path: Path) -> None:
