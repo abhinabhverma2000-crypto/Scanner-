@@ -50,6 +50,8 @@ RULES = {
     "E": {"name": "E new coin $5k", "snipe": True, "liq_usd": 5_000, "tp": 35.0},   # E has its own +35% target (user decision)
     "F": {"name": "F new coin $1k", "snipe": True, "liq_usd": 1_000},
     "G": {"name": "G every new coin", "snipe": True, "liq_usd": 0, "quiet": True},
+    # market-cap set: buys a coin that has just crossed $50,000 market cap (same entry slippage, SL and exit as E)
+    "I": {"name": "I mcap $50k", "mcapcross": (50_000.0, 75_000.0), "tp": 35.0},
 }
 RULE_TEXT = {
     "A": "age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=118 SOL | buys >=55% | holders >=150",
@@ -58,6 +60,7 @@ RULE_TEXT = {
     "E": "SNIPE: coin launched seconds ago | liquidity in the curve >= $5,000 (same formula) | locked | TP +35% (the others +40%)",
     "F": "SNIPE: coin launched seconds ago | liquidity in the curve >= $1,000 (same formula) | locked",
     "H": "as A (age 30-60 min, mcap 88-353 SOL, curve 30-85%, 1-h volume >=118 SOL, buys >=55%, holders >=150) + the 3 biggest WALLETS (curve / pool excluded) hold <= 15% of supply; no top-10 rule",
+    "I": "MARKET CAP: coin whose market cap has just crossed $50,000 (bought while it is between $50k and $75k; price seen by our poll, so up to 2-5 min late) | entry slippage 5%, SL -10%, TP +35%, exit after 60 min like E",
     "G": "SNIPE: EVERY newly launched coin, no liquidity filter | max 100 open at once ($1000 fund / $10) | no Telegram alert per trade (too many)",
     "C": "graduated to PumpSwap | age 1-3 h | mcap 470-1765 SOL | 1-h volume >=590 SOL | buys >=55% | holders >=500",
 }
@@ -258,7 +261,7 @@ def scan(st: dict, books: dict, now: int, holders_fn: Optional[Callable[[Book], 
     """Check every coin that is in an age window against every rule set; open a paper trade when all rules pass."""
     ev = []
     for key, rule in RULES.items():
-        if rule.get("snipe"):
+        if rule.get("snipe") or rule.get("mcapcross"):
             continue
         s = st["sets"][key]
         for b in list(books.values()):
@@ -283,7 +286,7 @@ def scan(st: dict, books: dict, now: int, holders_fn: Optional[Callable[[Book], 
             s["entered"].append(b.mint)
             ev.append(f"BUY  {key} {b.symbol} ({b.name[:18]}) mcap {b.mcap:.0f} SOL | age {age:.0f} min | holders {b.holders} | "
                       f"1-h vol {b.vol_sol:.0f} SOL" + (f" | top-3 wallets {b.top3:.1f}%" if b.top3 is not None else "") + f" | buys {b.buy_share() * 100:.0f}% | SL {tr['sl']:.3g} / TP {tr['tp']:.3g} USD | {b.mint}")
-    return ev
+    return ev + scan_cross(st, books, now)
 
 
 def ensure_sets(st: dict) -> None:
@@ -326,6 +329,42 @@ def on_create(st: dict, book: Book, ev: dict, sol_usd: Optional[float], now: int
         ev_out.append(f"BUY  {key} {book.symbol} ({book.name[:18]}) NEW COIN liquidity ${liq:,.0f} | dev buy {ev.get('solAmount', 0)} SOL | "
                       f"mcap {book.mcap:.0f} SOL | SL {tr['sl']:.3g} / TP {tr['tp']:.3g} USD | {book.mint}")
     return ev_out
+
+
+def scan_cross(st: dict, books: dict, now: int) -> list[str]:
+    """Rule I: buy a coin whose market cap (USD) has just crossed the lower limit of its band."""
+    ev = []
+    for key, rule in RULES.items():
+        if not rule.get("mcapcross"):
+            continue
+        lo, hi = rule["mcapcross"]
+        s = st["sets"][key]
+        for b in list(books.values()):
+            if b.mint in s["entered"] or b.polled_ms == 0 or not b.px or b.dead:
+                continue
+            mc = b.px * SUPPLY
+            if mc < lo:
+                continue
+            if now - b.polled_ms > 3 * MIN:
+                s["last"][b.mint] = "price too old"
+                continue
+            if mc > hi:
+                s["last"][b.mint] = "already above the band"
+                continue
+            if _free(s) < SIZE:
+                s["last"][b.mint] = "no free fund"
+                continue
+            age = (now - b.created_ms) / MIN
+            tr = {"id": st["next_id"], "set": key, "mint": b.mint, "name": b.name, "symbol": b.symbol, "ref": b.px,
+                  "entry": b.px * (1 + SNIPE_SLIP_PCT / 100), "sl": b.px * (1 - SL_PCT / 100), "tp": b.px * (1 + rule.get("tp", TP_PCT) / 100),
+                  "opened_ms": now, "age_min": round(age), "mcap_sol": round(b.mcap, 1), "mcap_usd": round(mc), "last_px": b.px}
+            st["next_id"] += 1
+            s["open"].append(tr)
+            s["entered"].append(b.mint)
+            s["last"][b.mint] = "PASSED"
+            ev.append(f"BUY  {key} {b.symbol} ({b.name[:18]}) MCAP ${mc:,.0f} | age {age:.0f} min | "
+                      f"SL {tr['sl']:.3g} / TP {tr['tp']:.3g} USD | {b.mint}")
+    return ev
 
 
 def finalize(st: dict, books: dict, now: int) -> dict:
