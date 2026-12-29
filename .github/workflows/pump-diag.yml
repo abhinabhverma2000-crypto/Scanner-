@@ -11,7 +11,7 @@ permissions:
 jobs:
   diag:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,4 +19,4 @@ jobs:
           python-version: "3.12"
       - run: pip install requests websockets
       - run: |
-          case "${{ github.event.inputs.what }}" in http) python pump_diag.py;; active) python pump_ws_diag2.py;; three) python pump_diag3.py;; top3) python pump_top3_diag.py;; *) python pump_ws_diag.py;; esac
+          case "${{ github.event.inputs.what }}" in http) python pump_diag.py;; active) python pump_ws_diag2.py;; three) python pump_diag3.py;; top3) python pump_top3_diag.py;; postexit) python post_exit.py E;; postexitD) python post_exit.py D;; *) python pump_ws_diag.py;; esac
