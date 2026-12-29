@@ -2,7 +2,7 @@
 Window: 28 Dec 14:32 → 29 Dec 14:32 IST | fund $1000 per set, $10 per trade
 A/B/C/H: price not below its level 15 min ago and within 30% of its 30-min peak (from our own price polls); NOT used (no free data): dev share, top-10 share, bundle/sniper share (H alone uses a top-3 wallet share); $10 per trade from a $1000 fund; SL -10% / TP +40% / time exit 60 min; fee 1.25% + slippage 1.0% per side
 
-new coins seen 21023 | graduated 255 | coins in memory 272 (alive 272) | price polls 3276 (failed 0) | SOL $60
+new coins seen 21400 | graduated 261 | coins in memory 605 (alive 474) | price polls 3334 (failed 0) | SOL $60
 
 set A (A fast): age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=118 SOL | buys >=55% | holders >=150
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
@@ -25,7 +25,7 @@ set D (D new coin $10k): SNIPE: coin launched seconds ago | liquidity in the cur
    trades 11 | closed 8 (win 8 / loss 0) | win rate 100% | net +17.04$ (+1.70% of fund) | profit factor -
    open 3: unrealised +2.54$ (paper only)
    closed by TIME 5, TP 3
-   launches seen 21023 | with liquidity >= $1k: 890 | >= $5k: 60 | >= $10k: 11 | highest at launch $10,255 | entered 11 (entry slippage 5%)
+   launches seen 21400 | with liquidity >= $1k: 892 | >= $5k: 60 | >= $10k: 11 | highest at launch $10,255 | entered 11 (entry slippage 5%)
    last: VAR opened 29 Dec 06:56 liq $10,201 -> TIME +1.73$
    last: XPAY opened 29 Dec 08:08 liq $10,225 -> TIME +1.98$
    last: TENEO opened 29 Dec 08:35 liq $10,204 -> TIME +1.83$
@@ -34,28 +34,28 @@ set E (E new coin $5k): SNIPE: coin launched seconds ago | liquidity in the curv
    trades 60 | closed 57 (win 40 / loss 17) | win rate 70% | net +60.32$ (+6.03% of fund) | profit factor 3.03
    open 3: unrealised +2.54$ (paper only)
    closed by SL 17, TIME 7, TP 33
-   launches seen 21023 | with liquidity >= $1k: 890 | >= $5k: 60 | >= $10k: 11 | highest at launch $10,255 | entered 60 (entry slippage 5%)
+   launches seen 21400 | with liquidity >= $1k: 892 | >= $5k: 60 | >= $10k: 11 | highest at launch $10,255 | entered 60 (entry slippage 5%)
    last: AGI opened 29 Dec 08:42 liq $8,299 -> TP +2.44$
    last: XPAY opened 29 Dec 08:08 liq $10,225 -> TIME +1.98$
    last: TENEO opened 29 Dec 08:35 liq $10,204 -> TIME +1.83$
 
 set F (F new coin $1k): SNIPE: coin launched seconds ago | liquidity in the curve >= $1,000 (same formula) | locked
-   trades 890 | closed 886 (win 226 / loss 660) | win rate 26% | net -524.36$ (-52.44% of fund) | profit factor 0.54
-   open 4: unrealised +2.88$ (paper only)
-   closed by SL 646, TIME 22, TP 218
-   launches seen 21023 | with liquidity >= $1k: 890 | >= $5k: 60 | >= $10k: 11 | highest at launch $10,255 | entered 890 (entry slippage 5%)
-   last: INERTIA opened 29 Dec 11:20 liq $1,192 -> SL -1.75$
-   last: SatRobot opened 29 Dec 11:26 liq $2,383 -> SL -1.75$
-   last: BEE opened 29 Dec 11:28 liq $2,153 -> TP +2.91$
+   trades 892 | closed 889 (win 227 / loss 662) | win rate 26% | net -524.94$ (-52.49% of fund) | profit factor 0.54
+   open 3: unrealised +2.54$ (paper only)
+   closed by SL 648, TIME 22, TP 219
+   launches seen 21400 | with liquidity >= $1k: 892 | >= $5k: 60 | >= $10k: 11 | highest at launch $10,255 | entered 892 (entry slippage 5%)
+   last: BEE opened 29 Dec 11:45 liq $2,157 -> TP +2.91$
+   last: ? opened 29 Dec 12:01 liq $1,184 -> SL -1.75$
+   last: ? opened 29 Dec 12:02 liq $1,184 -> SL -1.75$
 
 set G (G every new coin): SNIPE: EVERY newly launched coin, no liquidity filter | max 100 open at once ($1000 fund / $10) | no Telegram alert per trade (too many)
-   trades 1520 | closed 1516 (win 345 / loss 1171) | win rate 23% | net -951.63$ (-95.16% of fund) | profit factor 0.46
-   open 4: unrealised -3.45$ (paper only)
-   closed by SL 786, TIME 418, TP 312
-   launches seen 21023 | with liquidity >= $1k: 890 | >= $5k: 60 | >= $10k: 11 | highest at launch $10,255 | entered 1520 (entry slippage 5%)
-   last: CCHTHL opened 29 Dec 11:32 liq $7 -> TP +2.91$
-   last: COW opened 29 Dec 11:33 liq $7 -> TP +2.91$
-   last: MONEYYTRON opened 29 Dec 11:35 liq $7 -> SL -1.75$
+   trades 1529 | closed 1524 (win 348 / loss 1176) | win rate 23% | net -949.01$ (-94.90% of fund) | profit factor 0.46
+   open 5: unrealised -3.80$ (paper only)
+   closed by SL 788, TIME 421, TP 315
+   launches seen 21400 | with liquidity >= $1k: 892 | >= $5k: 60 | >= $10k: 11 | highest at launch $10,255 | entered 1529 (entry slippage 5%)
+   last: MOUSE opened 29 Dec 11:06 liq $36 -> TIME -1.00$
+   last: ZIMMO opened 29 Dec 12:05 liq $6 -> SL -1.75$
+   last: blzr opened 29 Dec 12:05 liq $6 -> TP +2.91$
 
 set I (I mcap $50k): MARKET CAP: coin whose market cap has just crossed $50,000 (bought while it is between $50k and $75k; price seen by our poll, so up to 2-5 min late) | entry slippage 5%, SL -10%, TP +35%, exit after 60 min like E
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
