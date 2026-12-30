@@ -20,3 +20,31 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q requests
       - run: python levels_diag.py
+  watch:
+    if: inputs.what == 'watch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    outputs:
+      done: ${{ steps.w.outputs.done }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: pip install -q requests
+      - id: w
+        run: python levels_watch.py --hours 5.5
+        env:
+          WATCH_COMMIT: "1"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  next:
+    needs: watch
+    if: always() && inputs.what == 'watch' && needs.watch.result != 'cancelled' && needs.watch.outputs.done != 'yes'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sleep 10
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/levels-watch.yml/dispatches" -f ref=main -f 'inputs[what]=watch'
+        env:
+          GH_TOKEN: ${{ github.token }}
