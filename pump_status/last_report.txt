@@ -2,67 +2,65 @@
 Window: 30 Dec 14:33 → 31 Dec 14:33 IST | fund $1000 per set, $10 per trade
 A/B/C/H: price not below its level 15 min ago and within 30% of its 30-min peak (from our own price polls); NOT used (no free data): dev share, top-10 share, bundle/sniper share (H alone uses a top-3 wallet share); $10 per trade from a $1000 fund; SL -10% / TP +40% / time exit 60 min; fee 1.25% + slippage 1.0% per side
 
-new coins seen 15098 | graduated 218 | coins in memory 2441 (alive 1023) | price polls 2146 (failed 0) | SOL $60
+new coins seen 15703 | graduated 222 | coins in memory 2385 (alive 985) | price polls 2198 (failed 0) | SOL $60
 
 set A (A fast): age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=118 SOL | buys >=55% | holders >=150
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
-   funnel: coins checked 2415 | entered 0 | the rest were last stopped by: curve progress 1817, 1-h volume 444, no fresh price 129, buy share 11, holders unknown (rate limit) 7, price vs 15 min ago 7
+   funnel: coins checked 2479 | entered 0 | the rest were last stopped by: curve progress 1870, 1-h volume 455, no fresh price 129, buy share 11, holders unknown (rate limit) 7, price vs 15 min ago 7
 
 set B (B strict): age 30-60 min | mcap 118-353 SOL | curve 40-85% | 1-h volume >=176 SOL | buys >=60% | holders >=250
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
-   funnel: coins checked 2415 | entered 0 | the rest were last stopped by: curve progress 2022, 1-h volume 249, no fresh price 129, buy share 15
+   funnel: coins checked 2479 | entered 0 | the rest were last stopped by: curve progress 2078, 1-h volume 257, no fresh price 129, buy share 15
 
 set H (H A + top-3): as A (age 30-60 min, mcap 88-353 SOL, curve 30-85%, 1-h volume >=118 SOL, buys >=55%, holders >=150) + the 3 biggest WALLETS (curve / pool excluded) hold <= 15% of supply; no top-10 rule
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
    top-3 lookups via public Solana RPC: ok 0 / failed 0
-   funnel: coins checked 2415 | entered 0 | the rest were last stopped by: curve progress 1817, 1-h volume 444, no fresh price 129, buy share 11, holders unknown (rate limit) 7, price vs 15 min ago 7
+   funnel: coins checked 2479 | entered 0 | the rest were last stopped by: curve progress 1870, 1-h volume 455, no fresh price 129, buy share 11, holders unknown (rate limit) 7, price vs 15 min ago 7
 
 set C (C graduated): graduated to PumpSwap | age 1-3 h | mcap 470-1765 SOL | 1-h volume >=590 SOL | buys >=55% | holders >=500
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
-   funnel: coins checked 229 | entered 0 | the rest were last stopped by: market cap 216, 1-h volume 8, no fresh price 2, buy share 2, holders unknown (rate limit) 1
+   funnel: coins checked 234 | entered 0 | the rest were last stopped by: market cap 220, 1-h volume 8, no fresh price 3, buy share 2, holders unknown (rate limit) 1
 
 set D (D new coin $10k): SNIPE: coin launched seconds ago | liquidity in the curve >= $10,000 (= 2 x real SOL in the curve x SOL price) | locked (pump.fun curve cannot be withdrawn by the dev)
-   trades 8 | closed 7 (win 5 / loss 2) | win rate 71% | net +4.71$ (+0.47% of fund) | profit factor 2.35
-   open 1: unrealised -0.81$ (paper only)
-   closed by SL 2, TIME 4, TP 1
-   launches seen 15098 | with liquidity >= $1k: 618 | >= $5k: 47 | >= $10k: 8 | highest at launch $10,297 | entered 8 (entry slippage 5%)
-   last: VAR opened 30 Dec 17:39 liq $10,262 -> TIME +0.99$
+   trades 8 | closed 8 (win 5 / loss 3) | win rate 62% | net +3.89$ (+0.39% of fund) | profit factor 1.90
+   closed by SL 2, TIME 5, TP 1
+   launches seen 15703 | with liquidity >= $1k: 625 | >= $5k: 47 | >= $10k: 8 | highest at launch $10,297 | entered 8 (entry slippage 5%)
    last: XPAY opened 30 Dec 18:24 liq $10,262 -> TIME +1.63$
    last: TENEO opened 30 Dec 18:25 liq $10,262 -> TIME +0.92$
+   last: XMAS opened 31 Dec 03:53 liq $10,220 -> TIME -0.81$
 
 set E (E new coin $5k): SNIPE: coin launched seconds ago | liquidity in the curve >= $5,000 (same formula) | locked | TP +35% (the others +40%)
-   trades 47 | closed 46 (win 32 / loss 14) | win rate 70% | net +49.30$ (+4.93% of fund) | profit factor 3.02
-   open 1: unrealised -0.81$ (paper only)
-   closed by SL 14, TIME 4, TP 28
-   launches seen 15098 | with liquidity >= $1k: 618 | >= $5k: 47 | >= $10k: 8 | highest at launch $10,297 | entered 47 (entry slippage 5%)
-   last: 🔥 opened 31 Dec 03:10 liq $8,202 -> TP +2.44$
+   trades 47 | closed 47 (win 32 / loss 15) | win rate 68% | net +48.48$ (+4.85% of fund) | profit factor 2.92
+   closed by SL 14, TIME 5, TP 28
+   launches seen 15703 | with liquidity >= $1k: 625 | >= $5k: 47 | >= $10k: 8 | highest at launch $10,297 | entered 47 (entry slippage 5%)
    last: XPKT opened 31 Dec 03:33 liq $5,666 -> TP +2.44$
    last: GOO opened 31 Dec 04:14 liq $8,304 -> TP +2.44$
+   last: XMAS opened 31 Dec 03:53 liq $10,220 -> TIME -0.81$
 
 set F (F new coin $1k): SNIPE: coin launched seconds ago | liquidity in the curve >= $1,000 (same formula) | locked
-   trades 618 | closed 616 (win 160 / loss 456) | win rate 26% | net -335.70$ (-33.57% of fund) | profit factor 0.58
-   open 2: unrealised -1.42$ (paper only)
-   closed by SL 448, TIME 13, TP 155
-   launches seen 15098 | with liquidity >= $1k: 618 | >= $5k: 47 | >= $10k: 8 | highest at launch $10,297 | entered 618 (entry slippage 5%)
-   last: LOOKSMAX opened 31 Dec 04:47 liq $1,869 -> SL -1.75$
-   last: LOOKSMAX opened 31 Dec 04:48 liq $1,869 -> SL -1.75$
-   last: LOOKSMAX opened 31 Dec 04:48 liq $1,869 -> SL -1.75$
+   trades 625 | closed 624 (win 161 / loss 463) | win rate 26% | net -344.08$ (-34.41% of fund) | profit factor 0.57
+   open 1: unrealised -0.81$ (paper only)
+   closed by SL 454, TIME 14, TP 156
+   launches seen 15703 | with liquidity >= $1k: 625 | >= $5k: 47 | >= $10k: 8 | highest at launch $10,297 | entered 625 (entry slippage 5%)
+   last: 😃 opened 31 Dec 05:06 liq $1,680 -> SL -1.75$
+   last: RAT opened 31 Dec 05:02 liq $1,906 -> SL -1.75$
+   last: RAT opened 31 Dec 05:09 liq $1,906 -> SL -1.75$
 
 set G (G every new coin): SNIPE: EVERY newly launched coin, no liquidity filter | max 100 open at once ($1000 fund / $10) | no Telegram alert per trade (too many)
-   trades 2165 | closed 2151 (win 549 / loss 1602) | win rate 26% | net -852.69$ (-85.27% of fund) | profit factor 0.64
-   open 14: unrealised -7.31$ (paper only)
-   closed by SL 1100, TIME 542, TP 509
-   launches seen 15098 | with liquidity >= $1k: 618 | >= $5k: 47 | >= $10k: 8 | highest at launch $10,297 | entered 2165 (entry slippage 5%)
-   last: SAUSAGE opened 31 Dec 04:43 liq $71 -> TP +2.91$
-   last: GIZMO opened 31 Dec 04:43 liq $7 -> SL -1.75$
-   last: PUMPBALL opened 31 Dec 03:48 liq $0 -> TIME -0.81$
+   trades 2177 | closed 2164 (win 551 / loss 1613) | win rate 25% | net -863.02$ (-86.30% of fund) | profit factor 0.64
+   open 13: unrealised -4.90$ (paper only)
+   closed by SL 1106, TIME 547, TP 511
+   launches seen 15703 | with liquidity >= $1k: 625 | >= $5k: 47 | >= $10k: 8 | highest at launch $10,297 | entered 2177 (entry slippage 5%)
+   last: DOOYET opened 31 Dec 05:06 liq $36 -> SL -1.75$
+   last: ROCKETIUM opened 31 Dec 05:07 liq $7 -> SL -1.75$
+   last: 😿😿😿 opened 31 Dec 04:11 liq $0 -> TIME -0.85$
 
 set J (50% BOOKING): coin launched seconds ago | liquidity in the curve >= $10,000 like D | TP +50% | SL -10% trigger, filled at the price really seen (a rug costs ~90%) | NO time exit, open trades continue in the next round | coins whose first market price is already above the target are cancelled (nobody could buy them)
    trades 8 | closed 7 (win 5 / loss 2) | win rate 71% | net -0.16$ (-0.02% of fund) | profit factor 0.99
    open 1: unrealised -0.81$ (paper only)
    closed by SL 2, TP 5
    same trades bought at the first market price seen instead of launch price +5%: net -4.89$ | cancelled (could not be bought) 1
-   launches seen 15098 | with liquidity >= $1k: 618 | >= $5k: 47 | >= $10k: 8 | highest at launch $10,297 | entered 9 (entry slippage 5%)
+   launches seen 15703 | with liquidity >= $1k: 625 | >= $5k: 47 | >= $10k: 8 | highest at launch $10,297 | entered 9 (entry slippage 5%)
    last: XPAY opened 30 Dec 18:24 liq $10,262 -> TP +3.84$
    last: VAR opened 30 Dec 17:39 liq $10,262 -> TP +3.84$
    last: TENEO opened 30 Dec 18:25 liq $10,262 -> TP +3.84$
@@ -70,41 +68,41 @@ set J (50% BOOKING): coin launched seconds ago | liquidity in the curve >= $10,0
 set I (I mcap $50k): MARKET CAP: coin whose market cap has just crossed $50,000 (bought while it is between $50k and $75k; price seen by our poll, so up to 2-5 min late) | entry slippage 5%, SL -10%, TP +35%, exit after 60 min like E
    trades 49 | closed 49 (win 18 / loss 31) | win rate 37% | net -6.37$ (-0.64% of fund) | profit factor 0.87
    closed by SL 27, TIME 4, TP 18
-   funnel: coins checked 78 | entered 49 | the rest were last stopped by: price too old 22, already above the band 7
+   funnel: coins checked 79 | entered 49 | the rest were last stopped by: price too old 21, already above the band 9
    last: GOO opened 31 Dec 04:33 @ 846 SOL -> SL -1.75$
    last: CRYPTOK opened 31 Dec 04:45 @ 1066 SOL -> TP +2.44$
    last: 柴犬 opened 31 Dec 04:44 @ 898 SOL -> TP +2.44$
 
 set L15 (LIQ 15K): graduated coin (launched < ~3 h ago) whose pool liquidity reaches $15,000 | bought at market price | TP +48% | SL -10% filled at the price really seen | no time exit
-   trades 43 | closed 38 (win 5 / loss 33) | win rate 13% | net -109.08$ (-10.91% of fund) | profit factor 0.16
-   open 5: unrealised +2.90$ (paper only)
-   closed by SL 33, TP 5
-   coins that reached this liquidity 41
-   last: CLEO opened 31 Dec 04:06 liq $15,194 -> SL -9.93$
+   trades 44 | closed 39 (win 5 / loss 34) | win rate 13% | net -111.20$ (-11.12% of fund) | profit factor 0.16
+   open 5: unrealised +2.93$ (paper only)
+   closed by SL 34, TP 5
+   coins that reached this liquidity 42
    last: 柴犬 opened 31 Dec 04:45 liq $15,469 -> SL -1.91$
    last: CRYPTOK opened 31 Dec 04:45 liq $16,169 -> TP +4.20$
+   last: GOO opened 31 Dec 04:54 liq $16,030 -> SL -2.12$
 
 set L20 (LIQ 20K): graduated coin (launched < ~3 h ago) whose pool liquidity reaches $20,000 | bought at market price | TP +48% | SL -10% filled at the price really seen | no time exit
-   trades 20 | closed 14 (win 5 / loss 9) | win rate 36% | net -12.71$ (-1.27% of fund) | profit factor 0.62
-   open 6: unrealised +3.82$ (paper only)
-   closed by SL 9, TP 5
+   trades 20 | closed 15 (win 5 / loss 10) | win rate 33% | net -14.22$ (-1.42% of fund) | profit factor 0.60
+   open 5: unrealised +2.93$ (paper only)
+   closed by SL 10, TP 5
    coins that reached this liquidity 18
-   last: ASI opened 31 Dec 02:52 liq $22,841 -> SL -2.13$
    last: HANDS opened 31 Dec 02:49 liq $20,078 -> TP +4.20$
    last: CRYPTOK opened 31 Dec 04:47 liq $20,036 -> TP +4.20$
+   last: 柴犬 opened 31 Dec 04:51 liq $22,554 -> SL -1.51$
 
 set L25 (LIQ 25K): graduated coin (launched < ~3 h ago) whose pool liquidity reaches $25,000 | bought at market price | TP +48% | SL -10% filled at the price really seen | no time exit
-   trades 12 | closed 6 (win 0 / loss 6) | win rate 0% | net -14.16$ (-1.42% of fund) | profit factor 0.00
-   open 6: unrealised +1.60$ (paper only)
-   closed by SL 6
-   coins that reached this liquidity 10
-   last: P27 opened 30 Dec 12:49 liq $1,055,480 -> SL -2.52$
-   last: HANDS opened 30 Dec 22:14 liq $25,462 -> SL -2.93$
+   trades 13 | closed 8 (win 0 / loss 8) | win rate 0% | net -19.15$ (-1.92% of fund) | profit factor 0.00
+   open 5: unrealised +2.93$ (paper only)
+   closed by SL 8
+   coins that reached this liquidity 11
    last: ASI opened 31 Dec 02:54 liq $26,132 -> SL -3.93$
+   last: CRYPTOK opened 31 Dec 04:50 liq $25,077 -> SL -1.89$
+   last: 柴犬 opened 31 Dec 04:54 liq $25,099 -> SL -3.10$
 
 set L30 (LIQ 30K): graduated coin (launched < ~3 h ago) whose pool liquidity reaches $30,000 | bought at market price | TP +48% | SL -10% filled at the price really seen | no time exit
    trades 9 | closed 4 (win 0 / loss 4) | win rate 0% | net -7.36$ (-0.74% of fund) | profit factor 0.00
-   open 5: unrealised +2.90$ (paper only)
+   open 5: unrealised +2.93$ (paper only)
    closed by SL 4
    coins that reached this liquidity 7
    last: P27 opened 30 Dec 12:49 liq $1,055,480 -> SL -2.52$
@@ -113,7 +111,7 @@ set L30 (LIQ 30K): graduated coin (launched < ~3 h ago) whose pool liquidity rea
 
 set L35 (LIQ 35K): graduated coin (launched < ~3 h ago) whose pool liquidity reaches $35,000 | bought at market price | TP +48% | SL -10% filled at the price really seen | no time exit
    trades 8 | closed 3 (win 1 / loss 2) | win rate 33% | net +0.11$ (+0.01% of fund) | profit factor 1.03
-   open 5: unrealised +2.90$ (paper only)
+   open 5: unrealised +2.93$ (paper only)
    closed by SL 2, TP 1
    coins that reached this liquidity 6
    last: P27 opened 30 Dec 12:49 liq $1,055,480 -> SL -2.52$
@@ -122,7 +120,7 @@ set L35 (LIQ 35K): graduated coin (launched < ~3 h ago) whose pool liquidity rea
 
 set L40 (LIQ 40K): graduated coin (launched < ~3 h ago) whose pool liquidity reaches $40,000 | bought at market price | TP +48% | SL -10% filled at the price really seen | no time exit
    trades 7 | closed 2 (win 0 / loss 2) | win rate 0% | net -3.99$ (-0.40% of fund) | profit factor 0.00
-   open 5: unrealised +2.90$ (paper only)
+   open 5: unrealised +2.93$ (paper only)
    closed by SL 2
    coins that reached this liquidity 5
    last: P27 opened 30 Dec 23:50 liq $460,487 (open)
@@ -131,7 +129,7 @@ set L40 (LIQ 40K): graduated coin (launched < ~3 h ago) whose pool liquidity rea
 
 set L45 (LIQ 45K): graduated coin (launched < ~3 h ago) whose pool liquidity reaches $45,000 | bought at market price | TP +48% | SL -10% filled at the price really seen | no time exit
    trades 6 | closed 1 (win 0 / loss 1) | win rate 0% | net -2.52$ (-0.25% of fund) | profit factor 0.00
-   open 5: unrealised +2.90$ (paper only)
+   open 5: unrealised +2.93$ (paper only)
    closed by SL 1
    coins that reached this liquidity 4
    last: NBC opened 30 Dec 23:36 liq $385,795 (open)
@@ -140,7 +138,7 @@ set L45 (LIQ 45K): graduated coin (launched < ~3 h ago) whose pool liquidity rea
 
 set L50 (LIQ 50K): graduated coin (launched < ~3 h ago) whose pool liquidity reaches $50,000 | bought at market price | TP +48% | SL -10% filled at the price really seen | no time exit
    trades 5 | closed 1 (win 0 / loss 1) | win rate 0% | net -2.52$ (-0.25% of fund) | profit factor 0.00
-   open 4: unrealised +2.98$ (paper only)
+   open 4: unrealised +3.00$ (paper only)
    closed by SL 1
    coins that reached this liquidity 3
    last: NBC opened 30 Dec 23:36 liq $385,795 (open)
