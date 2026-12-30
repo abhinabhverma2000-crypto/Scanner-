@@ -1,0 +1,22 @@
+name: levels-watch
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "watch | diag"
+        default: watch
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: levels-${{ inputs.what }}
+  cancel-in-progress: false
+jobs:
+  diag:
+    if: inputs.what == 'diag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: python levels_diag.py
