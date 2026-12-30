@@ -1,0 +1,19 @@
+{
+ "basis": [
+  1.54
+ ],
+ "GOLD": {
+  "phase": "wait_break",
+  "since": 1798610400000,
+  "seen": 1798610985480,
+  "price": 3566.76
+ },
+ "USOIL": {
+  "phase": "wait_touch",
+  "since": 1798610400000,
+  "peak": 78.242,
+  "seen": 1798610985480,
+  "price": 78.1
+ },
+ "hello": true
+}
