@@ -22,4 +22,4 @@ jobs:
             paper.json
           key: scan-state-none
           restore-keys: scan-state-
-      - run: python peek_open.py bigtime paper.json
+      - run: python all_rounds.py paper.json
