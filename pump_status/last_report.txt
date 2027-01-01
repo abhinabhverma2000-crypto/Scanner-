@@ -2,12 +2,12 @@
 Window: 01 Jan 14:33 → 02 Jan 14:33 IST | fund $1000 per set, $10 per trade
 A/B/C/H: price not below its level 15 min ago and within 30% of its 30-min peak (from our own price polls); NOT used (no free data): dev share, top-10 share, bundle/sniper share (H alone uses a top-3 wallet share); $10 per trade from a $1000 fund; SL -10% / TP +40% / time exit 60 min; fee 1.25% + slippage 1.0% per side
 
-new coins seen 9435 | graduated 128 | coins in memory 1851 (alive 781) | price polls 1698 (failed 0) | SOL $61
+new coins seen 9813 | graduated 129 | coins in memory 1706 (alive 748) | price polls 1750 (failed 0) | SOL $61
 
 set A (A fast): age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=118 SOL | buys >=55% | holders >=150
    trades 8 | closed 8 (win 2 / loss 6) | win rate 25% | net -1.63$ (-0.16% of fund) | profit factor 0.81
    closed by SL 6, TP 2
-   funnel: coins checked 1744 | entered 8 | the rest were last stopped by: curve progress 1390, 1-h volume 236, no fresh price 101, buy share 5, holders 3, price vs 15 min ago 1
+   funnel: coins checked 1828 | entered 8 | the rest were last stopped by: curve progress 1453, 1-h volume 253, no fresh price 106, buy share 5, holders 3
    last: MITOSIS opened 01 Jan 21:25 @ 132 SOL -> SL -1.41$
    last: ale opened 01 Jan 22:22 @ 171 SOL -> SL -1.41$
    last: ORB opened 01 Jan 22:33 @ 98 SOL -> SL -1.41$
@@ -15,7 +15,7 @@ set A (A fast): age 30-60 min | mcap 88-353 SOL | curve 30-85% | 1-h volume >=11
 set B (B strict): age 30-60 min | mcap 118-353 SOL | curve 40-85% | 1-h volume >=176 SOL | buys >=60% | holders >=250
    trades 4 | closed 4 (win 0 / loss 4) | win rate 0% | net -5.65$ (-0.57% of fund) | profit factor 0.00
    closed by SL 4
-   funnel: coins checked 1744 | entered 4 | the rest were last stopped by: curve progress 1527, 1-h volume 107, no fresh price 101, buy share 5
+   funnel: coins checked 1828 | entered 4 | the rest were last stopped by: curve progress 1594, 1-h volume 119, no fresh price 106, buy share 5
    last: ANDY70B opened 01 Jan 17:48 @ 131 SOL -> SL -1.41$
    last: HIVE opened 01 Jan 20:50 @ 212 SOL -> SL -1.41$
    last: MITOSIS opened 01 Jan 21:25 @ 132 SOL -> SL -1.41$
@@ -23,19 +23,19 @@ set B (B strict): age 30-60 min | mcap 118-353 SOL | curve 40-85% | 1-h volume >
 set H (H A + top-3): as A (age 30-60 min, mcap 88-353 SOL, curve 30-85%, 1-h volume >=118 SOL, buys >=55%, holders >=150) + the 3 biggest WALLETS (curve / pool excluded) hold <= 15% of supply; no top-10 rule
    trades 0 | closed 0 (win 0 / loss 0) | win rate - | net +0.00$ (+0.00% of fund) | profit factor -
    top-3 lookups via public Solana RPC: ok 0 / failed 64
-   funnel: coins checked 1744 | entered 0 | the rest were last stopped by: curve progress 1391, 1-h volume 236, no fresh price 101, top3 unknown (rpc) 6, buy share 5, holders 3, price vs 15 min ago 2
+   funnel: coins checked 1828 | entered 0 | the rest were last stopped by: curve progress 1454, 1-h volume 253, no fresh price 106, top3 unknown (rpc) 6, buy share 5, holders 3, price vs 15 min ago 1
 
 set C (C graduated): graduated to PumpSwap | age 1-3 h | mcap 470-1765 SOL | 1-h volume >=590 SOL | buys >=55% | holders >=500
    trades 2 | closed 2 (win 0 / loss 2) | win rate 0% | net -2.83$ (-0.28% of fund) | profit factor 0.00
    closed by SL 2
-   funnel: coins checked 137 | entered 2 | the rest were last stopped by: market cap 127, 1-h volume 6, buy share 2
+   funnel: coins checked 144 | entered 2 | the rest were last stopped by: market cap 134, 1-h volume 6, buy share 2
    last: SF opened 01 Jan 20:58 @ 1385 SOL -> SL -1.41$
    last: NEMOTRON opened 02 Jan 01:23 @ 1709 SOL -> SL -1.41$
 
 set D (D new coin $10k): SNIPE: coin launched seconds ago | liquidity in the curve >= $10,000 (= 2 x real SOL in the curve x SOL price) | locked (pump.fun curve cannot be withdrawn by the dev)
    trades 3 | closed 3 (win 3 / loss 0) | win rate 100% | net +6.50$ (+0.65% of fund) | profit factor -
    closed by TIME 2, TP 1
-   launches seen 9435 | with liquidity >= $1k: 449 | >= $5k: 37 | >= $10k: 3 | highest at launch $10,329 | entered 3 (entry slippage 5%)
+   launches seen 9813 | with liquidity >= $1k: 458 | >= $5k: 37 | >= $10k: 3 | highest at launch $10,329 | entered 3 (entry slippage 5%)
    last: FOLIO opened 01 Jan 15:57 liq $10,323 -> TIME +1.76$
    last: VAR opened 01 Jan 17:51 liq $10,329 -> TP +2.91$
    last: XPAY opened 02 Jan 00:26 liq $10,317 -> TIME +1.83$
@@ -43,56 +43,55 @@ set D (D new coin $10k): SNIPE: coin launched seconds ago | liquidity in the cur
 set E (E new coin $5k): SNIPE: coin launched seconds ago | liquidity in the curve >= $5,000 (same formula) | locked | TP +35% (the others +40%)
    trades 37 | closed 37 (win 27 / loss 10) | win rate 73% | net +47.25$ (+4.72% of fund) | profit factor 3.71
    closed by SL 10, TIME 2, TP 25
-   launches seen 9435 | with liquidity >= $1k: 449 | >= $5k: 37 | >= $10k: 3 | highest at launch $10,329 | entered 37 (entry slippage 5%)
+   launches seen 9813 | with liquidity >= $1k: 458 | >= $5k: 37 | >= $10k: 3 | highest at launch $10,329 | entered 37 (entry slippage 5%)
    last: LM opened 01 Jan 23:51 liq $8,388 -> TP +2.44$
    last: NEMOTRON opened 02 Jan 00:23 liq $8,375 -> TP +2.44$
    last: XPAY opened 02 Jan 00:26 liq $10,317 -> TIME +1.83$
 
 set F (F new coin $1k): SNIPE: coin launched seconds ago | liquidity in the curve >= $1,000 (same formula) | locked
-   trades 449 | closed 448 (win 139 / loss 309) | win rate 31% | net -135.02$ (-13.50% of fund) | profit factor 0.75
-   open 1: unrealised +1.99$ (paper only)
-   closed by SL 307, TIME 4, TP 137
-   launches seen 9435 | with liquidity >= $1k: 449 | >= $5k: 37 | >= $10k: 3 | highest at launch $10,329 | entered 449 (entry slippage 5%)
-   last: sam opened 02 Jan 01:24 liq $2,367 -> SL -1.75$
-   last: Barron opened 02 Jan 00:26 liq $1,199 -> TIME -0.81$
-   last: sam opened 02 Jan 01:26 liq $2,346 -> SL -1.75$
+   trades 458 | closed 456 (win 142 / loss 314) | win rate 31% | net -135.02$ (-13.50% of fund) | profit factor 0.75
+   open 2: unrealised +1.80$ (paper only)
+   closed by SL 312, TIME 4, TP 140
+   launches seen 9813 | with liquidity >= $1k: 458 | >= $5k: 37 | >= $10k: 3 | highest at launch $10,329 | entered 458 (entry slippage 5%)
+   last: NEMOTRON opened 02 Jan 01:43 liq $1,921 -> SL -1.75$
+   last: NEMOTRON opened 02 Jan 01:42 liq $2,281 -> TP +2.91$
+   last: BULLISH opened 02 Jan 01:46 liq $2,077 -> TP +2.91$
 
 set G (G every new coin): SNIPE: EVERY newly launched coin, no liquidity filter | max 100 open at once ($1000 fund / $10) | no Telegram alert per trade (too many)
-   trades 2248 | closed 2216 (win 609 / loss 1607) | win rate 27% | net -672.77$ (-67.28% of fund) | profit factor 0.72
-   open 32: unrealised -23.25$ (paper only)
-   closed by SL 1018, TIME 637, TP 561
-   launches seen 9435 | with liquidity >= $1k: 449 | >= $5k: 37 | >= $10k: 3 | highest at launch $10,329 | entered 2248 (entry slippage 5%)
-   last: SEAGULL opened 02 Jan 01:25 liq $7 -> SL -1.75$
-   last: ? opened 02 Jan 00:26 liq $0 -> TIME -0.81$
-   last: Thlt opened 02 Jan 01:26 liq $6 -> SL -1.75$
+   trades 2271 | closed 2241 (win 613 / loss 1628) | win rate 27% | net -692.23$ (-69.22% of fund) | profit factor 0.71
+   open 30: unrealised -25.05$ (paper only)
+   closed by SL 1030, TIME 647, TP 564
+   launches seen 9813 | with liquidity >= $1k: 458 | >= $5k: 37 | >= $10k: 3 | highest at launch $10,329 | entered 2271 (entry slippage 5%)
+   last: HUXEKIGLE opened 02 Jan 01:45 liq $7 -> TP +2.91$
+   last: $baronru opened 02 Jan 01:45 liq $6 -> SL -1.75$
+   last: LARVAL opened 02 Jan 00:48 liq $60 -> TIME -1.13$
 
 set J (50% BOOKING): coin launched seconds ago | liquidity in the curve >= $10,000 like D | TP +50% | SL -10% trigger, filled at the price really seen (a rug costs ~90%) | NO time exit, open trades continue in the next round | coins whose first market price is already above the target are cancelled (nobody could buy them)
    trades 4 | closed 2 (win 2 / loss 0) | win rate 100% | net +7.68$ (+0.77% of fund) | profit factor -
-   open 2: unrealised +1.10$ (paper only)
+   open 2: unrealised +1.23$ (paper only)
    closed by TP 2
    same trades bought at the first market price seen instead of launch price +5%: net +5.69$ | cancelled (could not be bought) 1
-   launches seen 9435 | with liquidity >= $1k: 449 | >= $5k: 37 | >= $10k: 3 | highest at launch $10,329 | entered 5 (entry slippage 5%)
+   launches seen 9813 | with liquidity >= $1k: 458 | >= $5k: 37 | >= $10k: 3 | highest at launch $10,329 | entered 5 (entry slippage 5%)
    last: XPAY opened 02 Jan 00:26 liq $10,317 (open)
    last: XPAY opened 01 Jan 13:00 liq $10,224 -> TP +3.84$
    last: FOLIO opened 01 Jan 15:57 liq $10,323 -> TP +3.84$
 
 set I (I mcap $50k): MARKET CAP: coin whose market cap has just crossed $50,000 (bought while it is between $50k and $75k; price seen by our poll, so up to 2-5 min late) | entry slippage 5%, SL -10%, TP +35%, exit after 60 min like E
-   trades 32 | closed 31 (win 11 / loss 20) | win rate 35% | net -1.72$ (-0.17% of fund) | profit factor 0.94
-   open 1: unrealised +0.30$ (paper only)
-   closed by SL 15, TIME 5, TP 11
-   funnel: coins checked 57 | entered 32 | the rest were last stopped by: price too old 15, already above the band 10
-   last: SRO opened 02 Jan 01:12 @ 837 SOL -> SL -1.75$
+   trades 32 | closed 32 (win 12 / loss 20) | win rate 38% | net +0.73$ (+0.07% of fund) | profit factor 1.03
+   closed by SL 15, TIME 5, TP 12
+   funnel: coins checked 57 | entered 32 | the rest were last stopped by: price too old 16, already above the band 9
    last: GOD opened 02 Jan 01:20 @ 1127 SOL -> TP +2.44$
    last: X-0 opened 02 Jan 01:22 @ 1117 SOL -> SL -1.75$
+   last: DUCK opened 02 Jan 01:30 @ 948 SOL -> TP +2.44$
 
 set L15 (LIQ 15K): graduated coin (launched < ~3 h ago) whose pool liquidity reaches $15,000 | bought at market price | TP +48% | SL -10% filled at the price really seen | no time exit
-   trades 26 | closed 22 (win 4 / loss 18) | win rate 18% | net -51.64$ (-5.16% of fund) | profit factor 0.25
-   open 4: unrealised +1.04$ (paper only)
-   closed by SL 18, TP 4
+   trades 26 | closed 23 (win 4 / loss 19) | win rate 17% | net -54.04$ (-5.40% of fund) | profit factor 0.24
+   open 3: unrealised +1.56$ (paper only)
+   closed by SL 19, TP 4
    coins that reached this liquidity 22
-   last: 2027NYC opened 02 Jan 00:21 liq $15,110 -> SL -4.83$
    last: X-0 opened 02 Jan 01:22 liq $15,755 -> SL -8.86$
    last: GOD opened 02 Jan 01:19 liq $16,643 -> SL -2.02$
+   last: DUCK opened 02 Jan 01:30 liq $15,642 -> SL -2.40$
 
 set L20 (LIQ 20K): graduated coin (launched < ~3 h ago) whose pool liquidity reaches $20,000 | bought at market price | TP +48% | SL -10% filled at the price really seen | no time exit
    trades 14 | closed 12 (win 1 / loss 11) | win rate 8% | net -23.27$ (-2.33% of fund) | profit factor 0.15
@@ -104,10 +103,10 @@ set L20 (LIQ 20K): graduated coin (launched < ~3 h ago) whose pool liquidity rea
    last: NEMOTRON opened 02 Jan 01:20 liq $20,869 -> SL -1.56$
 
 set L25 (LIQ 25K): graduated coin (launched < ~3 h ago) whose pool liquidity reaches $25,000 | bought at market price | TP +48% | SL -10% filled at the price really seen | no time exit
-   trades 7 | closed 5 (win 2 / loss 3) | win rate 40% | net +3.72$ (+0.37% of fund) | profit factor 1.79
-   open 2: unrealised +0.83$ (paper only)
+   trades 8 | closed 5 (win 2 / loss 3) | win rate 40% | net +3.72$ (+0.37% of fund) | profit factor 1.79
+   open 3: unrealised -3.35$ (paper only)
    closed by SL 3, TP 2
-   coins that reached this liquidity 5
+   coins that reached this liquidity 6
    last: SX3 opened 01 Jan 23:33 liq $25,622 -> SL -1.49$
    last: LM opened 01 Jan 23:46 liq $25,304 -> TP +4.20$
    last: Quake opened 02 Jan 00:31 liq $25,233 -> SL -1.52$
