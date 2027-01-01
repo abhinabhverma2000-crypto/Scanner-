@@ -1,11 +1,11 @@
 WHAT-IF: t5_pro with the target at least 0.7% away (same entries, same stops), re-played on real 1-minute candles
-trades re-played: 416 | decided: 411 | still running: 5
-  hit the 0.7% target (TP): 83 | stopped out (SL): 328 | net-positive trades: 83
+trades re-played: 566 | decided: 553 | still running: 13
+  hit the 0.7% target (TP): 113 | stopped out (SL): 440 | net-positive trades: 113
   win rate of decided trades: 20%
-  net P&L of decided trades: -34.56$ | open trades marked to market: +0.11$
+  net P&L of decided trades: -39.70$ | open trades marked to market: +0.27$
 
-ACTUAL (the running test, same 397 closed trades): wins 88 | net -39.52$
-WHAT-IF on exactly those closed trades: TP 82 / SL 313 | net -32.86$
-  3m: decided 411 | TP 83 | net -34.56$
+ACTUAL (the running test, same 547 closed trades): wins 112 | net -48.43$
+WHAT-IF on exactly those closed trades: TP 113 / SL 426 | net -37.56$
+  3m: decided 553 | TP 113 | net -39.70$
 
 Caveat: with wider targets trades stay open longer, so in a live test the $1000 fund would fill up sooner and fewer trades would be taken - this is only a replay of the trades the running test took.

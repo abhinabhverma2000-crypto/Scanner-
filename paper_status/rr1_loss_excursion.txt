@@ -1,33 +1,69 @@
-book rr1, SL trades: 27   (MFE = best profit % reached before exit; TP% = target distance)
+book rr1, SL trades: 63   (MFE = best profit % reached before exit; TP% = target distance)
 coin side tf | opened IST | held | TP dist | MFE (best profit before exit) | % of way to TP | stop dist | exit
-FARTCOIN SHORT 5m  | 29 Dec 18:00 |    0m | TP 0.43% | MFE +0.00% |    0% | SL 0.49% | SL
-MEME     LONG  30m | 29 Dec 18:00 |    6m | TP 2.52% | MFE +0.45% |   18% | SL 2.58% | SL
-kSHIB    SHORT 15m | 29 Dec 18:00 |    1m | TP 0.25% | MFE +0.00% |    0% | SL 0.31% | SL
-GRAM     LONG  15m | 29 Dec 18:00 |   95m | TP 0.58% | MFE +0.20% |   34% | SL 0.64% | SL
-VVV      LONG  15m | 29 Dec 18:00 |  135m | TP 2.01% | MFE +1.72% |   86% | SL 2.07% | SL
-DOT      SHORT 15m | 29 Dec 18:00 |  115m | TP 0.57% | MFE +0.52% |   91% | SL 0.63% | SL
-CHIP     LONG  15m | 29 Dec 18:00 |  150m | TP 0.89% | MFE +0.82% |   92% | SL 0.95% | SL
-ENA      SHORT 30m | 29 Dec 18:36 |    1m | TP 0.11% | MFE +0.00% |    0% | SL 0.17% | SL
-GALA     LONG  30m | 29 Dec 18:36 |   54m | TP 0.36% | MFE +0.22% |   59% | SL 0.42% | SL
-LIT      SHORT 15m | 29 Dec 19:02 |   22m | TP 0.40% | MFE +0.00% |    0% | SL 0.46% | SL
-BTC      SHORT 1h  | 29 Dec 19:40 |    1m | TP 0.03% | MFE +0.00% |    0% | SL 0.09% | SL
-ASTER    LONG  1h  | 29 Dec 19:40 |   93m | TP 0.73% | MFE +0.40% |   55% | SL 0.79% | SL
-FARTCOIN LONG  30m | 29 Dec 19:40 |  252m | TP 1.34% | MFE +1.21% |   90% | SL 1.40% | SL
-ICP      LONG  1h  | 29 Dec 19:40 |  252m | TP 1.49% | MFE +1.04% |   70% | SL 1.55% | SL
-CHIP     LONG  30m | 29 Dec 20:52 |    8m | TP 1.53% | MFE +0.00% |    0% | SL 1.59% | SL
-PURR     LONG  1h  | 29 Dec 20:52 |   28m | TP 1.45% | MFE +0.00% |    0% | SL 1.51% | SL
-LTC      SHORT 15m | 29 Dec 21:32 |   78m | TP 1.10% | MFE +0.47% |   43% | SL 1.16% | SL
-AR       SHORT 5m  | 29 Dec 22:07 |   41m | TP 0.52% | MFE +0.26% |   49% | SL 0.58% | SL
-TIA      LONG  15m | 29 Dec 23:51 |    1m | TP 0.74% | MFE +0.00% |    0% | SL 0.80% | SL
-ZRO      SHORT 5m  | 30 Dec 00:23 |    0m | TP 0.59% | MFE +0.00% |    0% | SL 0.65% | SL
-BNB      SHORT 5m  | 30 Dec 00:23 |    0m | TP 0.11% | MFE +0.00% |    0% | SL 0.17% | SL
-XMR      LONG  30m | 30 Dec 01:18 |   51m | TP 0.53% | MFE +0.03% |    6% | SL 0.59% | SL
-WLD      SHORT 30m | 30 Dec 01:55 |  107m | TP 1.32% | MFE +0.00% |    0% | SL 1.38% | SL
-VVV      SHORT 5m  | 30 Dec 02:35 |    1m | TP 0.28% | MFE +0.00% |    0% | SL 0.34% | SL
-WLD      SHORT 5m  | 30 Dec 03:47 |    0m | TP 0.14% | MFE +0.00% |    0% | SL 0.20% | SL
-AAVE     SHORT 5m  | 30 Dec 03:47 |    3m | TP 0.34% | MFE +0.01% |    2% | SL 0.40% | SL
-ONDO     LONG  15m | 30 Dec 04:22 |  130m | TP 0.71% | MFE +0.15% |   21% | SL 0.77% | SL
+LTC      LONG  1h  | 31 Dec 19:36 |   29m | TP 0.96% | MFE +0.00% |    0% | SL 1.02% | SL
+RENDER   LONG  30m | 31 Dec 19:36 |   11m | TP 0.33% | MFE +0.00% |    0% | SL 0.39% | SL
+SEI      LONG  30m | 31 Dec 19:36 |   29m | TP 1.18% | MFE +0.00% |    0% | SL 1.24% | SL
+HYPE     LONG  15m | 31 Dec 19:36 |   45m | TP 0.52% | MFE +0.50% |   95% | SL 0.58% | SL
+ENA      LONG  1h  | 31 Dec 19:36 |   46m | TP 1.95% | MFE +0.80% |   41% | SL 2.01% | SL
+XPL      LONG  1h  | 31 Dec 19:36 |   74m | TP 3.68% | MFE +0.00% |    0% | SL 3.74% | SL
+INJ      LONG  30m | 31 Dec 19:36 |   44m | TP 1.03% | MFE +0.00% |    0% | SL 1.09% | SL
+WIF      LONG  1h  | 31 Dec 19:36 |   50m | TP 2.57% | MFE +0.00% |    0% | SL 2.63% | SL
+KAS      LONG  30m | 31 Dec 19:36 |   45m | TP 1.11% | MFE +0.21% |   19% | SL 1.17% | SL
+ACE      LONG  1h  | 31 Dec 19:36 |   45m | TP 0.62% | MFE +0.00% |    0% | SL 0.68% | SL
+ETH      LONG  1h  | 31 Dec 19:36 |  113m | TP 1.59% | MFE +0.87% |   55% | SL 1.65% | SL
+UNI      LONG  1h  | 31 Dec 19:36 |   90m | TP 1.57% | MFE +0.36% |   23% | SL 1.63% | SL
+MON      LONG  1h  | 31 Dec 19:36 |   96m | TP 5.40% | MFE +0.00% |    0% | SL 5.46% | SL
+LINEA    LONG  1h  | 31 Dec 19:36 |  107m | TP 2.44% | MFE +0.78% |   32% | SL 2.50% | SL
+SOL      LONG  5m  | 31 Dec 20:17 |    0m | TP 0.52% | MFE +0.00% |    0% | SL 0.58% | SL
+DOGE     LONG  30m | 31 Dec 20:17 |    2m | TP 0.78% | MFE +0.00% |    0% | SL 0.84% | SL
+ADA      LONG  15m | 31 Dec 20:17 |    1m | TP 0.71% | MFE +0.00% |    0% | SL 0.77% | SL
+BNB      LONG  2h  | 31 Dec 20:17 |    3m | TP 0.61% | MFE +0.00% |    0% | SL 0.67% | SL
+LIT      LONG  30m | 31 Dec 20:17 |   85m | TP 3.48% | MFE +0.00% |    0% | SL 3.54% | SL
+XMR      LONG  30m | 31 Dec 20:53 |    8m | TP 0.57% | MFE +0.00% |    0% | SL 0.63% | SL
+SUI      LONG  1h  | 31 Dec 20:53 |   13m | TP 1.88% | MFE +0.00% |    0% | SL 1.94% | SL
+DASH     LONG  1h  | 31 Dec 20:53 |   16m | TP 1.64% | MFE +0.00% |    0% | SL 1.70% | SL
+MELANIA  LONG  1h  | 31 Dec 20:53 |   14m | TP 0.72% | MFE +0.00% |    0% | SL 0.78% | SL
+MEME     LONG  15m | 31 Dec 20:53 |   58m | TP 1.17% | MFE +0.73% |   63% | SL 1.23% | SL
+HYPE     LONG  30m | 31 Dec 21:34 |    1m | TP 0.89% | MFE +0.00% |    0% | SL 0.95% | SL
+AERO     LONG  30m | 31 Dec 21:34 |   27m | TP 3.49% | MFE +0.00% |    0% | SL 3.55% | SL
+GRASS    LONG  30m | 31 Dec 21:34 |    8m | TP 1.20% | MFE +0.00% |    0% | SL 1.26% | SL
+kPEPE    LONG  2h  | 31 Dec 22:11 |  240m | TP 1.72% | MFE +0.00% |    0% | SL 1.78% | SL
+CRV      SHORT 30m | 31 Dec 22:11 |  341m | TP 1.07% | MFE +1.04% |   97% | SL 1.13% | SL
+ZEC      SHORT 30m | 31 Dec 22:50 |    5m | TP 1.21% | MFE +0.05% |    4% | SL 1.27% | SL
+0G       SHORT 30m | 31 Dec 22:50 |    6m | TP 0.80% | MFE +0.00% |    0% | SL 0.86% | SL
+2Z       SHORT 30m | 31 Dec 22:50 |   61m | TP 0.70% | MFE +0.14% |   19% | SL 0.76% | SL
+POPCAT   SHORT 15m | 31 Dec 22:50 |  165m | TP 1.61% | MFE +0.97% |   60% | SL 1.67% | SL
+WLFI     SHORT 30m | 31 Dec 22:50 |  246m | TP 1.33% | MFE +0.51% |   39% | SL 1.39% | SL
+BTC      SHORT 15m | 31 Dec 22:50 |  287m | TP 0.79% | MFE +0.26% |   33% | SL 0.85% | SL
+BNB      SHORT 15m | 31 Dec 22:50 |  300m | TP 0.70% | MFE +0.47% |   67% | SL 0.76% | SL
+LINK     SHORT 30m | 31 Dec 22:50 |  300m | TP 1.46% | MFE +0.92% |   63% | SL 1.52% | SL
+SUI      SHORT 15m | 31 Dec 23:24 |   16m | TP 0.98% | MFE +0.00% |    0% | SL 1.04% | SL
+VVV      SHORT 1h  | 31 Dec 23:24 |  586m | TP 2.54% | MFE +2.46% |   97% | SL 2.60% | SL
+TRUMP    SHORT 30m | 01 Jan 00:18 |  641m | TP 1.50% | MFE +1.39% |   93% | SL 1.56% | SL
+ETH      SHORT 5m  | 01 Jan 00:54 |    1m | TP 0.14% | MFE +0.00% |    0% | SL 0.20% | SL
+ZEC      SHORT 30m | 01 Jan 01:34 |   75m | TP 1.49% | MFE +0.77% |   51% | SL 1.55% | SL
+AVAX     SHORT 2h  | 01 Jan 02:12 |   37m | TP 0.74% | MFE +0.24% |   33% | SL 0.80% | SL
+MET      SHORT 5m  | 01 Jan 02:50 |    1m | TP 0.09% | MFE +0.00% |    0% | SL 0.15% | SL
+ADA      SHORT 5m  | 01 Jan 03:22 |   31m | TP 0.76% | MFE +0.26% |   35% | SL 0.82% | SL
+BCH      LONG  5m  | 01 Jan 03:22 |   70m | TP 0.41% | MFE +0.08% |   20% | SL 0.47% | SL
+XPL      SHORT 30m | 01 Jan 03:22 |  264m | TP 1.32% | MFE +0.92% |   70% | SL 1.38% | SL
+ADA      SHORT 5m  | 01 Jan 03:59 |    1m | TP 0.47% | MFE +0.00% |    0% | SL 0.53% | SL
+DOT      SHORT 2h  | 01 Jan 03:59 |  540m | TP 1.57% | MFE +0.86% |   55% | SL 1.63% | SL
+WLD      SHORT 1h  | 01 Jan 04:36 |  160m | TP 1.90% | MFE +0.64% |   34% | SL 1.96% | SL
+JUP      SHORT 30m | 01 Jan 06:17 |   79m | TP 0.59% | MFE +0.11% |   19% | SL 0.65% | SL
+ONDO     SHORT 1h  | 01 Jan 06:51 |  341m | TP 1.75% | MFE +0.28% |   16% | SL 1.81% | SL
+DOGE     SHORT 2h  | 01 Jan 07:29 |  301m | TP 1.15% | MFE +0.16% |   14% | SL 1.21% | SL
+ADA      SHORT 5m  | 01 Jan 08:07 |    1m | TP 0.03% | MFE +0.00% |    0% | SL 0.09% | SL
+BTC      SHORT 15m | 01 Jan 08:32 |    0m | TP 0.10% | MFE +0.00% |    0% | SL 0.16% | SL
+VVV      SHORT 30m | 01 Jan 09:47 |   33m | TP 0.74% | MFE +0.31% |   41% | SL 0.80% | SL
+ETH      SHORT 15m | 01 Jan 10:21 |   70m | TP 0.16% | MFE +0.15% |   95% | SL 0.22% | SL
+BTC      SHORT 30m | 01 Jan 10:21 |  183m | TP 0.46% | MFE +0.19% |   40% | SL 0.52% | SL
+STRK     LONG  5m  | 01 Jan 10:59 |    1m | TP 0.16% | MFE +0.00% |    0% | SL 0.22% | SL
+CRV      SHORT 15m | 01 Jan 10:59 |   62m | TP 0.81% | MFE +0.03% |    3% | SL 0.87% | SL
+FARTCOIN SHORT 1h  | 01 Jan 11:35 |   56m | TP 1.19% | MFE +0.29% |   24% | SL 1.25% | SL
+XRP      SHORT 15m | 01 Jan 12:02 |    1m | TP 0.11% | MFE +0.00% |    0% | SL 0.17% | SL
+ENA      SHORT 30m | 01 Jan 12:41 |   66m | TP 0.61% | MFE +0.33% |   55% | SL 0.67% | SL
 
-Median best-profit before exit: +0.01%   median share of way to TP: 2%
-Trades that never went into profit (MFE < 0.05%): 15 of 27
-Trades that got more than half way to TP before the stop: 7 of 27
+Median best-profit before exit: +0.05%   median share of way to TP: 4%
+Trades that never went into profit (MFE < 0.05%): 32 of 63
+Trades that got more than half way to TP before the stop: 14 of 63
